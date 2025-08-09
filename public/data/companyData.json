@@ -1,0 +1,122 @@
+[
+  {
+    "companyName": "ABC Roadside",
+    "overallEarnings": 150000,
+    "totalDispatched": "456, Maple Ave CA",
+    "totalDispatcher": 100,
+    "totalDriver": 12,
+    "joiningDate": "1/10/25"
+  },
+  {
+    "companyName": "XYZ Towing",
+    "overallEarnings": 200000,
+    "totalDispatched": "123, Oak St NY",
+    "totalDispatcher": 150,
+    "totalDriver": 15,
+    "joiningDate": "2/15/25"
+  },
+  {
+    "companyName": "FastFix Auto",
+    "overallEarnings": 175000,
+    "totalDispatched": "789, Pine Rd TX",
+    "totalDispatcher": 120,
+    "totalDriver": 10,
+    "joiningDate": "3/20/25"
+  },
+  {
+    "companyName": "RoadRunners",
+    "overallEarnings": 220000,
+    "totalDispatched": "321, Elm St FL",
+    "totalDispatcher": 200,
+    "totalDriver": 18,
+    "joiningDate": "4/25/25"
+  },
+  {
+    "companyName": "CityTow Inc",
+    "overallEarnings": 130000,
+    "totalDispatched": "654, Cedar Ave WA",
+    "totalDispatcher": 90,
+    "totalDriver": 8,
+    "joiningDate": "5/30/25"
+  },
+  {
+    "companyName": "QuickRescue",
+    "overallEarnings": 190000,
+    "totalDispatched": "987, Birch Ln OH",
+    "totalDispatcher": 110,
+    "totalDriver": 14,
+    "joiningDate": "6/5/25"
+  },
+  {
+    "companyName": "HighwayHelp",
+    "overallEarnings": 160000,
+    "totalDispatched": "147, Spruce Dr CO",
+    "totalDispatcher": 130,
+    "totalDriver": 11,
+    "joiningDate": "7/10/25"
+  },
+  {
+    "companyName": "TowMasters",
+    "overallEarnings": 210000,
+    "totalDispatched": "258, Willow Rd AZ",
+    "totalDispatcher": 180,
+    "totalDriver": 16,
+    "joiningDate": "8/15/25"
+  },
+  {
+    "companyName": "SafeTow LLC",
+    "overallEarnings": 140000,
+    "totalDispatched": "369, Ash St NV",
+    "totalDispatcher": 95,
+    "totalDriver": 9,
+    "joiningDate": "9/20/25"
+  },
+  {
+    "companyName": "ExpressTow",
+    "overallEarnings": 230000,
+    "totalDispatched": "741, Poplar Ave IL",
+    "totalDispatcher": 220,
+    "totalDriver": 20,
+    "joiningDate": "10/25/25"
+  },
+  {
+    "companyName": "AllRoad Assist",
+    "overallEarnings": 180000,
+    "totalDispatched": "852, Sycamore Dr GA",
+    "totalDispatcher": 140,
+    "totalDriver": 13,
+    "joiningDate": "11/30/25"
+  },
+  {
+    "companyName": "TowPro Services",
+    "overallEarnings": 195000,
+    "totalDispatched": "963, Magnolia Ln MI",
+    "totalDispatcher": 160,
+    "totalDriver": 17,
+    "joiningDate": "12/5/25"
+  },
+  {
+    "companyName": "ReliableTow",
+    "overallEarnings": 165000,
+    "totalDispatched": "159, Laurel St PA",
+    "totalDispatcher": 125,
+    "totalDriver": 10,
+    "joiningDate": "1/15/26"
+  },
+  {
+    "companyName": "SpeedyRescue",
+    "overallEarnings": 205000,
+    "totalDispatched": "753, Hickory Rd OR",
+    "totalDispatcher": 170,
+    "totalDriver": 19,
+    "joiningDate": "2/20/26"
+  },
+  {
+    "companyName": "UrbanTow Co",
+    "overallEarnings": 145000,
+    "totalDispatched": "357, Chestnut Ave NJ",
+    "totalDispatcher": 105,
+    "totalDriver": 11,
+    "joiningDate": "3/25/26"
+  }
+]

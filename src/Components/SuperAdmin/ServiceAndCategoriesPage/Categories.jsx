@@ -1,0 +1,165 @@
+import React, { useState } from "react";
+import { CategoryLogos } from "../../../../public/images/AllImages";
+import { MdArrowForwardIos } from "react-icons/md";
+import ServiceTable from "./ServiceTable";
+import { IoMdAdd } from "react-icons/io";
+import { Button, Form, Input, Modal, Upload } from "antd";
+import { UploadOutlined } from "@ant-design/icons";
+const Categories = ({ data, name }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [addCategory, setIsCategory] = useState(false);
+
+  if (!data) {
+    return <p>loading...</p>;
+  }
+  const handleFrom = (value) => {
+    console.log(value);
+  };
+  return (
+    <div className="w-[97%] mx-auto">
+      <div
+        className=" rounded-xl text-primary-text-color mt-5 bg-secondary-color p-3 flex justify-between items-center"
+        style={{ boxShadow: " 0px 1px 2px 0px rgba(16, 24, 40, 0.05)" }}
+      >
+        <h1 className="text-2xl  font-bold capitalize ">{name}</h1>
+        <div className="flex justify-center items-center gap-2 ">
+          <button>
+            <img src={CategoryLogos.editIcon} alt="" />
+          </button>
+          <button>
+            <img src={CategoryLogos.deleteIcon} alt="" />
+          </button>
+          <button className="cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+            <MdArrowForwardIos
+              className={`text-xl transition-all duration-300   ${
+                isOpen ? "rotate-270 " : "rotate-90 "
+              } `}
+            />
+          </button>
+        </div>
+      </div>
+      {/* {console.log(data)} */}
+      <div className="mt-5">
+        {isOpen && (
+          <>
+            {" "}
+            <ServiceTable data={data} pageSize={12} />
+            <button
+              onClick={() => setIsCategory(true)}
+              className="bg-white text-black text-xl font-black flex items-center justify-center gap-1 px-3 rounded cursor-pointer py-2 mb-10"
+            >
+              <IoMdAdd className=" font-bold text-2xl" />
+              Add Service
+            </button>
+          </>
+        )}
+        <Modal
+          title=""
+          open={addCategory}
+          onOk={() => setIsCategory(false)}
+          onCancel={() => setIsCategory(false)}
+          footer={null}
+        >
+          <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
+            <h1 className="text-2xl font-black  text-center">
+              Add New Service
+            </h1>
+            <Form
+              onFinish={handleFrom}
+              layout="vertical"
+              className="!text-white !w-[300px]"
+            >
+              <h1>Service Name</h1>
+              <Form.Item
+                className="w-full "
+                name="name"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input Service name!",
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Service Name" className="w-full " />
+              </Form.Item>
+              <h1>Short Description</h1>
+              <Form.Item
+                name="des"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input description",
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Description" className="" />
+              </Form.Item>
+              <h1>Base Price ($)</h1>
+              <Form.Item
+                name="basePrice"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input base price",
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Price" className="" />
+              </Form.Item>
+              <h1>Mileage Fee ($)</h1>
+              <Form.Item
+                name="mileageFee"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input mileage fee ",
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Price" className="" />
+              </Form.Item>
+              <h1>Toll Fee</h1>
+              <Form.Item
+                name="tollFee"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input toll fee ",
+                  },
+                ]}
+              >
+                <Input placeholder="Enter Price" className="" />
+              </Form.Item>
+              <h1>Icon</h1>
+              <Form.Item
+                name="icon"
+                rules={[
+                  {
+                    required: true,
+                    message: "Please input toll fee ",
+                  },
+                ]}
+              >
+                <Upload beforeUpload={() => false}>
+                  <Button icon={<UploadOutlined />}>Upload Service Icon</Button>
+                </Upload>
+              </Form.Item>
+
+              <div className="text-center w-full">
+                <button
+                  onClick={() => setIsCategory(false)}
+                  type="submit"
+                  className="text-black font-semibold bg-white px-4 py-2 rounded w-full cursor-pointer "
+                >
+                  Add Service
+                </button>
+              </div>
+            </Form>
+          </div>
+        </Modal>
+      </div>
+    </div>
+  );
+};
+
+export default Categories;

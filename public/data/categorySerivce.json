@@ -1,0 +1,80 @@
+{
+  "towing": [
+    {
+      "service_name": "Light Duty (Cars)",
+      "category": "TOWING",
+      "short_description": "Small vehicle towing service",
+      "base": 75,
+      "mileage_fee_per_mile": 2,
+      "toll_fee": 5
+    },
+    {
+      "service_name": "Heavy Duty (Cars)",
+      "category": "TOWING",
+      "short_description": "Small vehicle towing service",
+      "base": 100,
+      "mileage_fee_per_mile": 2,
+      "toll_fee": 5
+    }
+  ],
+  "recovery": [
+    {
+      "service_name": "Off-Road Recovery",
+      "category": "RECOVERY",
+      "short_description": "Recovery of vehicles stuck off-road",
+      "base": 120,
+      "mileage_fee_per_mile": 3,
+      "toll_fee": 5
+    }
+  ],
+  "flatbed_towing": [
+    {
+      "service_name": "Flatbed Tow (Cars)",
+      "category": "FLATBED TOWING",
+      "short_description": "Flatbed towing for safe transport",
+      "base": 90,
+      "mileage_fee_per_mile": 2,
+      "toll_fee": 5
+    }
+  ],
+  "motorcycle_towing": [
+    {
+      "service_name": "Motorcycle Tow",
+      "category": "MOTORCYCLE TOWING",
+      "short_description": "Specialized towing for motorcycles",
+      "base": 80,
+      "mileage_fee_per_mile": 2,
+      "toll_fee": 5
+    }
+  ],
+  "long_distance_towing": [
+    {
+      "service_name": "Long Distance Tow (Cars)",
+      "category": "LONG DISTANCE TOWING",
+      "short_description": "Towing for long-distance transport",
+      "base": 150,
+      "mileage_fee_per_mile": 1.5,
+      "toll_fee": 10
+    }
+  ],
+  "commercial_towing": [
+    {
+      "service_name": "Commercial Vehicle Tow",
+      "category": "COMMERCIAL TOWING",
+      "short_description": "Towing for commercial vehicles",
+      "base": 200,
+      "mileage_fee_per_mile": 3,
+      "toll_fee": 10
+    }
+  ],
+  "accident_recovery": [
+    {
+      "service_name": "Accident Recovery (Cars)",
+      "category": "ACCIDENT RECOVERY",
+      "short_description": "Recovery and towing after accidents",
+      "base": 130,
+      "mileage_fee_per_mile": 2,
+      "toll_fee": 5
+    }
+  ]
+}
