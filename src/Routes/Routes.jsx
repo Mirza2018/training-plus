@@ -24,7 +24,6 @@ import Loading from "../Components/UI/Loading";
 // import AdminAllFeedBack from "../Pages/Admin/AllFeedback";
 
 import FAQ from "../Components/Dashboard/FAQ/FAQ";
-import CompanyOverview from "../Pages/Role/CompanyOwner/CompanyOverview";
 import PrivacyPolicy from "../Pages/Role/RestaurantOwner/DataManagementPages/PrivacyPolicy";
 import TermsofService from "../Pages/Role/RestaurantOwner/DataManagementPages/TermsofService";
 import SettingPage from "../Pages/Role/RestaurantOwner/SettingPage";
@@ -39,12 +38,11 @@ import PendingPayouts from "../Pages/Role/SuperAdmin/PendingPayouts";
 import ServiceAndCategories from "../Pages/Role/SuperAdmin/ServiceAndCategories";
 import Subscription from "../Pages/Role/SuperAdmin/Subscription";
 import Transactions from "../Pages/Role/SuperAdmin/Transactions";
-import JobsCompany from "../Pages/Role/CompanyOwner/JobsCompany";
-import ListCompany from "../Pages/Role/CompanyOwner/ListCompany";
-import DispatchersCompany from "../Pages/Role/CompanyOwner/DispatchersCompany";
-import TransactionsCompany from "../Pages/Role/CompanyOwner/TransactionsCompany";
-import PendingPayoutsCompany from "../Pages/Role/CompanyOwner/PendingPayoutsCompany";
-import AddAdminCompany from "../Pages/Role/CompanyOwner/AddAdminCompany";
+
+import Challenges from "../Pages/Role/SuperAdmin/Challenges";
+import Earnings from "../Pages/Role/SuperAdmin/Earnings";
+import Categories from "../Pages/Role/SuperAdmin/Categories";
+
 
 function AuthRedirect() {
   const navigate = useNavigate();
@@ -153,9 +151,27 @@ const router = createBrowserRouter([
         path: "workouts",
         element: <ServiceAndCategories />,
       },
+
+      {
+        path: "challenges",
+        element: <Challenges />,
+      },
+
+      {
+        path: "earnings",
+        element: <Earnings />,
+      },
+      {
+        path: "categories",
+        element: <Categories />,
+      },
       {
         path: "jobs",
         element: <Jobs />,
+      },
+      {
+        path: "dispatchers",
+        element: <Dispatchers />,
       },
       {
         path: "drivers",

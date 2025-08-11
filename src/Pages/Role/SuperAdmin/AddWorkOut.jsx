@@ -17,7 +17,7 @@ import { IoMdAdd } from "react-icons/io";
 
 
 const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
-  const [form] = Form.useForm()
+  const [form] = Form.useForm();
 
   const initialValues = useMemo(
     () => ({
@@ -31,19 +31,18 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
         },
       ],
     }),
-    [],
-  )
+    []
+  );
 
-  const uploadCommonProps= {
+  const uploadCommonProps = {
     beforeUpload: () => false, // prevent auto-upload
     maxCount: 1,
     showUploadList: { showRemoveIcon: true },
-  }
+  };
 
   const handleFinish = async (values) => {
- console.log(values);
- 
-  }
+    console.log(values);
+  };
 
   return (
     <div>
@@ -113,118 +112,110 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
               />
             </Form.Item>
 
-      
-              <Form.Item
-                label={<span className="font-semibold">Workout Thumbnail</span>}
-                name="thumbnail"
-                valuePropName="fileList"
-                getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
-                rules={[
-                  { required: true, message: "Please upload a thumbnail" },
-                ]}
-              >
-                <Upload {...uploadCommonProps} accept="image/*">
-                  <Button
-                    size="large"
-                    className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                    icon={<UpCircleOutlined className="h-4 w-4" />}
-                  >
-                    Upload
-                  </Button>
-                </Upload>
-              </Form.Item>
-
-              <Form.Item
-                label={<span className="font-semibold">Workout Preview</span>}
-                name="preview"
-                valuePropName="fileList"
-                getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
-                rules={[{ required: true, message: "Please upload a preview" }]}
-              >
-                <Upload {...uploadCommonProps} accept="video/*,image/*">
-                  <Button
-                    size="large"
-                    className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                    icon={<BiUpload className="h-4 w-4" />}
-                  >
-                    Upload
-                  </Button>
-                </Upload>
-              </Form.Item>
-          
-
-
-              <Form.Item
-                label={<span className="font-semibold">User Type</span>}
-                name="userType"
-                rules={[
-                  { required: true, message: "Please choose a user type" },
-                ]}
-              >
-                <Select
+            <Form.Item
+              label={<span className="font-semibold">Workout Thumbnail</span>}
+              name="thumbnail"
+              valuePropName="fileList"
+              getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
+              rules={[{ required: true, message: "Please upload a thumbnail" }]}
+            >
+              <Upload {...uploadCommonProps} accept="image/*">
+                <Button
                   size="large"
-                  placeholder="Add user type"
-                  options={[
-                    { label: "Beginner", value: "beginner" },
-                    { label: "Intermediate", value: "intermediate" },
-                    { label: "Advanced", value: "advanced" },
-                  ]}
-                />
-              </Form.Item>
+                  className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
+                  icon={<UpCircleOutlined className="h-4 w-4" />}
+                >
+                  Upload
+                </Button>
+              </Upload>
+            </Form.Item>
 
-              <Form.Item
-                label={<span className="font-semibold">Skill Level</span>}
-                name="skillLevel"
-                rules={[
-                  { required: true, message: "Please choose a skill level" },
+            <Form.Item
+              label={<span className="font-semibold">Workout Preview</span>}
+              name="preview"
+              valuePropName="fileList"
+              getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
+              rules={[{ required: true, message: "Please upload a preview" }]}
+            >
+              <Upload {...uploadCommonProps} accept="video/*,image/*">
+                <Button
+                  size="large"
+                  className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
+                  icon={<BiUpload className="h-4 w-4" />}
+                >
+                  Upload
+                </Button>
+              </Upload>
+            </Form.Item>
+
+            <Form.Item
+              label={<span className="font-semibold">User Type</span>}
+              name="userType"
+              rules={[{ required: true, message: "Please choose a user type" }]}
+            >
+              <Select
+                size="large"
+                placeholder="Add user type"
+                options={[
+                  { label: "Beginner", value: "beginner" },
+                  { label: "Intermediate", value: "intermediate" },
+                  { label: "Advanced", value: "advanced" },
                 ]}
-              >
-                <Select
-                  size="large"
-                  placeholder="Add skill level"
-                  options={[
-                    { label: "Level 1", value: "l1" },
-                    { label: "Level 2", value: "l2" },
-                    { label: "Level 3", value: "l3" },
-                  ]}
-                />
-              </Form.Item>
+              />
+            </Form.Item>
 
-              <Form.Item
-                label={<span className="font-semibold">Age Group</span>}
-                name="ageGroup"
-                rules={[
-                  { required: true, message: "Please choose an age group" },
+            <Form.Item
+              label={<span className="font-semibold">Skill Level</span>}
+              name="skillLevel"
+              rules={[
+                { required: true, message: "Please choose a skill level" },
+              ]}
+            >
+              <Select
+                size="large"
+                placeholder="Add skill level"
+                options={[
+                  { label: "Level 1", value: "l1" },
+                  { label: "Level 2", value: "l2" },
+                  { label: "Level 3", value: "l3" },
                 ]}
-              >
-                <Select
-                  size="large"
-                  placeholder="Add age group"
-                  options={[
-                    { label: "Kids", value: "kids" },
-                    { label: "Teens", value: "teens" },
-                    { label: "Adults", value: "adults" },
-                  ]}
-                />
-              </Form.Item>
+              />
+            </Form.Item>
 
-              <Form.Item
-                label={<span className="font-semibold">Goals</span>}
-                name="goals"
-                rules={[{ required: true, message: "Please choose a goal" }]}
-              >
-                <Select
-                  size="large"
-                  placeholder="Add goals"
-                  options={[
-                    { label: "Improve Skills", value: "improve_skills" },
-                    { label: "Build Endurance", value: "endurance" },
-                    { label: "Lose Weight", value: "lose_weight" },
-                    { label: "Strength Training", value: "strength" },
-                  ]}
-                />
-              </Form.Item>
-         
+            <Form.Item
+              label={<span className="font-semibold">Age Group</span>}
+              name="ageGroup"
+              rules={[
+                { required: true, message: "Please choose an age group" },
+              ]}
+            >
+              <Select
+                size="large"
+                placeholder="Add age group"
+                options={[
+                  { label: "Kids", value: "kids" },
+                  { label: "Teens", value: "teens" },
+                  { label: "Adults", value: "adults" },
+                ]}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label={<span className="font-semibold">Goals</span>}
+              name="goals"
+              rules={[{ required: true, message: "Please choose a goal" }]}
+            >
+              <Select
+                size="large"
+                placeholder="Add goals"
+                options={[
+                  { label: "Improve Skills", value: "improve_skills" },
+                  { label: "Build Endurance", value: "endurance" },
+                  { label: "Lose Weight", value: "lose_weight" },
+                  { label: "Strength Training", value: "strength" },
+                ]}
+              />
+            </Form.Item>
 
             <Divider />
 
@@ -297,67 +288,65 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
                                   />
                                 </Form.Item>
 
-                        
-                                  <Form.Item
-                                    label="Workout Thumbnail"
-                                    name={[videoField.name, "thumbnail"]}
-                                    valuePropName="fileList"
-                                    getValueFromEvent={(e) =>
-                                      Array.isArray(e) ? e : e?.fileList
-                                    }
-                                    rules={[
-                                      {
-                                        required: true,
-                                        message: "Upload a thumbnail",
-                                      },
-                                    ]}
+                                <Form.Item
+                                  label="Workout Thumbnail"
+                                  name={[videoField.name, "thumbnail"]}
+                                  valuePropName="fileList"
+                                  getValueFromEvent={(e) =>
+                                    Array.isArray(e) ? e : e?.fileList
+                                  }
+                                  rules={[
+                                    {
+                                      required: true,
+                                      message: "Upload a thumbnail",
+                                    },
+                                  ]}
+                                >
+                                  <Upload
+                                    {...uploadCommonProps}
+                                    accept="image/*"
                                   >
-                                    <Upload
-                                      {...uploadCommonProps}
-                                      accept="image/*"
+                                    <Button
+                                      size="large"
+                                      className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
+                                      icon={
+                                        <UploadOutlined className="h-4 w-4" />
+                                      }
                                     >
-                                      <Button
-                                        size="large"
-                                        className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                                        icon={
-                                          <UploadOutlined className="h-4 w-4" />
-                                        }
-                                      >
-                                        Upload
-                                      </Button>
-                                    </Upload>
-                                  </Form.Item>
+                                      Upload
+                                    </Button>
+                                  </Upload>
+                                </Form.Item>
 
-                                  <Form.Item
-                                    label="Workout Video"
-                                    name={[videoField.name, "video"]}
-                                    valuePropName="fileList"
-                                    getValueFromEvent={(e) =>
-                                      Array.isArray(e) ? e : e?.fileList
-                                    }
-                                    rules={[
-                                      {
-                                        required: true,
-                                        message: "Upload a workout video",
-                                      },
-                                    ]}
+                                <Form.Item
+                                  label="Workout Video"
+                                  name={[videoField.name, "video"]}
+                                  valuePropName="fileList"
+                                  getValueFromEvent={(e) =>
+                                    Array.isArray(e) ? e : e?.fileList
+                                  }
+                                  rules={[
+                                    {
+                                      required: true,
+                                      message: "Upload a workout video",
+                                    },
+                                  ]}
+                                >
+                                  <Upload
+                                    {...uploadCommonProps}
+                                    accept="video/*"
                                   >
-                                    <Upload
-                                      {...uploadCommonProps}
-                                      accept="video/*"
+                                    <Button
+                                      size="large"
+                                      className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
+                                      icon={
+                                        <UpCircleOutlined className="h-4 w-4" />
+                                      }
                                     >
-                                      <Button
-                                        size="large"
-                                        className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                                        icon={
-                                          <UpCircleOutlined className="h-4 w-4" />
-                                        }
-                                      >
-                                        Upload
-                                      </Button>
-                                    </Upload>
-                                  </Form.Item>
-                      
+                                      Upload
+                                    </Button>
+                                  </Upload>
+                                </Form.Item>
                               </div>
                             ))}
 
@@ -390,7 +379,11 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
             <Divider />
 
             <div className="flex items-center justify-end gap-3">
-              <Button onClick={() => setAddCompanyDispatcher(false)} danger size="large">
+              <Button
+                onClick={() => setAddCompanyDispatcher(false)}
+                danger
+                size="large"
+              >
                 Cancel
               </Button>
               <Button

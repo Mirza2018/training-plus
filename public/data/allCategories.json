@@ -1,0 +1,38 @@
+[
+  {
+    "ID": "01",
+    "Icon": "⚽",
+    "Category Name": "Soccer",
+    "Action": ["edit", "delete"]
+  },
+  {
+    "ID": "02",
+    "Icon": "🏈",
+    "Category Name": "Football",
+    "Action": ["edit", "delete"]
+  },
+  {
+    "ID": "03",
+    "Icon": "🏀",
+    "Category Name": "Basketball",
+    "Action": ["edit", "delete"]
+  },
+  {
+    "ID": "04",
+    "Icon": "🏋️",
+    "Category Name": "Weight lifting",
+    "Action": ["edit", "delete"]
+  },
+  {
+    "ID": "05",
+    "Icon": "🏃",
+    "Category Name": "Running",
+    "Action": ["edit", "delete"]
+  },
+  {
+    "ID": "06",
+    "Icon": "🧘",
+    "Category Name": "Yoga",
+    "Action": ["edit", "delete"]
+  }
+]

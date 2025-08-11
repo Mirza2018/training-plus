@@ -1,0 +1,90 @@
+[
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Watch 10 Videos",
+    "Sports": "Football",
+    "Condition": "Watch video",
+    "Count": 10,
+    "Days": 7,
+    "Point": 50,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  },
+  {
+    "ID": "01",
+    "Badge": "🏆",
+    "Challenge Name": "Log In 7 days",
+    "Sports": "-",
+    "Condition": "Log In",
+    "Count": 7,
+    "Days": 7,
+    "Point": 20,
+    "Action": ["✏️", "🗑️"]
+  }
+]

@@ -12,7 +12,7 @@ const AllDispatchers = () => {
     const fetchData = async () => {
       try {
         const response = await axios.get("/data/customerData.json");
-        setData(response?.data); // Make sure this is an array
+        setData(response?.data); // Make sure this is an array 
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -20,7 +20,7 @@ const AllDispatchers = () => {
 
     fetchData();
   }, []);
-  return (
+  return ( 
     <div className="mt-8">
       <DispatchersTable data={data} pageSize={12} />
     </div>

@@ -132,7 +132,57 @@ const DashboardLayout = () => {
       ),
       label: <NavLink to="workouts">Workouts</NavLink>,
     },
-
+    {
+      key: "challenges",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="challenges"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("challenges")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="challenges">Challenges</NavLink>,
+    },
+    {
+      key: "earnings",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="earnings"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("earnings")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="earnings">Earnings</NavLink>,
+    },
+    {
+      key: "categories",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="categories"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("categories")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="categories">Categories</NavLink>,
+    },
     {
       key: "jobs",
       icon: (
