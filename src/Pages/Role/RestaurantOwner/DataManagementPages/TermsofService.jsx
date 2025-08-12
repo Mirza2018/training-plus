@@ -9,7 +9,7 @@ const TermsofService = () => {
 
   return (
     <div>
-      <div className="bg-secondary-color text-white w-full p-4   rounded-tl-xl rounded-tr-xl mt-5">
+      <div className="bg-secondary-color text- w-full p-4   rounded-tl-xl rounded-tr-xl mt-5">
         <div className=" w-[95%] mx-auto  flex items-center justify-between">
           <p className="text-3xl font-semibold">Terms Of Service</p>
         </div>

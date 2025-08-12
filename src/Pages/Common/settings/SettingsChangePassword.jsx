@@ -28,7 +28,7 @@ const SettingsChangePassword = () => {
             className="bg-transparent py-10 text-base-color  grid lg:grid-cols-5 mx-10 "
           >
             <div className="col-span-3">
-              <Typography.Title level={4} className="!text-white">
+              <Typography.Title level={4} className="">
                 Current password
               </Typography.Title>
               <Form.Item
@@ -43,7 +43,7 @@ const SettingsChangePassword = () => {
               >
                 <Input.Password placeholder="Enter your password" />
               </Form.Item>
-              <Typography.Title level={4} className="!text-white">
+              <Typography.Title level={4} className="">
                 New password
               </Typography.Title>
               <Form.Item
@@ -58,7 +58,7 @@ const SettingsChangePassword = () => {
               >
                 <Input.Password placeholder="Enter your password" />
               </Form.Item>
-              <Typography.Title level={4} className="!text-white">
+              <Typography.Title level={4} className="">
                 Re-enter new Password
               </Typography.Title>
               <Form.Item
@@ -85,7 +85,7 @@ const SettingsChangePassword = () => {
               <div className="mt-10">
                 <Link
                   to={`/${user?.role}/settings/forgot-password`}
-                  className=" text-lg !underline !text-white"
+                  className=" text-lg !underline "
                 >
                   Forgot Password?
                 </Link>
@@ -95,13 +95,13 @@ const SettingsChangePassword = () => {
             <div className="col-span-2 flex justify-end items-end gap-3 mt-10 mg:mt-0 ">
               <p
                 onClick={() => window.location.reload()}
-                className="border border-white text-white hover:border-white transition delay-150 duration-100 py-3 px-8 rounded-xl cursor-pointer"
+                className="border border-[#EF4A00] text-[#EF4A00] hover:border-[#bc4812] transition delay-150 duration-100 py-3 px-8 rounded-xl font-bold cursor-pointer"
               >
                 Cancel
               </p>
               <button
                 htmlType="submit"
-                className="bg-white transition delay-150 duration-100 py-3 px-9 rounded-xl text-black cursor-pointer"
+                className="bg-main-color  transition delay-150 duration-100 py-3 px-8 rounded-xl text-black font-bold cursor-pointer"
               >
                 Save
               </button>

@@ -6,13 +6,13 @@ const SettingPage = () => {
   const [profile, setProfile] = useState(true);
   return (
     <div className="bg-secondary-color text-white border border-[#E1E1E1] rounded-lg p-5">
-      <div className="flex justify-start items-center  w-fit mt-[33px] mb-[21px] ms-2 ">
+      <div className="flex justify-start items-center  w-fit mt-[33px] mb-[21px] ms-2  ">
         <h1
           onClick={() => setProfile(true)}
-          className={`text-xl cursor-pointer py-2 text-nowrap px-4 ${
+          className={`text-xl cursor-pointer py-2 text-nowrap px-4 rounded-l-lg  ${
             profile
-              ? "font-bold   bg-gradient-to-b from-[#1e5fd733] to-[#10244a12] border-b-2 "
-              : "font-normal border-b pe-2 text-[#B5B5B5] border-[#B5B5B5]"
+              ? "font-bold   bg-[#D6B83F]   text-black"
+              : "font-normal pe-2 text-[#D6B83F]  bg-[#EFEFEF] "
           }`}
         >
           Edit Profile
@@ -20,10 +20,10 @@ const SettingPage = () => {
 
         <h1
           onClick={() => setProfile(false)}
-          className={`text-xl cursor-pointer py-2  text-nowrap px-4 ${
+          className={`text-xl cursor-pointer py-2  text-nowrap px-4 rounded-e-lg ${
             profile
-              ? "font-normal  border-b ps-2 text-[#B5B5B5] border-[#B5B5B5]"
-              : "font-bold   bg-gradient-to-b from-[#1e5fd733] to-[#10244a12] border-b-2 "
+              ? "font-normal   ps-2 text-[#D6B83F] border-[#B5B5B5]"
+              : "font-bold   bg-[#D6B83F]  text-black "
           }`}
         >
           Change password

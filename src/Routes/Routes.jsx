@@ -42,7 +42,10 @@ import Transactions from "../Pages/Role/SuperAdmin/Transactions";
 import Challenges from "../Pages/Role/SuperAdmin/Challenges";
 import Earnings from "../Pages/Role/SuperAdmin/Earnings";
 import Categories from "../Pages/Role/SuperAdmin/Categories";
-
+import RedeemRequest from "../Pages/Role/SuperAdmin/RedeemRequest";
+import Feedback from "../Pages/Role/SuperAdmin/Feedback";
+import Quotes from "../Pages/Role/SuperAdmin/Quotes";
+import FAQs from "../Pages/Role/SuperAdmin/FAQs";
 
 function AuthRedirect() {
   const navigate = useNavigate();
@@ -165,6 +168,38 @@ const router = createBrowserRouter([
         path: "categories",
         element: <Categories />,
       },
+
+      {
+        path: "redeem",
+        element: <RedeemRequest />,
+      },
+      {
+        path: "feedback",
+        element: <Feedback />,
+      },
+
+      {
+        path: "quote",
+        element: <Quotes />,
+      },
+
+      {
+        path: "documentation/privacy",
+        element: <PrivacyPolicy />,
+      },
+      {
+        path: "documentation/terms",
+        element: <TermsofService />,
+      },
+      {
+        path: "documentation/faqs",
+        element: <FAQs />,
+      },
+      {
+        path: "setting",
+        element: <SettingPage />,
+      },
+      //
       {
         path: "jobs",
         element: <Jobs />,
@@ -208,10 +243,7 @@ const router = createBrowserRouter([
         path: "notifications",
         element: <Notifications />,
       },
-      {
-        path: "setting",
-        element: <SettingPage />,
-      },
+
       {
         path: "settings/forgot-password",
         element: <SettingsForgotPassword />,

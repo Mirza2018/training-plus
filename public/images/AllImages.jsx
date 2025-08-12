@@ -7,6 +7,9 @@ import updatePass from "./authImages/updatePass.png";
 import forgot from "./authImages/forgot.svg";
 import email from "./authImages/email.svg";
 
+//Quote Image
+import quote from "./quote.png";
+
 // Dashboard Images
 import one from "./dashboard-logo/1.svg";
 import two from "./dashboard-logo/2.svg";
@@ -92,9 +95,13 @@ export const AllImages = {
   signature,
   car1,
   car2,
+  quote,
 };
 export const OverviewCardLogos = {
-t1,t2,t3,t4
+  t1,
+  t2,
+  t3,
+  t4,
 };
 export const CategoryLogos = {
   editIcon,

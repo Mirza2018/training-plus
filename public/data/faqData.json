@@ -1,0 +1,26 @@
+[
+  {
+    "question": "How do I log a new workout?",
+    "answer": "Go to the 'Workouts' section, click 'Add Workout', fill in the details like exercise name, duration, and calories burned, then click 'Save'."
+  },
+  {
+    "question": "Can I edit or delete a workout entry?",
+    "answer": "Yes, navigate to your workout history, click the edit icon to update details or the delete icon to remove an entry."
+  },
+  {
+    "question": "How do I track my progress over time?",
+    "answer": "Open the 'Progress' tab on the dashboard to view your workout history, performance charts, and personal records."
+  },
+  {
+    "question": "Why can't I see my recent workouts?",
+    "answer": "Ensure your device is connected to the internet and synced with your account. If the issue persists, try logging out and back in."
+  },
+  {
+    "question": "Can I customize my dashboard?",
+    "answer": "Yes, you can rearrange widgets, choose which metrics to display, and apply themes from the 'Settings' section."
+  },
+  {
+    "question": "How do I set fitness goals?",
+    "answer": "In the 'Goals' section, select the type of goal (weight loss, strength, endurance), set your target, and save it to track progress."
+  }
+]

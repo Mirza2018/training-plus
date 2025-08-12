@@ -10,7 +10,7 @@ const Editor = ({ content, setContent, handleOnSave }) => {
           // theme="bubble"
           value={content}
           onChange={setContent}
-          className="h-96  mb-20 !text-white"
+          className="h-96  mb-20 "
           modules={{
             toolbar: [
               [{ header: [1, 2, 3, 4, 5, 6, false] }],
@@ -40,23 +40,23 @@ const Editor = ({ content, setContent, handleOnSave }) => {
             "link",
             "image",
             "script",
-            "indent",
+            "indent", 
             "blockquote",
             "code-block",
             "clean",
           ]}
         />
       </div>
-      <div className="flex justify-end items-center gap-3">
+      <div className="flex justify-center items-center gap-3">
         <button
           onClick={() => setContent("")} // Clears the editor content
-          className="border border-[#EF4A00] text-[#EF4A00] hover:border-[#bc4812] transition delay-150 duration-100 py-3 px-8 rounded-xl"
+          className="border border-[#EF4A00] text-[#EF4A00] hover:border-[#bc4812] transition delay-150 duration-100 py-3 px-8 rounded-xl font-bold"
         >
           Cancel
         </button>
         <button
           onClick={handleOnSave}
-          className="bg-white hover:bg-white transition delay-150 duration-100 py-3 px-8 rounded-xl text-black"
+          className="bg-main-color  transition delay-150 duration-100 py-3 px-8 rounded-xl text-black font-bold"
         >
           Save Change
         </button>

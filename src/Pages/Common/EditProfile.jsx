@@ -36,7 +36,7 @@ const EditProfile = () => {
 
   return (
     <div
-      className="bg-highlight-color min-h-[90vh]  rounded-xl !text-white"
+      className="bg-highlight-color min-h-[90vh]  rounded-xl  "
       // style={{ boxShadow: "0px 0px 5px  rgba(0, 0, 0, 0.25)" }}
     >
       <Form
@@ -85,8 +85,8 @@ const EditProfile = () => {
           </div>
 
           <div className="  mt-5">
-            <Typography.Title level={5} className="!text-white">
-              Full Name<span className="!text-white">*</span>
+            <Typography.Title level={5} className=" ">
+              Full Name<span className=" ">*</span>
             </Typography.Title>
             <Form.Item
               initialValue={profileData.fullname}
@@ -100,7 +100,7 @@ const EditProfile = () => {
               />
             </Form.Item>
 
-            <Typography.Title level={5} className="!text-white">
+            <Typography.Title level={5} className=" ">
               {" "}
               Phone
             </Typography.Title>
@@ -116,7 +116,7 @@ const EditProfile = () => {
               />
             </Form.Item>
 
-            <Typography.Title level={5} className="!text-white">
+            <Typography.Title level={5} className=" ">
               Email<span className="">*</span>
             </Typography.Title>
             <Form.Item
@@ -147,15 +147,15 @@ const EditProfile = () => {
         <div className="col-span-2 flex justify-end items-end gap-3">
           <button
             onClick={() => setContent("")} // Clears the editor content
-            className="border border-white text-white hover:border-white transition delay-150 duration-100 py-3 px-8 rounded-xl cursor-pointer"
+            className="border border-[#EF4A00] text-[#EF4A00] hover:border-[#bc4812] transition delay-150 duration-100 py-3 px-8 rounded-xl font-bold cursor-pointer"
           >
             Cancel
           </button>
           <button
             htmlType="submit"
-            className="bg-white transition delay-150 duration-100 py-3 px-9 rounded-xl text-black cursor-pointer"
+            className="bg-main-color  transition delay-150 duration-100 py-3 px-8 rounded-xl text-black font-bold cursor-pointer"
           >
-            Save
+            Edit
           </button>
         </div>
       </Form>

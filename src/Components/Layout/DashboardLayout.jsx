@@ -184,151 +184,99 @@ const DashboardLayout = () => {
       label: <NavLink to="categories">Categories</NavLink>,
     },
     {
-      key: "jobs",
+      key: "redeem",
       icon: (
         <img
-          src={DashboardLogos.two}
-          alt="jobs"
+          src={DashboardLogos.seven}
+          alt="redeem"
           width={16}
           height={16}
           style={{
-            filter: location.pathname.includes("jobs")
+            filter: location.pathname.includes("redeem")
               ? "brightness(0) invert(1)"
               : undefined,
           }}
         />
       ),
-      label: <NavLink to="jobs">Jobs</NavLink>,
+      label: <NavLink to="redeem">Redeem Request</NavLink>,
+    },
+    {
+      key: "quote",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="quote"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("quote")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="quote">Quote</NavLink>,
+    },
+    {
+      key: "feedback",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="feedback"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("feedback")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="feedback">Feedback</NavLink>,
+    },
+    {
+      key: "faqs",
+      icon: (
+        <img
+          src={DashboardLogos.seven}
+          alt="faqs"
+          width={16}
+          height={16}
+          style={{
+            filter: location.pathname.includes("faqs")
+              ? "brightness(0) invert(1)"
+              : undefined,
+          }}
+        />
+      ),
+      label: <NavLink to="faqs">FAQ</NavLink>,
     },
 
     {
-      key: "drivers",
-      icon: (
-        <img
-          src={DashboardLogos.four}
-          alt="drivers"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("drivers")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="drivers">Drivers</NavLink>,
-    },
-
-    {
-      key: "company",
-      icon: (
-        <img
-          src={DashboardLogos.five}
-          alt="company"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("company")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="company">Company</NavLink>,
-    },
-    {
-      key: "dispatchers",
-      icon: (
-        <img
-          src={DashboardLogos.six}
-          alt="dispatchers"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("dispatchers")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="dispatchers">Dispatchers</NavLink>,
-    },
-
-    {
-      key: "transactions",
-      icon: (
-        <img
-          src={DashboardLogos.eight}
-          alt="transactions"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("transactions")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="transactions">Transactions</NavLink>,
-    },
-    {
-      key: "pending-payout",
-      icon: (
-        <img
-          src={DashboardLogos.nine}
-          alt="pending-payout"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("pending-payout")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="pending-payout">Pending Payout</NavLink>,
-    },
-    {
-      key: "subscription",
-      icon: (
-        <img
-          src={DashboardLogos.ten}
-          alt="subscription"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("subscription")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="subscription">Subscription</NavLink>,
-    },
-    {
-      key: "settings",
-      label: <span className="">Settings</span>,
+      key: "documentation",
+      label: <span className="">Documentation</span>,
       icon: (
         <img
           src={DashboardLogos.eleven}
-          alt="settings"
+          alt="documentation"
           width={16}
           height={16}
         />
       ),
       children: [
         {
-          key: "profile",
+          key: "faqs",
           icon: (
             <img
-              src={DashboardLogos.twelve}
-              alt="profile"
+              src={DashboardLogos.fifteen}
+              alt="faqs"
               width={16}
               height={16}
             />
           ),
-          label: <NavLink to="setting">profile</NavLink>,
+          label: <NavLink to="documentation/faqs">FAQ</NavLink>,
         },
+
         {
           key: "privacy",
           icon: (
@@ -339,7 +287,7 @@ const DashboardLayout = () => {
               height={16}
             />
           ),
-          label: <NavLink to="privacy">Privacy Policy</NavLink>,
+          label: <NavLink to="documentation/privacy">Privacy Policy</NavLink>,
         },
         {
           key: "terms",
@@ -351,66 +299,44 @@ const DashboardLayout = () => {
               height={16}
             />
           ),
-          label: <NavLink to="terms">Terms of Service</NavLink>,
-        },
-        {
-          key: "faq",
-          icon: (
-            <img
-              src={DashboardLogos.fifteen}
-              alt="faq"
-              width={16}
-              height={16}
-            />
-          ),
-          label: <NavLink to="faq">FAQ</NavLink>,
+          label: <NavLink to="documentation/terms">Terms of Service</NavLink>,
         },
       ],
     },
     {
-      key: "add-admin",
+      key: "setting",
       icon: (
         <img
-          src={DashboardLogos.sixteen}
-          alt="add-admin"
+          src={DashboardLogos.seven}
+          alt="setting"
           width={16}
           height={16}
           style={{
-            filter: location.pathname.includes("add-admin")
-              ? "brightness(1) invert(0)"
+            filter: location.pathname.includes("setting")
+              ? "brightness(0) invert(1)"
               : undefined,
           }}
         />
       ),
-      label: <NavLink to="add-admin">Add Admin</NavLink>,
+      label: <NavLink to="setting">Setting Profile</NavLink>,
     },
-
-    // {
-    //   key: "data-management",
-    //   label: <span className="">Data Management</span>,
-    //   icon: (
-    //     <img src={AllIcons.data} alt="data-management" width={16} height={16} />
-    //   ),
-    //   children: [
-    //     {
-    //       key: "privacy",
-    //       icon: (
-    //         <img src={AllIcons.privacy} alt="privacy" width={16} height={16} />
-    //       ),
-    //       label: <NavLink to="privacy">Privacy Policy</NavLink>,
-    //     },
-    //     {
-    //       key: "terms",
-    //       icon: <img src={AllIcons.terms} alt="terms" width={16} height={16} />,
-    //       label: <NavLink to="terms">Terms of Service</NavLink>,
-    //     },
-    //     {
-    //       key: "faq",
-    //       icon: <img src={AllIcons.faq} alt="faq" width={16} height={16} />,
-    //       label: <NavLink to="faq">FAQ</NavLink>,
-    //     },
-    //   ],
-    // },
+    {
+      key: "logout",
+      icon: (
+        <img
+          src={DashboardLogos.seventeen}
+          alt="logout"
+          width={16}
+          height={16}
+          style={{ color: "#222222", fontSize: "16px" }}
+        />
+      ),
+      label: (
+        <div onClick={() => localStorage.removeItem("home_care_user")}>
+          <NavLink to="/signin">Log Out</NavLink>
+        </div>
+      ),
+    },
   ];
 
   const companyOwner = [
@@ -546,23 +472,7 @@ const DashboardLayout = () => {
   ];
 
   const commonItems = [
-    {
-      key: "logout",
-      icon: (
-        <img
-          src={DashboardLogos.seventeen}
-          alt="logout"
-          width={16}
-          height={16}
-          style={{ color: "#222222", fontSize: "16px" }}
-        />
-      ),
-      label: (
-        <div onClick={() => localStorage.removeItem("home_care_user")}>
-          <NavLink to="/signin">Log Out</NavLink>
-        </div>
-      ),
-    },
+ 
   ];
 
   // Select the appropriate menu items based on user role
