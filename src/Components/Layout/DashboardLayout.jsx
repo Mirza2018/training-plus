@@ -6,22 +6,25 @@ import { Layout, Menu, Typography } from "antd";
 import Sider from "antd/es/layout/Sider";
 import { Content, Header } from "antd/es/layout/layout";
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import {
   Link,
   NavLink,
   Outlet,
   ScrollRestoration,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 import TopLoadingBar from "react-top-loading-bar";
 import {
-  AllIcons,
   AllImages,
-  DashboardLogos,
+  DashboardLogos
 } from "../../../public/images/AllImages";
+import { clearAuth } from "../../redux/slices/authSlice";
 
 const DashboardLayout = () => {
-  const userRole = JSON.parse(localStorage.getItem("home_care_user")); // Parse the stored JSON string
+  const dispatch = useDispatch();
+  const navigate = useNavigate(); // Parse the stored JSON string
 
   const location = useLocation();
   const pathSegment = location.pathname.split("/").pop();
@@ -333,151 +336,154 @@ const DashboardLayout = () => {
         />
       ),
       label: (
-        <div onClick={() => localStorage.removeItem("home_care_user")}>
+        <div
+          onClick={() => {
+            dispatch(clearAuth());
+            navigate("/signin");
+          }}
+        >
           <NavLink to="/signin">Log Out</NavLink>
         </div>
       ),
     },
   ];
 
-  const companyOwner = [
-    {
-      key: "overview",
-      icon: (
-        <img
-          src={DashboardLogos.one}
-          alt="overview"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("overview")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="overview">Overview</NavLink>,
-    },
-    {
-      key: "jobs",
-      icon: (
-        <img
-          src={DashboardLogos.two}
-          alt="jobs"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("jobs")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="jobs">Jobs</NavLink>,
-    },
-    {
-      key: "drivers",
-      icon: (
-        <img
-          src={DashboardLogos.four}
-          alt="drivers"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("drivers")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="drivers">Drivers</NavLink>,
-    },
+  // const companyOwner = [
+  //   {
+  //     key: "overview",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.one}
+  //         alt="overview"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("overview")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="overview">Overview</NavLink>,
+  //   },
+  //   {
+  //     key: "jobs",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.two}
+  //         alt="jobs"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("jobs")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="jobs">Jobs</NavLink>,
+  //   },
+  //   {
+  //     key: "drivers",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.four}
+  //         alt="drivers"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("drivers")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="drivers">Drivers</NavLink>,
+  //   },
 
-    {
-      key: "dispatchers",
-      icon: (
-        <img
-          src={DashboardLogos.six}
-          alt="dispatchers"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("dispatchers")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="dispatchers">Dispatchers</NavLink>,
-    },
-    {
-      key: "transactions",
-      icon: (
-        <img
-          src={DashboardLogos.eight}
-          alt="transactions"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("transactions")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="transactions">Transactions</NavLink>,
-    },
-    {
-      key: "pending_payouts",
-      icon: (
-        <img
-          src={DashboardLogos.nine}
-          alt="pending_payouts"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("pending_payouts")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="pending_payouts">Pending Payouts</NavLink>,
-    },
-    {
-      key: "settings",
-      label: <span className="">Settings</span>,
-      icon: (
-        <img
-          src={DashboardLogos.eleven}
-          alt="settings"
-          width={16}
-          height={16}
-        />
-      ),
-      children: [
-        {
-          key: "profile",
-          icon: (
-            <img
-              src={DashboardLogos.twelve}
-              alt="profile"
-              width={16}
-              height={16}
-            />
-          ),
-          label: <NavLink to="setting">profile</NavLink>,
-        },
-      ],
-    },
-  ];
+  //   {
+  //     key: "dispatchers",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.six}
+  //         alt="dispatchers"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("dispatchers")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="dispatchers">Dispatchers</NavLink>,
+  //   },
+  //   {
+  //     key: "transactions",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.eight}
+  //         alt="transactions"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("transactions")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="transactions">Transactions</NavLink>,
+  //   },
+  //   {
+  //     key: "pending_payouts",
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.nine}
+  //         alt="pending_payouts"
+  //         width={16}
+  //         height={16}
+  //         style={{
+  //           filter: location.pathname.includes("pending_payouts")
+  //             ? "brightness(0) invert(1)"
+  //             : undefined,
+  //         }}
+  //       />
+  //     ),
+  //     label: <NavLink to="pending_payouts">Pending Payouts</NavLink>,
+  //   },
+  //   {
+  //     key: "settings",
+  //     label: <span className="">Settings</span>,
+  //     icon: (
+  //       <img
+  //         src={DashboardLogos.eleven}
+  //         alt="settings"
+  //         width={16}
+  //         height={16}
+  //       />
+  //     ),
+  //     children: [
+  //       {
+  //         key: "profile",
+  //         icon: (
+  //           <img
+  //             src={DashboardLogos.twelve}
+  //             alt="profile"
+  //             width={16}
+  //             height={16}
+  //           />
+  //         ),
+  //         label: <NavLink to="setting">profile</NavLink>,
+  //       },
+  //     ],
+  //   },
+  // ];
 
-  const commonItems = [
- 
-  ];
+  const commonItems = [];
 
   // Select the appropriate menu items based on user role
-  const menuItems = userRole?.role === "admin" ? adminMenuItems : companyOwner;
+  const menuItems = adminMenuItems
 
   const [progress, setProgress] = useState(0);
 

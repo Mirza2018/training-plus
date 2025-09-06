@@ -51,12 +51,7 @@ function AuthRedirect() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("home_care_user"));
-    if (user && user.role) {
-      navigate(`/${user.role}/overview`, { replace: true });
-    } else {
-      navigate("/signin", { replace: true });
-    }
+    navigate(`/admin/overview`, { replace: true });
   }, [navigate]);
 
   // Optionally display a loading indicator

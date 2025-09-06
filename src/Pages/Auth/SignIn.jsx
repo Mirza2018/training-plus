@@ -1,16 +1,52 @@
 import { Link, useNavigate } from "react-router-dom";
 import { AllImages } from "../../../public/images/AllImages";
 import { Button, Checkbox, Form, Input, Select, Typography } from "antd";
+import { useUserLoginMutation } from "../../redux/api/authApi";
 import { MdEmail } from "react-icons/md";
 import { IoMdLock } from "react-icons/io";
+import { useDispatch } from "react-redux";
+import Cookies from "universal-cookie";
+import { jwtDecode } from "jwt-decode";
+import { toast } from "sonner";
+import { setAccessToken, setUserInfo } from "../../redux/slices/authSlice";
 const SignIn = () => {
+  const [userLogin] = useUserLoginMutation();
+  const dispatch = useDispatch();
   const navigate = useNavigate(); // useNavigate hook for navigation
+  const cookies = new Cookies();
 
-  const onFinish = (values) => {
-    localStorage.removeItem("home_care_user");
-    const data = { ...values, role: "admin" };
-    localStorage.setItem("home_care_user", JSON.stringify(data));
-    navigate("/"); // Correct use of navigate function
+  const onFinish = async (values) => {
+    const toastId = toast.loading(" Logging in...");
+    console.log("training_plus:", values);
+
+    try {
+      const res = await userLogin(values).unwrap();
+      const decodeToken = jwtDecode(res?.data?.accessToken);
+
+      dispatch(setAccessToken(res?.data?.accessToken));
+      dispatch(setUserInfo(decodeToken));
+      console.log("res: ", res, decodeToken);
+      cookies.set("training_plus_accessToken", res?.data?.accessToken);
+      toast.success(res.message, {
+        id: toastId,
+        duration: 2000,
+      });
+      navigate("/dashboard");
+    } catch (error) {
+      console.error("Login Error:", error); // Log the error for debugging
+
+      toast.error(
+        error?.data?.message ||
+          error?.error ||
+          "An error occurred during Login",
+        {
+          id: toastId,
+          duration: 2000,
+        }
+      );
+    }
+
+    return;
   };
   return (
     <div className=" ">
@@ -81,7 +117,7 @@ const SignIn = () => {
                 className="!py-3 text-xl !bg-line-color placeholder:text-main-color"
               />
             </Form.Item>
-       
+
             {/* <div className="flex justify-between items-center mt-10 ">
               <Checkbox className="!text-main-color">Remember me</Checkbox>
               <Link to="/forgot-password" className="!underline">
