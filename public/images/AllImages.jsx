@@ -27,7 +27,8 @@ import thirteen from "./dashboard-logo/13.svg";
 import fourteen from "./dashboard-logo/14.svg";
 import fifteen from "./dashboard-logo/15.svg";
 import sixteen from "./dashboard-logo/16.svg";
-import seventeen from "./dashboard-logo/17.svg";
+import seventeen from "./dashboard-logo/17.svg"; 
+import dot from "./dashboard-logo/dot.svg"; 
 
 // import profile from "./profileImage.png";
 import userImage from "./userImage.png";
@@ -126,6 +127,7 @@ export const DashboardLogos = {
   fifteen,
   sixteen,
   seventeen,
+  dot
 };
 
 export const AuthImages = {

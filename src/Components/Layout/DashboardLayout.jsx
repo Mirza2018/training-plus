@@ -102,7 +102,7 @@ const DashboardLayout = () => {
       key: "users",
       icon: (
         <img
-          src={DashboardLogos.three}
+          src={DashboardLogos.two}
           alt="users"
           width={16}
           height={16}
@@ -119,7 +119,7 @@ const DashboardLayout = () => {
       key: "workouts",
       icon: (
         <img
-          src={DashboardLogos.seven}
+          src={DashboardLogos.three}
           alt="workouts"
           width={16}
           height={16}
@@ -136,7 +136,7 @@ const DashboardLayout = () => {
       key: "challenges",
       icon: (
         <img
-          src={DashboardLogos.seven}
+          src={DashboardLogos.four}
           alt="challenges"
           width={16}
           height={16}
@@ -153,7 +153,7 @@ const DashboardLayout = () => {
       key: "earnings",
       icon: (
         <img
-          src={DashboardLogos.seven}
+          src={DashboardLogos.five}
           alt="earnings"
           width={16}
           height={16}
@@ -170,7 +170,7 @@ const DashboardLayout = () => {
       key: "categories",
       icon: (
         <img
-          src={DashboardLogos.seven}
+          src={DashboardLogos.six}
           alt="categories"
           width={16}
           height={16}
@@ -234,30 +234,13 @@ const DashboardLayout = () => {
       ),
       label: <NavLink to="feedback">Feedback</NavLink>,
     },
-    {
-      key: "faqs",
-      icon: (
-        <img
-          src={DashboardLogos.seven}
-          alt="faqs"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("faqs")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="faqs">FAQ</NavLink>,
-    },
 
     {
       key: "documentation",
       label: <span className="">Documentation</span>,
       icon: (
         <img
-          src={DashboardLogos.eleven}
+          src={DashboardLogos.seven}
           alt="documentation"
           width={16}
           height={16}
@@ -268,10 +251,16 @@ const DashboardLayout = () => {
           key: "faqs",
           icon: (
             <img
-              src={DashboardLogos.fifteen}
+              src={DashboardLogos.dot}
+              className="w-2 h-2"
               alt="faqs"
-              width={16}
-              height={16}
+              width={4}
+              height={4}
+              style={{
+                filter: location.pathname.includes("faqs")
+                  ? "brightness(0) invert(1)"
+                  : undefined,
+              }}
             />
           ),
           label: <NavLink to="documentation/faqs">FAQ</NavLink>,
@@ -281,10 +270,16 @@ const DashboardLayout = () => {
           key: "privacy",
           icon: (
             <img
-              src={DashboardLogos.thirteen}
+              src={DashboardLogos.dot}
+              className="w-2 h-2"
               alt="privacy"
-              width={16}
-              height={16}
+              width={4}
+              height={4}
+              style={{
+                filter: location.pathname.includes("privacy")
+                  ? "brightness(0) invert(1)"
+                  : undefined,
+              }}
             />
           ),
           label: <NavLink to="documentation/privacy">Privacy Policy</NavLink>,
@@ -293,10 +288,16 @@ const DashboardLayout = () => {
           key: "terms",
           icon: (
             <img
-              src={DashboardLogos.fourteen}
+              src={DashboardLogos.dot}
+              className="w-2 h-2"
               alt="terms"
-              width={16}
-              height={16}
+              width={4}
+              height={4}
+              style={{
+                filter: location.pathname.includes("terms")
+                  ? "brightness(0) invert(1)"
+                  : undefined,
+              }}
             />
           ),
           label: <NavLink to="documentation/terms">Terms of Service</NavLink>,
@@ -307,7 +308,7 @@ const DashboardLayout = () => {
       key: "setting",
       icon: (
         <img
-          src={DashboardLogos.seven}
+          src={DashboardLogos.eight}
           alt="setting"
           width={16}
           height={16}
@@ -324,7 +325,7 @@ const DashboardLayout = () => {
       key: "logout",
       icon: (
         <img
-          src={DashboardLogos.seventeen}
+          src={DashboardLogos.nine}
           alt="logout"
           width={16}
           height={16}
@@ -504,7 +505,7 @@ const DashboardLayout = () => {
   return (
     <div className="h-screen ">
       <TopLoadingBar
-        color="#202020" // Customize the color
+        color="#fcd34d" // Customize the color
         progress={progress} // Dynamic progress based on state
         height={5} // Customize height of the bar
         onLoaderFinished={() => setProgress(0)} // Reset after loading
