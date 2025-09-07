@@ -1,27 +1,15 @@
-import { SearchOutlined } from "@ant-design/icons";
-import { Form, Input, Modal } from "antd";
-import React, { useEffect, useState } from "react";
-import Categories from "../../../Components/SuperAdmin/ServiceAndCategoriesPage/Categories";
-import axios from "axios";
+import { useState } from "react";
 import { IoMdAdd } from "react-icons/io";
+import Categories from "../../../Components/SuperAdmin/ServiceAndCategoriesPage/Categories";
+import Loading from "../../../Components/UI/Loading";
+import { useWorkoutListQuery } from "../../../redux/api/adminApi";
 import AddWorkOut from "./AddWorkOut";
+import SeleteWorkOut from "./SeleteWorkOut";
 
 const ServiceAndCategories = () => {
+  const { data, isLoading } = useWorkoutListQuery();
   const [addCompanyDispatcher, setAddCompanyDispatcher] = useState(false);
-  const [data, setData] = useState([]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get("/data/categorySerivce.json");
-        setData(response?.data);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
 
   return (
     <div className="min-h-[90vh]  ">
@@ -99,21 +87,24 @@ const ServiceAndCategories = () => {
               </div>
             </Modal> */}
           </div>{" "}
-          <AddWorkOut
+          <SeleteWorkOut
             addCompanyDispatcher={addCompanyDispatcher}
             setAddCompanyDispatcher={setAddCompanyDispatcher}
           />
-          {/* <AllDispatchers /> */}
+          {/* <AddWorkOut
+            addCompanyDispatcher={addCompanyDispatcher}
+            setAddCompanyDispatcher={setAddCompanyDispatcher}
+          /> */}
         </div>
       </div>
-      {data ? (
+      {isLoading ? (
+        <Loading />
+      ) : (
         <>
-          {Object.entries(data).map(([key, value]) => {
-            return <Categories key={key} name={key} data={value} />;
+          {data?.data?.attributes.map((value) => {
+            return <Categories key={value?._id} data={value} />;
           })}
         </>
-      ) : (
-        "loading..."
       )}
     </div>
   );

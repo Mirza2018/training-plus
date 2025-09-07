@@ -5,23 +5,27 @@ import ServiceTable from "./ServiceTable";
 import { IoMdAdd } from "react-icons/io";
 import { Button, Form, Input, Modal, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
-const Categories = ({ data, name }) => {
+import Loading from "../../UI/Loading";
+const Categories = ({ data }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [addCategory, setIsCategory] = useState(false);
 
+
   if (!data) {
-    return <p>loading...</p>;
+    return <Loading/>;
   }
   const handleFrom = (value) => {
     console.log(value);
   };
+
+  
   return (
     <div className="w-[97%] mx-auto">
       <div
         className=" rounded-xl text-primary-text-color mt-5 bg-secondary-color p-3 flex justify-between items-center"
         style={{ boxShadow: " 0px 1px 2px 0px rgba(16, 24, 40, 0.05)" }}
       >
-        <h1 className="text-2xl  font-bold capitalize ">{name}</h1>
+        <h1 className="text-2xl  font-bold capitalize ">{data?.sportName}</h1>
         <div className="flex justify-center items-center gap-2 ">
           <button>
             <img src={CategoryLogos.editIcon} alt="" />
@@ -43,7 +47,7 @@ const Categories = ({ data, name }) => {
         {isOpen && (
           <>
             {" "}
-            <ServiceTable data={data} pageSize={12} />
+            <ServiceTable id={data?._id} data={data} pageSize={12} />
             <button
               onClick={() => setIsCategory(true)}
               className="bg-white text-black text-xl font-black flex items-center justify-center gap-1 px-3 rounded cursor-pointer py-2 mb-10"

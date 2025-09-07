@@ -1,27 +1,28 @@
-import { useMemo } from "react";
+import { UpCircleOutlined, UploadOutlined } from "@ant-design/icons";
 import {
-  Modal,
-  Form,
-  Input,
-  Select,
-  Upload,
   Button,
   Divider,
-  message,
+  Form,
+  Input,
+  Modal,
+  Select,
   Tooltip,
+  Upload,
 } from "antd";
-import { UpCircleOutlined, UploadOutlined } from "@ant-design/icons";
+import { useMemo } from "react";
 import { BiTrash, BiUpload } from "react-icons/bi";
 import { IoMdAdd } from "react-icons/io";
+import { toast } from "sonner";
+import { useWorkoutCreateMutation } from "../../../redux/api/adminApi";
 // import type { UploadProps } from "antd";
 
-
-const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
+const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
+  const [workoutAdd] = useWorkoutCreateMutation();
   const [form] = Form.useForm();
 
   const initialValues = useMemo(
     () => ({
-      chapters: [
+      chaptersAll: [
         {
           videos: [
             {
@@ -39,9 +40,123 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
     maxCount: 1,
     showUploadList: { showRemoveIcon: true },
   };
+  function getVideoDuration(videoFile) {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement("video");
+      video.preload = "metadata";
+
+      // Handle the file as a Blob or Object URL
+      const videoUrl =
+        videoFile instanceof Blob ? URL.createObjectURL(videoFile) : videoFile;
+
+      // When the video metadata is loaded, resolve with the duration
+      video.onloadedmetadata = function () {
+        resolve(video.duration); // Video duration in seconds
+      };
+
+      // If the video file cannot be loaded, reject the promise
+      video.onerror = function () {
+        reject("Error loading video");
+      };
+
+      video.src = videoUrl; // Set video source to the file URL or Blob URL
+    });
+  }
 
   const handleFinish = async (values) => {
+    const toastId = toast.loading("Worout is adding...");
+
+    // console.log(data);
+    // console.log(values?.thumbnail[0]?.originFileObj);
+    // console.log(values?.preview[0]?.originFileObj);
+    // console.log(values.chapters);
+
+    const details = [];
+
+    // (async function () {
+    for (let index = 0; index < values.chaptersAll.length; index++) {
+      const chapter = values.chaptersAll[index];
+
+      if (!chapter.videos) continue;
+
+      const chapterDetails = {
+        name: `Chapter ${index + 1}`,
+        videos: [],
+      };
+
+      for (let video of chapter.videos) {
+        const duration = await getVideoDuration(
+          video.video[0].originFileObj
+        ).catch(() => 600); // Default to 600 if error occurs
+
+        chapterDetails.videos.push({
+          title: video.title,
+          duration: duration,
+        });
+      }
+
+      details.push(chapterDetails);
+    }
+
+    //  console.log(details);
+    // })();
+
+    const chapterVideoThumbnail = values.chaptersAll.flatMap((chapter) =>
+      chapter.videos.map((video) => video.thumbnail[0]?.originFileObj)
+    );
+    const chapterVideo = values.chaptersAll.flatMap((chapter) =>
+      chapter.videos.map((video) => video.video[0]?.originFileObj)
+    );
+
+    // console.log(chapterVideoThumbnail, chapterVideo);
+
+    const data = {
+      sports: categoryId?.id,
+      ...values,
+      chapters: details,
+    };
+    delete data.chaptersAll;
+    delete data.preview;
+    delete data.thumbnail;
+
+    const formData = new FormData();
+    console.log(data);
     console.log(values);
+    console.log(details);
+
+    formData.append("data", JSON.stringify(data));
+    // return;
+    chapterVideoThumbnail.forEach((image) => {
+      if (image) {
+        formData.append("chapterVideoThumbnail", image);
+      }
+    });
+    chapterVideo.forEach((video) => {
+      if (video) {
+        formData.append("chapterVideoFile", video);
+      }
+    });
+
+    formData.append("thumbnail", values?.thumbnail[0]?.originFileObj);
+    formData.append("previewVideo", values?.preview[0]?.originFileObj);
+    try {
+      const res = await workoutAdd(formData).unwrap();
+      console.log(res);
+      toast.success("Workout add successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      //  navigate.push("/");
+      form.resetFields();
+      setAddVideo(false);
+    } catch (error) {
+      console.log(error);
+      toast.error("There is an problem , please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      setAddVideo(false);
+    }
   };
 
   return (
@@ -52,8 +167,8 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
             Add Workout Video
           </div>
         }
-        open={addCompanyDispatcher}
-        onCancel={() => setAddCompanyDispatcher(false)}
+        open={addVideo}
+        onCancel={() => setAddVideo(false)}
         footer={null}
         width={500}
         destroyOnClose
@@ -70,7 +185,7 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
           >
             <Form.Item
               label={<span className="font-semibold">Workout Title</span>}
-              name="workoutTitle"
+              name="title"
               rules={[
                 { required: true, message: "Please add a workout title" },
               ]}
@@ -82,7 +197,7 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
               />
             </Form.Item>
 
-            <Form.Item
+            {/* <Form.Item
               label={<span className="font-semibold">Select Sports</span>}
               name="sport"
               rules={[{ required: true, message: "Please select a sport" }]}
@@ -97,7 +212,7 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
                   { label: "Weight Lifting", value: "weight_lifting" },
                 ]}
               />
-            </Form.Item>
+            </Form.Item> */}
 
             <Form.Item
               label={<span className="font-semibold">Workout Description</span>}
@@ -137,7 +252,7 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
               getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
               rules={[{ required: true, message: "Please upload a preview" }]}
             >
-              <Upload {...uploadCommonProps} accept="video/*,image/*">
+              <Upload {...uploadCommonProps} accept="video/*">
                 <Button
                   size="large"
                   className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
@@ -157,9 +272,9 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
                 size="large"
                 placeholder="Add user type"
                 options={[
-                  { label: "Beginner", value: "beginner" },
-                  { label: "Intermediate", value: "intermediate" },
-                  { label: "Advanced", value: "advanced" },
+                  { value: "athlete", label: "Athlete" },
+                  { value: "coach", label: "Coach" },
+                  { value: "parent", label: "Parent" },
                 ]}
               />
             </Form.Item>
@@ -175,9 +290,9 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
                 size="large"
                 placeholder="Add skill level"
                 options={[
-                  { label: "Level 1", value: "l1" },
-                  { label: "Level 2", value: "l2" },
-                  { label: "Level 3", value: "l3" },
+                  { value: "beginner", label: "Beginner" },
+                  { value: "intermediate", label: "Intermediate" },
+                  { value: "advance", label: "Advance" },
                 ]}
               />
             </Form.Item>
@@ -193,33 +308,52 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
                 size="large"
                 placeholder="Add age group"
                 options={[
-                  { label: "Kids", value: "kids" },
-                  { label: "Teens", value: "teens" },
-                  { label: "Adults", value: "adults" },
+                  { value: "youth", label: "Youth" },
+                  { value: "teen", label: "Teen" },
+                  { value: "adult", label: "Adult" },
                 ]}
               />
             </Form.Item>
 
             <Form.Item
-              label={<span className="font-semibold">Goals</span>}
-              name="goals"
+              label={<span className="font-semibold">Goal</span>}
+              name="goal"
               rules={[{ required: true, message: "Please choose a goal" }]}
             >
               <Select
                 size="large"
                 placeholder="Add goals"
                 options={[
-                  { label: "Improve Skills", value: "improve_skills" },
-                  { label: "Build Endurance", value: "endurance" },
-                  { label: "Lose Weight", value: "lose_weight" },
-                  { label: "Strength Training", value: "strength" },
+                  { value: "improve-skill", label: "Improve Skill" },
+                  { value: "strength&fitness", label: "Strength & Fitness" },
+                  { value: "workout-recovery", label: "Workout Recovery" },
+                  {
+                    value: "enhance-mental-toughness",
+                    label: "Enhance Mental Toughness",
+                  },
+                  {
+                    value: "tryouts",
+                    label: "Tryouts",
+                  },
+                  {
+                    value: "fun&stay",
+                    label: "Fun & Stay",
+                  },
+                  {
+                    value: "compete-friends",
+                    label: "Compete Friends",
+                  },
+                  {
+                    value: "nutrition&eat ",
+                    label: "Nutrition & Eat",
+                  },
                 ]}
               />
             </Form.Item>
 
             <Divider />
 
-            <Form.List name="chapters">
+            <Form.List name="chaptersAll">
               {(chapterFields, { add: addChapter, remove: removeChapter }) => (
                 <div className="space-y-8">
                   {chapterFields.map((chapterField, chapterIndex) => (
@@ -379,11 +513,7 @@ const AddWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
             <Divider />
 
             <div className="flex items-center justify-end gap-3">
-              <Button
-                onClick={() => setAddCompanyDispatcher(false)}
-                danger
-                size="large"
-              >
+              <Button onClick={() => setAddVideo(false)} danger size="large">
                 Cancel
               </Button>
               <Button

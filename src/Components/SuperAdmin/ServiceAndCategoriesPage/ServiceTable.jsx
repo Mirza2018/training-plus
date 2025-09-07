@@ -3,55 +3,52 @@ import { Button, Input, Modal, Space, Table, Tooltip } from "antd";
 import { GoEye } from "react-icons/go";
 import { AiOutlineStop } from "react-icons/ai";
 import { AllImages, CategoryLogos } from "../../../../public/images/AllImages";
+import { useWorkoutDetailsQuery } from "../../../redux/api/adminApi";
+import { BiSolidEdit } from "react-icons/bi";
+import EditWorkOut from "../../../Pages/Role/SuperAdmin/EditWorkOut";
+import { getImage } from "../../../redux/lib/getImage";
 
-const ServiceTable = ({ data, pageSize = 0 }) => {
+const ServiceTable = ({ pageSize = 0, id }) => {
+  const { data, isLoading } = useWorkoutDetailsQuery({ id: id, limit: 10 });
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
+  console.log(data?.data?.attributes);
+
   const columns = [
     {
-      title: "Icon",
-      dataIndex: "service_name",
-      key: "service_name",
-      render: () => (
-        <div>
-          <img
-            className="w-10 aspect-square rounded-full object-cover"
-            src={CategoryLogos.categoryLogo}
-          />
-        </div>
-      ),
+      title: "UID",
+      dataIndex: "_id",
+      key: "_id",
+      render: (_, record, index) => <p className="capitalize">{index + 1}</p>,
+    },
+
+    {
+      title: "Workout Title",
+      dataIndex: "title",
+      key: "title",
+      render: (text) => <p className="capitalize">{text}</p>,
     },
     {
-      title: "Service Name",
-      dataIndex: "service_name",
-      key: "service_name",
+      title: "User Type",
+      dataIndex: "userType",
+      key: "userType",
+      render: (text) => <p className="capitalize">{text}</p>,
     },
     {
-      title: "Category",
-      dataIndex: "category",
-      key: "category",
+      title: "Age Group",
+      dataIndex: "ageGroup",
+      key: "ageGroup",
+      render: (text) => <p className="capitalize">{text}</p>,
     },
     {
-      title: "Short Description",
-      dataIndex: "short_description",
-      key: "short_description",
+      title: "Goals",
+      dataIndex: "goal",
+      key: "goal",
+      render: (text) => <p className="capitalize">{text}</p>,
     },
-    {
-      title: "Base",
-      dataIndex: "base",
-      key: "base",
-    },
-    {
-      title: "Mileage Fee (Per mile)",
-      dataIndex: "mileage_fee_per_mile",
-      key: "mileage_fee_per_mile",
-    },
-    {
-      title: "Toll Fee",
-      dataIndex: "toll_fee",
-      key: "toll_fee",
-    },
+
     {
       title: "Action",
       key: "action",
@@ -65,6 +62,8 @@ const ServiceTable = ({ data, pageSize = 0 }) => {
           </button> */}
           {/* View Details Tooltip */}
           <Tooltip placement="right" title="View Details">
+            {console.log(getImage(record.thumbnail))}
+
             <button
               onClick={() => {
                 setIsCustomerModalOpen(true);
@@ -86,6 +85,17 @@ const ServiceTable = ({ data, pageSize = 0 }) => {
               <img src={CategoryLogos.deleteIcon} alt="" />
             </button>
           </Tooltip>
+          <Tooltip placement="right" title="Edit Workout">
+            <button
+              onClick={() => {
+                setIsEdit(true);
+                setCostomerData(record);
+              }}
+              className="!p-0 cursor-pointer"
+            >
+              <BiSolidEdit className="text-2xl" />
+            </button>
+          </Tooltip>
         </Space>
       ),
     },
@@ -96,8 +106,8 @@ const ServiceTable = ({ data, pageSize = 0 }) => {
       <Table
         bordered
         columns={columns}
-        dataSource={data} // Use the filtered data here based on selected company
-        // loading={loading}
+        dataSource={data?.data?.attributes} // Use the filtered data here based on selected company
+        loading={isLoading}
         pagination={pageSize > 0 ? { pageSize } : false}
         rowKey="id"
         scroll={{ x: true }}
@@ -111,9 +121,7 @@ const ServiceTable = ({ data, pageSize = 0 }) => {
         footer={null}
       >
         <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
-          <h1 className="text-3xl font-black  text-center">
-            Service Details
-          </h1>
+          <h1 className="text-3xl font-black  text-center">Service Details</h1>
           <img
             src={CategoryLogos.categoryLogo}
             alt=""
@@ -164,6 +172,7 @@ const ServiceTable = ({ data, pageSize = 0 }) => {
           </div>
         </div>
       </Modal>
+      <EditWorkOut setIsEdit={setIsEdit} isEdit={isEdit} data={costomerData} />
     </div>
   );
 };

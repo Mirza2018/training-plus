@@ -30,7 +30,7 @@ export const mainTheme = {
       colorPrimaryTextActive: "#202020",
     },
     Input: {
-      colorText: "#D6B83F",
+      colorText: "#000000",
 
       activeBg: "#EFEFEF",
       activeBorderColor: "#EFEFEF",
