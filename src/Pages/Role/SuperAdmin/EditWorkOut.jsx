@@ -22,23 +22,64 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
   const [form] = Form.useForm();
 
   // Initial Values for the form
+  const chaptersAll = (data?.chapters ?? []).map((ch, chIdx) => ({
+    name: ch.name,
+    originalIndex: chIdx,
+    videos: (ch?.videos ?? []).map((v, vIdx) => ({
+      title: v.title,
+      duration: v.duration,
+      originalVideoIndex: vIdx,
+      thumbnail: v.thumbnail
+        ? [
+            {
+              uid: `-${chIdx}-${vIdx}-thumb`,
+              name: "thumbnail.png",
+              status: "done",
+              url: getImage(v.thumbnail),
+            },
+          ]
+        : [],
+      videoFile: v.videoUrl
+        ? [
+            {
+              uid: `-${chIdx}-${vIdx}-video`,
+              name: "video.mp4",
+              status: "done",
+              url: getImage(v.videoUrl),
+            },
+          ]
+        : [],
+    })),
+  }));
   const initialValues = useMemo(() => {
     return {
-      title: data?.title || "",
-      description: data?.description || "",
-      userType: data?.userType || "athlete",
-      skillLevel: data?.skillLevel || "beginner",
-      ageGroup: data?.ageGroup || "youth",
-      goal: data?.goal || "improve-skill",
-      chaptersAll:
-        data?.chapters?.map((chapter, chapterIndex) => ({
-          name: chapter.name,
-          videos: chapter.videos.map((video, videoIndex) => ({
-            title: video.title,
-            videoFile: video.videoUrl ? [getImage(video.videoUrl)] : [],
-            thumbnail: video.thumbnail ? [getImage(video.thumbnail)] : [],
-          })),
-        })) || [],
+      title: data?.title,
+      description: data?.description,
+      userType: data?.userType,
+      skillLevel: data?.skillLevel,
+      ageGroup: data?.ageGroup,
+      goal: data?.goal,
+      thumbnail: data.thumbnail
+        ? [
+            {
+              uid: "-thumb",
+              name: "thumb.png",
+              status: "done",
+              url: getImage(data.thumbnail),
+            },
+          ]
+        : [],
+      previewVideo: data.previewVideo
+        ? [
+            {
+              uid: "-prev",
+              name: "prev.mp4",
+              status: "done",
+              url: getImage(data.previewVideo),
+            },
+          ]
+        : [],
+      chaptersAll,
     };
   }, [data]);
 
@@ -48,142 +89,235 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
     maxCount: 1,
     showUploadList: { showRemoveIcon: true },
   };
-const getVideoDuration = (videoFile) => {
-  return new Promise((resolve, reject) => {
-    const video = document.createElement("video");
-    video.preload = "metadata";
+  const getVideoDuration = (videoFile) => {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement("video");
+      video.preload = "metadata";
 
-    // Check if the videoFile is valid and a proper file
-    if (!videoFile || !(videoFile instanceof Blob)) {
-      reject("Invalid video file");
-      return;
-    }
+      // Check if the videoFile is valid and a proper file
+      if (!videoFile || !(videoFile instanceof Blob)) {
+        reject("Invalid video file");
+        return;
+      }
 
-    // Handle the file as a Blob or Object URL
-    const videoUrl =
-      videoFile instanceof Blob ? URL.createObjectURL(videoFile) : videoFile;
+      // Handle the file as a Blob or Object URL
+      const videoUrl =
+        videoFile instanceof Blob ? URL.createObjectURL(videoFile) : videoFile;
 
-    // When the video metadata is loaded, resolve with the duration
-    video.onloadedmetadata = function () {
-      console.log("Video loaded successfully:", video.duration); // Log the duration
-      resolve(video.duration); // Video duration in seconds
-    };
-
-    // If the video file cannot be loaded, reject the promise with more information
-    video.onerror = function (error) {
-      console.error("Error loading video:", error); // Log the error details
-      reject(`Error loading video: ${error}`);
-    };
-
-    video.src = videoUrl; // Set video source to the file URL or Blob URL
-  });
-};
-
-
-  const handleFinish = async (values) => {
-    try {
-      // Prepare workoutData
-      const workoutData = {
-        title: values.title,
-        description: values.description,
+      // When the video metadata is loaded, resolve with the duration
+      video.onloadedmetadata = function () {
+        console.log("Video loaded successfully:", video.duration); // Log the duration
+        resolve(video.duration); // Video duration in seconds
       };
 
-      // Prepare chapters
-const chapters = await Promise.all(
-  values.chaptersAll.map(async (chapter, chapterIndex) => {
-    const videos = await Promise.all(
-      chapter.videos.map(async (video, videoIndex) => {
-        let videoDuration = 0;
-        try {
-          // Get video duration if videoFile is available
-          if (video.videoFile && video.videoFile[0]) {
-            videoDuration = await getVideoDuration(
-              video.videoFile[0].originFileObj
-            );
-          }
-        } catch (error) {
-          console.error(
-            `Error fetching duration for video: ${video.title}`,
-            error
-          );
-          videoDuration = 0; // Fallback to 0 if error occurs
+      // If the video file cannot be loaded, reject the promise with more information
+      video.onerror = function (error) {
+        console.error("Error loading video:", error); // Log the error details
+        reject(`Error loading video: ${error}`);
+      };
+
+      video.src = videoUrl; // Set video source to the file URL or Blob URL
+    });
+  };
+
+const handleFinish = async (values) => {
+  const toastId = toast.loading("Workout is Updateing...");
+  try {
+    // Prepare workoutData
+    const workoutData = {
+      title: values.title,
+      description: values.description,
+      userType: values?.userType,
+      skillLevel: values?.skillLevel,
+      ageGroup: values?.ageGroup,
+      goal: values?.goal,
+    };
+
+    // Original chapters for comparison
+    const originalChapters = data.chapters;
+
+    // Compute deleteChapters: original indices not present in values.chaptersAll
+    const existingChapterOriginalIndices = new Set(
+      values.chaptersAll
+        .filter((chapter) => chapter.originalIndex !== undefined)
+        .map((chapter) => chapter.originalIndex)
+    );
+    const deleteChapters = [];
+    for (let i = 0; i < originalChapters.length; i++) {
+      if (!existingChapterOriginalIndices.has(i)) {
+        deleteChapters.push(i);
+      }
+    }
+
+    // Compute deleteVideos: for each existing chapter, missing video indices
+    const deleteVideos = [];
+    for (let chapter of values.chaptersAll) {
+      if (chapter.originalIndex === undefined) continue; // New chapter, no deletes
+      const origChapterIndex = chapter.originalIndex;
+      const originalVideos = originalChapters[origChapterIndex].videos;
+      const existingVideoOriginalIndices = new Set(
+        chapter.videos
+          .filter((video) => video.originalVideoIndex !== undefined)
+          .map((video) => video.originalVideoIndex)
+      );
+      const delVids = [];
+      for (let j = 0; j < originalVideos.length; j++) {
+        if (!existingVideoOriginalIndices.has(j)) {
+          delVids.push(j);
         }
+      }
+      if (delVids.length > 0) {
+        deleteVideos.push({
+          chapterIndex: origChapterIndex,
+          videoIndexes: delVids,
+        });
+      }
+    }
+
+    // Determine send indices for chapters (original or new sequential)
+    let nextChapterIndex = originalChapters.length;
+    const chapterSendIndices = new Map();
+    for (let chapter of values.chaptersAll) {
+      if (chapter.originalIndex !== undefined) {
+        chapterSendIndices.set(chapter, chapter.originalIndex);
+      } else {
+        chapterSendIndices.set(chapter, nextChapterIndex++);
+      }
+    }
+
+    // Prepare chapters with new positions and durations
+    const chapters = await Promise.all(
+      values.chaptersAll.map(async (chapter, chapterIndex) => {
+        const videos = await Promise.all(
+          chapter.videos.map(async (video, videoIndex) => {
+            let videoDuration = video.duration || 0;
+            try {
+              // Get video duration if new or replaced videoFile is available
+              if (video.videoFile && video.videoFile[0]) {
+                videoDuration = await getVideoDuration(
+                  video.videoFile[0].originFileObj
+                );
+              }
+            } catch (error) {
+              console.error(
+                `Error fetching duration for video: ${video.title}`,
+                error
+              );
+              videoDuration = video.duration || 0; // Fallback to existing or 0
+            }
+
+            return {
+              videoIndex,
+              title: video.title,
+              duration: videoDuration,
+            };
+          })
+        );
 
         return {
-          videoIndex,
-          title: video.title,
-          duration: videoDuration, // Get the duration
+          chapterIndex,
+          name: chapter.name,
+          videos,
         };
       })
     );
 
-    return {
-      chapterIndex,
-      name: chapter.name,
-      videos,
-    };
-  })
-);
-      console.log("To see chapters", chapters, values.chaptersAll);
+    // Construct form data
+    const formData = new FormData();
 
-      // return;
-      // Prepare deleteVideos
-      const deleteVideos = values.chaptersAll
-        .map((chapter, chapterIndex) => ({
-          chapterIndex,
-          videoIndexes: chapter.videos
-            .filter((video) => video.isDeleted)
-            .map((video, videoIndex) => videoIndex),
-        }))
-        .filter((chapter) => chapter.videoIndexes.length > 0);
+    formData.append(
+      "data",
+      JSON.stringify({ workoutData, chapters, deleteChapters, deleteVideos })
+    );
 
-      // Prepare deleteChapters
-      const deleteChapters = values.chaptersAll
-        .map((chapter, chapterIndex) =>
-          chapter.isDeleted ? chapterIndex : null
-        )
-        .filter((chapterIndex) => chapterIndex !== null);
-
-      // Construct form data
-      const formData = new FormData();
-      formData.append("data", JSON.stringify({ workoutData, chapters }));
-      formData.append("deleteVideos", JSON.stringify(deleteVideos));
-      formData.append("deleteChapters", JSON.stringify(deleteChapters));
-
-      // Append files
+    // Append Image
+    if (
+      values.thumbnail &&
+      values.thumbnail[0] &&
+      values.thumbnail[0].originFileObj
+    ) {
       formData.append("thumbnail", values.thumbnail[0].originFileObj);
-      formData.append("previewVideo", values.previewVideo[0].originFileObj);
+      console.log("Ok Picture");
+    }
 
-      values.chaptersAll.forEach((chapter, chapterIndex) => {
-        chapter.videos.forEach((video, videoIndex) => {
-          if (video.thumbnail) {
-            formData.append(
-              `chapter_${chapterIndex}_video_${videoIndex}_thumbnail`,
-              video.thumbnail[0].originFileObj
-            );
-          }
-          if (video.videoFile) {
-            formData.append(
-              `chapter_${chapterIndex}_video_${videoIndex}_videoFile`,
-              video.videoFile[0].originFileObj
-            );
-          }
-        });
+    // Append Video
+    if (
+      values?.previewVideo &&
+      values.previewVideo[0] &&
+      values.previewVideo[0].originFileObj
+    ) {
+      formData.append("previewVideo", values.previewVideo[0].originFileObj);
+      console.log("Ok video");
+    }
+
+    // Append chapter/video files using send indices
+    values.chaptersAll.forEach((chapter) => {
+      const chIdx = chapterSendIndices.get(chapter);
+
+      // Determine send indices for videos in this chapter
+      const origVidLen =
+        chapter.originalIndex !== undefined
+          ? originalChapters[chapter.originalIndex].videos.length
+          : 0;
+      let nextVidIndex = origVidLen;
+      const videoSendIndices = new Map();
+      chapter.videos.forEach((video) => {
+        if (video.originalVideoIndex !== undefined) {
+          videoSendIndices.set(video, video.originalVideoIndex);
+        } else {
+          videoSendIndices.set(video, nextVidIndex++);
+        }
       });
 
-      // Submit the form data
-      const response = await workoutEdit({ id: data._id, data: formData });
-      if (response.error) {
-        toast.error("Failed to update workout");
-      } else {
-        toast.success("Workout updated successfully");
-      }
-    } catch (error) {
-      toast.error("An error occurred while updating the workout");
-      console.log(error);
-      
+      chapter.videos.forEach((video) => {
+        const vidIdx = videoSendIndices.get(video);
+        if (
+          video.thumbnail &&
+          video.thumbnail[0] &&
+          video.thumbnail[0].originFileObj
+        ) {
+          formData.append(
+            `chapter_${chIdx}_video_${vidIdx}_thumbnail`,
+            video.thumbnail[0].originFileObj
+          );
+        }
+        if (
+          video.videoFile &&
+          video.videoFile[0] &&
+          video.videoFile[0].originFileObj
+        ) {
+          formData.append(
+            `chapter_${chIdx}_video_${vidIdx}_videoFile`,
+            video.videoFile[0].originFileObj
+          );
+        }
+      });
+    });
+
+    // Submit the form data
+    const response = await workoutEdit({ id: data._id, data: formData });
+    if (response.error) {
+      toast.error("Failed to update workout", {
+        id: toastId,
+        duration: 2000,
+      });
+      setIsEdit(false);
+    } else {
+      toast.success("Workout updated successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      setIsEdit(false);
     }
-  };
+  } catch (error) {
+    toast.error("An error occurred while updating the workout", {
+      id: toastId,
+      duration: 2000,
+    });
+    console.log(error);
+    setIsEdit(false);
+  }
+};
 
   useEffect(() => {
     if (data) {
@@ -279,16 +413,96 @@ const chapters = await Promise.all(
             </Form.Item>
 
             {/* Other form items like User Type, Skill Level, etc. */}
+
             <Form.Item
               label={<span className="font-semibold">User Type</span>}
               name="userType"
+              rules={[{ required: true, message: "Please choose a user type" }]}
             >
-              <Select size="large" placeholder="Add user type">
-                <Select.Option value="athlete">Athlete</Select.Option>
-                <Select.Option value="coach">Coach</Select.Option>
-                <Select.Option value="parent">Parent</Select.Option>
-              </Select>
+              <Select
+                size="large"
+                placeholder="Add user type"
+                options={[
+                  { value: "athlete", label: "Athlete" },
+                  { value: "coach", label: "Coach" },
+                  { value: "parent", label: "Parent" },
+                ]}
+              />
             </Form.Item>
+
+            <Form.Item
+              label={<span className="font-semibold">Skill Level</span>}
+              name="skillLevel"
+              rules={[
+                { required: true, message: "Please choose a skill level" },
+              ]}
+            >
+              <Select
+                size="large"
+                placeholder="Add skill level"
+                options={[
+                  { value: "beginner", label: "Beginner" },
+                  { value: "intermediate", label: "Intermediate" },
+                  { value: "advance", label: "Advance" },
+                ]}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label={<span className="font-semibold">Age Group</span>}
+              name="ageGroup"
+              rules={[
+                { required: true, message: "Please choose an age group" },
+              ]}
+            >
+              <Select
+                size="large"
+                placeholder="Add age group"
+                options={[
+                  { value: "youth", label: "Youth" },
+                  { value: "teen", label: "Teen" },
+                  { value: "adult", label: "Adult" },
+                ]}
+              />
+            </Form.Item>
+
+            <Form.Item
+              label={<span className="font-semibold">Goal</span>}
+              name="goal"
+              rules={[{ required: true, message: "Please choose a goal" }]}
+            >
+              <Select
+                size="large"
+                placeholder="Add goals"
+                options={[
+                  { value: "improve-skill", label: "Improve Skill" },
+                  { value: "strength&fitness", label: "Strength & Fitness" },
+                  { value: "workout-recovery", label: "Workout Recovery" },
+                  {
+                    value: "enhance-mental-toughness",
+                    label: "Enhance Mental Toughness",
+                  },
+                  {
+                    value: "tryouts",
+                    label: "Tryouts",
+                  },
+                  {
+                    value: "fun&stay",
+                    label: "Fun & Stay",
+                  },
+                  {
+                    value: "compete-friends",
+                    label: "Compete Friends",
+                  },
+                  {
+                    value: "nutrition&eat ",
+                    label: "Nutrition & Eat",
+                  },
+                ]}
+              />
+            </Form.Item>
+
+            <Divider />
 
             <Form.List name="chaptersAll">
               {(chapterFields, { add: addChapter, remove: removeChapter }) => (

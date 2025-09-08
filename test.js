@@ -488,6 +488,62 @@ export default EditWorkOut;
   "deleteChapters": [1]
 }
 
+add video data will be : data={
+  "chapters": [
+    {
+      "chapterIndex": 1,
+      "name": "Cool-down",
+      "videos": [
+        {
+          "videoIndex": 0,
+          "title": "Cool-down Stretches",
+"duration" : 400
+        }
+      ]
+    }
+  ]
+}
+
+delete chapter will be : data= {"deleteChapters": [1]}
+
+delete video on a chapter will be: data={"deleteVideos": [
+    {
+      "chapterIndex": 1,
+      "videoIndexes": [0]
+    }
+]
+}
+  
+edit will be : data={
+  "workoutData": {
+    "title": "Updated Workout",
+    "description": "Updated description uuu"
+  },
+  "chapters": [
+    {
+      "chapterIndex": 0,
+      "name": "Updated Chapter 1 Name 1",
+      "videos": [
+        { "videoIndex": 0, "title": "Updated Video 1 Title 1" ,"duration":100},
+        { "videoIndex": 1, "title": "Updated Video 2 Title 1", "duration":200 }
+      ]
+    },
+    {
+      "chapterIndex": 1,
+      "name": "Updated Chapter 2 Name 1",
+      "videos": [
+        {
+          "videoIndex": 0,
+          "title": "Updated Video 1 in Chapter 2 1",
+          "duration": 100
+        }
+      ]
+    }
+  ]
+}
+
+
+
 
 chapter_0_video_0_thumbnail
 chapter_0_video_0_videoFile
@@ -495,8 +551,12 @@ chapter_1_video_0_videoFile
 chapter_1_video_0_thumbnail
 previewVideo
 thumbnail
+  
+
 
 
   *** this all we have to send by formmData() like this 
    formData.append("data", JSON.stringify(data));
-    formData.append("thumbnail", values?.thumbnail[0]?.originFileObj);
+formData.append("thumbnail", values?.thumbnail[0]?.originFileObj);
+  
+and chapter name will be editable

@@ -1,64 +1,111 @@
-import { UpCircleOutlined, UploadOutlined } from "@ant-design/icons";
-import {
-  Button,
-  Divider,
-  Form,
-  Input,
-  Modal,
-  Select,
-  Tooltip,
-  Upload,
-} from "antd";
-import { useEffect, useMemo } from "react";
-import { BiTrash, BiUpload } from "react-icons/bi";
-import { IoMdAdd } from "react-icons/io";
-import { toast } from "sonner";
-import { useWorkoutCreateMutation } from "../../../redux/api/adminApi";
-import { getImage } from "../../../redux/lib/getImage";
-// import type { UploadProps } from "antd";
+I have  a this type Array,
+it is an example
+const data.chapters = [
+  {
+    name: "sccer",
+    videos: [
+      {title:"vdeo1",thumbnail:"url..",video:"url..."}
+      {title:"vdeo2",thumbnail:"url..",video:"url..."}
+      {title:"vdeo3",thumbnail:"url..",video:"url..."}
+    ]
+  },
+   {
+    name: "foodball",
+    videos: [
+      {title:"vdeo1",thumbnail:"url..",video:"url..."}
+      {title:"vdeo2",thumbnail:"url..",video:"url..."}
+      {title:"vdeo3",thumbnail:"url..",video:"url..."}
+    ]
+  }
+]
 
-const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
-  const [workoutAdd] = useWorkoutCreateMutation();
-  const [form] = Form.useForm();
-  useEffect(() => {
-    if (data) {
-      form.setFieldsValue({
-        title: data?.title,
-        description: data?.description,
-        userType: data?.userType,
-        skillLevel: data?.skillLevel,
-        ageGroup: data?.ageGroup,
-        goal: data?.goal,
-      });
-    }
-  }, [data, form]);
-  // console.log(getImage(data?.thumbnail));
-  // console.log(getImage(data?.previewVideo));
+when i submit Forms to delete some videos and Chapters and i'm getting this type : 
+const values.chaptersAll=[
+   {
+    name: "foodball",
+     originalIndex:1,
+    videos: [
+      {duration: 21.187833, originalVideoIndex:0 , title:"vdeo1",thumbnail:"url..",videoFile:"url..."},
+      {duration: 8.68, originalVideoIndex:2 , title:"vdeo3",thumbnail:"url..",videoFile:"url..."}
 
-  const initialValues = useMemo(
-    () => ({
-      chaptersAll: [
-        {
-          videos: [
-            {
-              title: "",
-            },
-          ],
-        },
-      ],
-    }),
-    []
-  );
+    ]
+  }
+]
 
-  const uploadCommonProps = {
-    beforeUpload: () => false, // prevent auto-upload
-    maxCount: 1,
-    showUploadList: { showRemoveIcon: true },
-  };
-  function getVideoDuration(videoFile) {
+
+Here i have to sent it like this:
+for delete chapters
+deleteChapters = [0]
+  for delete videos
+deleteVideos= [
+    {
+      "chapterIndex": 1,
+      "videoIndexes": [1]
+      },
+  
+    ]
+    
+      formData.append("data", JSON.stringify({ workoutData, chapters, deleteChapters, deleteVideos }));
+      
+      if there is no delete chapter then send like  deleteChapters=[]
+      if there is no delete videos then send deleteVideos=[]
+
+when i submit Forms to Edit some video and thumbnail and Chapters  i'm getting this type :
+const values.chaptersAll =[
+  {
+    name: "foodball",
+     originalIndex:1,
+    videos: [
+      {duration: 21.187833, originalVideoIndex:0 , title:"vdeo1",thumbnail:"url..",videoFile:[originFileObj]},
+      {duration: 8.68, originalVideoIndex:2 , title:"vdeo3",thumbnail:[originFileObj],videoFile:"url..."}
+
+    ]
+}
+]
+
+
+
+
+Here i have to send edit video & thumbline like this:
+if there was a  "originFileObj" i am sure that that is new upload,
+
+
+ formData.append("chapter_1_video_0_videoFile", JSON.stringify(values.chaptersAll[1].videos[0].videoFile[0].originFileObj));
+formData.append("chapter_1_video_2_thumbnail", JSON.stringify(values.chaptersAll[1].videos[1].thumbnail[0].originFileObj));
+ 
+
+If there i upload new videos then there will be no "originalVideoIndex", so you have to give new index like this:
+
+
+formData.append("chapter_1_video_3_thumbnail", JSON.stringify(values.chaptersAll[1].videos[3].thumbnail[0].originFileObj));
+formData.append("chapter_1_video_0_videoFile", JSON.stringify(values.chaptersAll[1].videos[3].thumbnail[0].originFileObj));
+
+If there i upload new Chapetr then there will be no "originalVideoIndex", so you have to give new index like this:
+
+formData.append("chapter_2_video_0_thumbnail", JSON.stringify(values.chaptersAll[2].videos[0].thumbnail[0].originFileObj));
+formData.append("chapter_2_video_0_videoFile", JSON.stringify(values.chaptersAll[2].videos[0].thumbnail[0].originFileObj));
+formData.append("chapter_2_video_1_thumbnail", JSON.stringify(values.chaptersAll[2].videos[1].thumbnail[0].originFileObj));
+formData.append("chapter_2_video_1_videoFile", JSON.stringify(values.chaptersAll[2].videos[1].thumbnail[0].originFileObj));
+
+
+
+
+
+----------------------------------------
+
+  here is getVideoDuration function.
+
+
+    const getVideoDuration = (videoFile) => {
     return new Promise((resolve, reject) => {
       const video = document.createElement("video");
       video.preload = "metadata";
+
+      // Check if the videoFile is valid and a proper file
+      if (!videoFile || !(videoFile instanceof Blob)) {
+        reject("Invalid video file");
+        return;
+      }
 
       // Handle the file as a Blob or Object URL
       const videoUrl =
@@ -66,485 +113,160 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
 
       // When the video metadata is loaded, resolve with the duration
       video.onloadedmetadata = function () {
+        console.log("Video loaded successfully:", video.duration); // Log the duration
         resolve(video.duration); // Video duration in seconds
       };
 
-      // If the video file cannot be loaded, reject the promise
-      video.onerror = function () {
-        reject("Error loading video");
+      // If the video file cannot be loaded, reject the promise with more information
+      video.onerror = function (error) {
+        console.error("Error loading video:", error); // Log the error details
+        reject(`Error loading video: ${error}`);
       };
 
       video.src = videoUrl; // Set video source to the file URL or Blob URL
     });
-  }
-
-  const handleFinish = async (values) => {
-    const toastId = toast.loading("Worout is adding...");
-
-    // console.log(data);
-    // console.log(values?.thumbnail[0]?.originFileObj);
-    // console.log(values?.preview[0]?.originFileObj);
-    // console.log(values.chapters);
-
-    const details = [];
-
-    // (async function () {
-    for (let index = 0; index < values.chaptersAll.length; index++) {
-      const chapter = values.chaptersAll[index];
-
-      if (!chapter.videos) continue;
-
-      const chapterDetails = {
-        name: `Chapter ${index + 1}`,
-        videos: [],
-      };
-
-      for (let video of chapter.videos) {
-        const duration = await getVideoDuration(
-          video.video[0].originFileObj
-        ).catch(() => 600); // Default to 600 if error occurs
-
-        chapterDetails.videos.push({
-          title: video.title,
-          duration: duration,
-        });
-      }
-
-      details.push(chapterDetails);
-    }
-
-    //  console.log(details);
-    // })();
-
-    const chapterVideoThumbnail = values.chaptersAll.flatMap((chapter) =>
-      chapter.videos.map((video) => video.thumbnail[0]?.originFileObj)
-    );
-    const chapterVideo = values.chaptersAll.flatMap((chapter) =>
-      chapter.videos.map((video) => video.video[0]?.originFileObj)
-    );
-
-    // console.log(chapterVideoThumbnail, chapterVideo);
-
-    const data = {
-      sports: categoryId?.id,
-      ...values,
-      chapters: details,
-    };
-    delete data.chaptersAll;
-    delete data.preview;
-    delete data.thumbnail;
-
-    const formData = new FormData();
-    console.log(data);
-    console.log(values);
-    console.log(details);
-
-    formData.append("data", JSON.stringify(data));
-    // return;
-    chapterVideoThumbnail.forEach((image) => {
-      if (image) {
-        formData.append("chapterVideoThumbnail", image);
-      }
-    });
-    chapterVideo.forEach((video) => {
-      if (video) {
-        formData.append("chapterVideoFile", video);
-      }
-    });
-
-    formData.append("thumbnail", values?.thumbnail[0]?.originFileObj);
-    formData.append("previewVideo", values?.preview[0]?.originFileObj);
-    try {
-      const res = await workoutAdd(formData).unwrap();
-      console.log(res);
-      toast.success("Workout add successfully", {
-        id: toastId,
-        duration: 2000,
-      });
-      //  navigate.push("/");
-      form.resetFields();
-      setIsEdit(false);
-    } catch (error) {
-      console.log(error);
-      toast.error("There is an problem , please try latter", {
-        id: toastId,
-        duration: 2000,
-      });
-      setIsEdit(false);
-    }
-  };
-
-  return (
-    <div>
-      <Modal
-        title={
-          <div className="text-xl md:text-2xl font-extrabold text-[#111]">
-            Add Workout Video
-          </div>
-        }
-        open={isEdit}
-        onCancel={() => setIsEdit(false)}
-        footer={null}
-        width={500}
-        destroyOnClose
-        maskClosable={false}
-        // className="[&_.ant-modal-content]:p-0"
-      >
-        <div className="max-h-[80vh] overflow-y-auto p-5 md:p-8 bg-white">
-          <Form
-            form={form}
-            layout="vertical"
-            // initialValues={initialValues}
-            onFinish={handleFinish}
-            className="mx-auto w-full max-w-3xl"
-          >
-            <Form.Item
-              label={<span className="font-semibold">Workout Title</span>}
-              name="title"
-              rules={[
-                { required: true, message: "Please add a workout title" },
-              ]}
-            >
-              <Input
-                size="large"
-                placeholder="Add Workout title"
-                className="rounded-md"
-              />
-            </Form.Item>
-
-            {/* <Form.Item
-              label={<span className="font-semibold">Select Sports</span>}
-              name="sport"
-              rules={[{ required: true, message: "Please select a sport" }]}
-            >
-              <Select
-                size="large"
-                placeholder="Select Sports"
-                options={[
-                  { label: "Soccer", value: "soccer" },
-                  { label: "Basketball", value: "basketball" },
-                  { label: "Cricket", value: "cricket" },
-                  { label: "Weight Lifting", value: "weight_lifting" },
-                ]}
-              />
-            </Form.Item> */}
-
-            <Form.Item
-              label={<span className="font-semibold">Workout Description</span>}
-              name="description"
-              rules={[{ required: true, message: "Please add a description" }]}
-            >
-              <Input.TextArea
-                rows={4}
-                size="large"
-                placeholder="Add Workout description"
-                className="rounded-md"
-              />
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">Workout Thumbnail</span>}
-              name="thumbnail"
-              valuePropName="fileList"
-              getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
-              rules={[{ required: true, message: "Please upload a thumbnail" }]}
-            >
-              <Upload {...uploadCommonProps} accept="image/*">
-                <Button
-                  size="large"
-                  className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                  icon={<UpCircleOutlined className="h-4 w-4" />}
-                >
-                  Upload
-                </Button>
-              </Upload>
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">Workout Preview</span>}
-              name="preview"
-              valuePropName="fileList"
-              getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
-              rules={[{ required: true, message: "Please upload a preview" }]}
-            >
-              <Upload {...uploadCommonProps} accept="video/*">
-                <Button
-                  size="large"
-                  className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                  icon={<BiUpload className="h-4 w-4" />}
-                >
-                  Upload
-                </Button>
-              </Upload>
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">User Type</span>}
-              name="userType"
-              rules={[{ required: true, message: "Please choose a user type" }]}
-            >
-              <Select
-                size="large"
-                placeholder="Add user type"
-                options={[
-                  { value: "athlete", label: "Athlete" },
-                  { value: "coach", label: "Coach" },
-                  { value: "parent", label: "Parent" },
-                ]}
-              />
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">Skill Level</span>}
-              name="skillLevel"
-              rules={[
-                { required: true, message: "Please choose a skill level" },
-              ]}
-            >
-              <Select
-                size="large"
-                placeholder="Add skill level"
-                options={[
-                  { value: "beginner", label: "Beginner" },
-                  { value: "intermediate", label: "Intermediate" },
-                  { value: "advance", label: "Advance" },
-                ]}
-              />
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">Age Group</span>}
-              name="ageGroup"
-              rules={[
-                { required: true, message: "Please choose an age group" },
-              ]}
-            >
-              <Select
-                size="large"
-                placeholder="Add age group"
-                options={[
-                  { value: "youth", label: "Youth" },
-                  { value: "teen", label: "Teen" },
-                  { value: "adult", label: "Adult" },
-                ]}
-              />
-            </Form.Item>
-
-            <Form.Item
-              label={<span className="font-semibold">Goal</span>}
-              name="goal"
-              rules={[{ required: true, message: "Please choose a goal" }]}
-            >
-              <Select
-                size="large"
-                placeholder="Add goals"
-                options={[
-                  { value: "improve-skill", label: "Improve Skill" },
-                  { value: "strength&fitness", label: "Strength & Fitness" },
-                  { value: "workout-recovery", label: "Workout Recovery" },
-                  {
-                    value: "enhance-mental-toughness",
-                    label: "Enhance Mental Toughness",
-                  },
-                  {
-                    value: "tryouts",
-                    label: "Tryouts",
-                  },
-                  {
-                    value: "fun&stay",
-                    label: "Fun & Stay",
-                  },
-                  {
-                    value: "compete-friends",
-                    label: "Compete Friends",
-                  },
-                  {
-                    value: "nutrition&eat ",
-                    label: "Nutrition & Eat",
-                  },
-                ]}
-              />
-            </Form.Item>
-
-            <Divider />
-
-            <Form.List name="chaptersAll">
-              {(chapterFields, { add: addChapter, remove: removeChapter }) => (
-                <div className="space-y-8">
-                  {chapterFields.map((chapterField, chapterIndex) => (
-                    <div
-                      key={chapterField.key}
-                      className="rounded-lg border border-gray-200 p-4 md:p-5 bg-white"
-                    >
-                      <div className="mb-3 flex items-center justify-between">
-                        <h3 className="text-lg font-bold">{`Chapter ${
-                          chapterIndex + 1
-                        }`}</h3>
-                        {chapterFields.length > 1 && (
-                          <Tooltip title="Remove chapter">
-                            <Button
-                              danger
-                              type="text"
-                              onClick={() => removeChapter(chapterField.name)}
-                              icon={<BiTrash className="h-4 w-4" />}
-                            />
-                          </Tooltip>
-                        )}
-                      </div>
-
-                      <Form.List name={[chapterField.name, "videos"]}>
-                        {(
-                          videoFields,
-                          { add: addVideo, remove: removeVideo }
-                        ) => (
-                          <div className="space-y-6">
-                            {videoFields.map((videoField, videoIndex) => (
-                              <div
-                                key={videoField.key}
-                                className="rounded-md border border-gray-100 p-4 bg-gray-50"
-                              >
-                                <div className="mb-3 flex items-center justify-between">
-                                  <p className="font-semibold">{`Video ${
-                                    videoIndex + 1
-                                  }`}</p>
-                                  {videoFields.length > 1 && (
-                                    <Tooltip title="Remove video">
-                                      <Button
-                                        danger
-                                        type="text"
-                                        onClick={() =>
-                                          removeVideo(videoField.name)
-                                        }
-                                        icon={<BiTrash className="h-4 w-4" />}
-                                      />
-                                    </Tooltip>
-                                  )}
-                                </div>
-
-                                <Form.Item
-                                  label="Video Title"
-                                  name={[videoField.name, "title"]}
-                                  rules={[
-                                    {
-                                      required: true,
-                                      message: "Please add a video title",
-                                    },
-                                  ]}
-                                >
-                                  <Input
-                                    size="large"
-                                    placeholder="Add Workout title"
-                                  />
-                                </Form.Item>
-
-                                <Form.Item
-                                  label="Workout Thumbnail"
-                                  name={[videoField.name, "thumbnail"]}
-                                  valuePropName="fileList"
-                                  getValueFromEvent={(e) =>
-                                    Array.isArray(e) ? e : e?.fileList
-                                  }
-                                  rules={[
-                                    {
-                                      required: true,
-                                      message: "Upload a thumbnail",
-                                    },
-                                  ]}
-                                >
-                                  <Upload
-                                    {...uploadCommonProps}
-                                    accept="image/*"
-                                  >
-                                    <Button
-                                      size="large"
-                                      className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                                      icon={
-                                        <UploadOutlined className="h-4 w-4" />
-                                      }
-                                    >
-                                      Upload
-                                    </Button>
-                                  </Upload>
-                                </Form.Item>
-
-                                <Form.Item
-                                  label="Workout Video"
-                                  name={[videoField.name, "video"]}
-                                  valuePropName="fileList"
-                                  getValueFromEvent={(e) =>
-                                    Array.isArray(e) ? e : e?.fileList
-                                  }
-                                  rules={[
-                                    {
-                                      required: true,
-                                      message: "Upload a workout video",
-                                    },
-                                  ]}
-                                >
-                                  <Upload
-                                    {...uploadCommonProps}
-                                    accept="video/*"
-                                  >
-                                    <Button
-                                      size="large"
-                                      className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                                      icon={
-                                        <UpCircleOutlined className="h-4 w-4" />
-                                      }
-                                    >
-                                      Upload
-                                    </Button>
-                                  </Upload>
-                                </Form.Item>
-                              </div>
-                            ))}
-
-                            <Button
-                              onClick={() => addVideo()}
-                              icon={<IoMdAdd className="h-4 w-4" />}
-                              className="bg-amber-100 hover:bg-amber-200 text-yellow-800 font-semibold rounded-md"
-                            >
-                              Add More Video
-                            </Button>
-                          </div>
-                        )}
-                      </Form.List>
-                    </div>
-                  ))}
-
-                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                    <Button
-                      onClick={() => addChapter({ videos: [{ title: "" }] })}
-                      icon={<IoMdAdd className="h-4 w-4" />}
-                      className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
-                    >
-                      Add More Chapter
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </Form.List>
-
-            <Divider />
-
-            <div className="flex items-center justify-end gap-3">
-              <Button onClick={() => setIsBlock(false)} danger size="large">
-                Cancel
-              </Button>
-              <Button
-                type="primary"
-                size="large"
-                className="!bg-amber-500 hover:!bg-amber-600"
-                onClick={() => form.submit()}
-              >
-                Add
-              </Button>
-            </div>
-          </Form>
-        </div>
-      </Modal>
-    </div>
-  );
 };
+  
+  here is handleFinish, form submit here
+  
+    const handleFinish = async (values) => {
+      const toastId = toast.loading("Workout is Updateing...");
+      try {
+        // Prepare workoutData
+        const workoutData = {
+          title: values.title,
+          description: values.description,
+          userType: values?.userType,
+          skillLevel: values?.skillLevel,
+          ageGroup: values?.ageGroup,
+          goal: values?.goal,
+        };
+  
+        // Prepare chapters
+        const chapters = await Promise.all(
+          values.chaptersAll.map(async (chapter, chapterIndex) => {
+            const videos = await Promise.all(
+              chapter.videos.map(async (video, videoIndex) => {
+                let videoDuration = 0;
+                try {
+                  // Get video duration if videoFile is available
+                  if (video.videoFile && video.videoFile[0]) {
+                    videoDuration = await getVideoDuration(
+                      video.videoFile[0].originFileObj
+                    );
+                  }
+                } catch (error) {
+                  console.error(
+                    `Error fetching duration for video: ${video.title}`,
+                    error
+                  );
+                  videoDuration = 0; // Fallback to 0 if error occurs
+                }
+  
+                return {
+                  videoIndex,
+                  title: video.title,
+                  duration: videoDuration, // Get the duration
+                };
+              })
+            );
+  
+            return {
+              chapterIndex,
+              name: chapter.name,
+              videos,
+            };
+          })
+        );
+        // console.log("To see chapters", chapters, values.chaptersAll);
+  
+        // return;
+        // Prepare deleteVideos
+        const deleteVideos = values.chaptersAll
+          .map((chapter, chapterIndex) => ({
+            chapterIndex,
+            videoIndexes: chapter.videos
+              .filter((video) => video.isDeleted)
+              .map((video, videoIndex) => videoIndex),
+          }))
+          .filter((chapter) => chapter.videoIndexes.length > 0);
+  
+        // Prepare deleteChapters
+        const deleteChapters = values.chaptersAll
+          .map((chapter, chapterIndex) =>
+            chapter.isDeleted ? chapterIndex : null
+          )
+          .filter((chapterIndex) => chapterIndex !== null);
+  
+        // Construct form data
+        const formData = new FormData();
 
-export default EditWorkOut;
+  
+  
+  
+  
+        formData.append("data", JSON.stringify({ workoutData, chapters }));
+        formData.append("deleteVideos", JSON.stringify(deleteVideos));
+        formData.append("deleteChapters", JSON.stringify(deleteChapters));
+  
+        // Append Image
+        if (values.thumbnail[0].originFileObj) {
+          formData.append("thumbnail", values.thumbnail[0].originFileObj);
+            console.log("Ok Picture");
+        }
+  
+        //Append Video
+        if (values?.previewVideo[0].originFileObj) {
+          formData.append("previewVideo", values.previewVideo[0].originFileObj);
+          console.log("Ok video");
+        }
+  
+        values.chaptersAll.forEach((chapter, chapterIndex) => {
+          chapter.videos.forEach((video, videoIndex) => {
+            if (video.thumbnail) {
+              formData.append(
+                `chapter_${chapterIndex}_video_${videoIndex}_thumbnail`,
+                video.thumbnail[0].originFileObj
+              );
+            }
+            if (video.videoFile) {
+              formData.append(
+                `chapter_${chapterIndex}_video_${videoIndex}_videoFile`,
+                video.videoFile[0].originFileObj
+              );
+            }
+          });
+        });
+
+  
+        // Submit the form data
+        const response = await workoutEdit({ id: data._id, data: formData });
+        if (response.error) {
+          toast.error("Failed to update workout", {
+            id: toastId,
+            document: 2000,
+          });
+          setIsEdit(false);
+        } else {
+          toast.success("Workout updated successfully", {
+            id: toastId,
+            document: 2000,
+          });
+          setIsEdit(false);
+        }
+      } catch (error) {
+        toast.error("An error occurred while updating the workout", {
+          id: toastId,
+          document: 2000,
+        });
+        console.log(error);
+        setIsEdit(false);
+      }
+};
+    
+
+----------------------------
+
+
+and please ad video duration when i upload new video .
+please make this for me...

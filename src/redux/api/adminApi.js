@@ -76,7 +76,7 @@ export const adminApi = baseApi.injectEndpoints({
 
     workoutEdit: build.mutation({
       query: (data) => {
-        console.log(data);
+        console.log("okok",data);
         return {
           url: `/workout/edit-workout/${data.id}`,
           method: "PUT",

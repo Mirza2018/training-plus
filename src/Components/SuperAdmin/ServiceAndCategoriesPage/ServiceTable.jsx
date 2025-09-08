@@ -14,7 +14,7 @@ const ServiceTable = ({ pageSize = 0, id }) => {
   const [isBlock, setIsBlock] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
-  console.log(data?.data?.attributes);
+  // console.log(data?.data?.attributes);
 
   const columns = [
     {
@@ -62,7 +62,7 @@ const ServiceTable = ({ pageSize = 0, id }) => {
           </button> */}
           {/* View Details Tooltip */}
           <Tooltip placement="right" title="View Details">
-            {console.log(getImage(record.thumbnail))}
+            {/* {console.log(getImage(record.thumbnail))} */}
 
             <button
               onClick={() => {
