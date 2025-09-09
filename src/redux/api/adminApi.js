@@ -85,6 +85,25 @@ export const adminApi = baseApi.injectEndpoints({
       },
       invalidatesTags: [tagTypes.workout],
     }),
+    workoutSingleDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/workout/delete-workout/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.workout],
+    }),
+    workoutAllDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/workout/delete-sportsId/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.workout],
+    }),
+
 
     categoryList: build.query({
       query: (params) => ({
@@ -98,4 +117,4 @@ export const adminApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useWorkoutListQuery, useCategoryListQuery,useWorkoutCreateMutation,useWorkoutDetailsQuery,useWorkoutEditMutation } = adminApi;
+export const { useWorkoutListQuery, useCategoryListQuery,useWorkoutCreateMutation,useWorkoutDetailsQuery,useWorkoutEditMutation,useWorkoutAllDeleteMutation,useWorkoutSingleDeleteMutation } = adminApi;

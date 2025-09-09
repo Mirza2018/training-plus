@@ -20,14 +20,14 @@ const ServiceAndCategories = () => {
         {/* Header  */}
         <div className="bg-secondary-color w-full p-4   rounded-tl-xl rounded-tr-xl ">
           <div className=" w-[95%] mx-auto  flex items-center justify-between ">
-            <p className="text-3xl  font-bold">Workouts</p>
+            <p className="text-3xl  font-bold">Sports</p>
             <div className="flex flex-col gap-6 items-center ">
               <button
                 onClick={() => setAddCompanyDispatcher(true)}
                 className="bg-main-color text-black text-base font-bold flex items-center justify-center px-3 rounded-2xl cursor-pointer py-2"
               >
                 <IoMdAdd className=" font-bold text-xl" />
-                Add New Workout
+                Add New Sport
               </button>
             </div>
             {/* <Modal
@@ -101,7 +101,7 @@ const ServiceAndCategories = () => {
         <Loading />
       ) : (
         <>
-          {data?.data?.attributes.map((value) => {
+          {data?.data?.attributes?.workout.map((value) => {
             return <Categories key={value?._id} data={value} />;
           })}
         </>

@@ -119,10 +119,6 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
     delete data.chaptersAll;
     delete data.preview;
     delete data.thumbnail;
-    console.log(details);
-    
-
-    return;
 
     const formData = new FormData();
     console.log(data);
@@ -224,7 +220,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
               name="description"
               rules={[{ required: true, message: "Please add a description" }]}
             >
-              <Input.TextArea
+              <Input.TextArea 
                 rows={4}
                 size="large"
                 placeholder="Add Workout description"

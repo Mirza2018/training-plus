@@ -6,19 +6,40 @@ import { IoMdAdd } from "react-icons/io";
 import { Button, Form, Input, Modal, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import Loading from "../../UI/Loading";
+import { toast } from "sonner";
+import { useWorkoutAllDeleteMutation } from "../../../redux/api/adminApi";
 const Categories = ({ data }) => {
+  const [deleteWorkout]=useWorkoutAllDeleteMutation()
   const [isOpen, setIsOpen] = useState(false);
+  const [isDelete, setIsDelete] = useState(false);
   const [addCategory, setIsCategory] = useState(false);
 
-
   if (!data) {
-    return <Loading/>;
+    return <Loading />;
   }
   const handleFrom = (value) => {
     console.log(value);
   };
+  const handleDelete = async () => {
+    const toastId = toast.loading("Sport is Deleteing");
+    try {
+      const res = await deleteWorkout(data?._id);
+      toast.success("Sport Deleted successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(res);
+      setIsDelete(false);
+    } catch (error) {
+      toast.error("There is some Problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(error);
+      setIsDelete(false);
+    }
+  };
 
-  
   return (
     <div className="w-[97%] mx-auto">
       <div
@@ -26,11 +47,14 @@ const Categories = ({ data }) => {
         style={{ boxShadow: " 0px 1px 2px 0px rgba(16, 24, 40, 0.05)" }}
       >
         <h1 className="text-2xl  font-bold capitalize ">{data?.sportName}</h1>
+        {console.log(data)}
+
         <div className="flex justify-center items-center gap-2 ">
-          <button>
+          {/* <button>
             <img src={CategoryLogos.editIcon} alt="" />
-          </button>
-          <button>
+            wwwww
+          </button> */}
+          <button onClick={() => setIsDelete(true)} className="cursor-pointer">
             <img src={CategoryLogos.deleteIcon} alt="" />
           </button>
           <button className="cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
@@ -48,13 +72,13 @@ const Categories = ({ data }) => {
           <>
             {" "}
             <ServiceTable id={data?._id} data={data} pageSize={12} />
-            <button
+            {/* <button
               onClick={() => setIsCategory(true)}
               className="bg-white text-black text-xl font-black flex items-center justify-center gap-1 px-3 rounded cursor-pointer py-2 mb-10"
             >
               <IoMdAdd className=" font-bold text-2xl" />
               Add Service
-            </button>
+            </button> */}
           </>
         )}
         <Modal
@@ -159,6 +183,34 @@ const Categories = ({ data }) => {
                 </button>
               </div>
             </Form>
+          </div>
+        </Modal>
+        <Modal
+          title=""
+          open={isDelete}
+          onOk={() => setIsDelete(false)}
+          onCancel={() => setIsDelete(false)}
+          footer={null}
+        >
+          <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
+            <h1 className="text-3xl font-black  text-center">
+              Do you want to Delete {data?.sportName} Sport?
+              {/* {console.log(costomerData)} */}
+            </h1>
+            <div className="flex gap-5 items-center justify-center">
+              <button
+                onClick={handleDelete}
+                className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
+              >
+                Yes
+              </button>
+              <button
+                onClick={() => setIsDelete(false)}
+                className="px-10 py-5 rounded-2xl bg-success-color font-bold cursor-pointer"
+              >
+                No
+              </button>
+            </div>
           </div>
         </Modal>
       </div>

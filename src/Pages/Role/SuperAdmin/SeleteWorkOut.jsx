@@ -46,7 +46,7 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
       <Modal
         title={
           <div className="text-xl md:text-2xl font-extrabold text-[#111] text-center">
-            Add Workout
+            Add Sport
           </div>
         }
         open={addCompanyDispatcher}
@@ -65,13 +65,13 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
             className="mx-auto w-full max-w-3xl"
           >
             <Form.Item
-              label={<span className="font-semibold">Select Workout</span>}
+              label={<span className="font-semibold">Select Sport</span>}
               name="id"
               rules={[{ required: true, message: "Please select a sport" }]}
             >
               <Select
                 size="large"
-                placeholder="Select Workout"
+                placeholder="Select Sport"
                 options={transformedOptions}
               />
             </Form.Item>

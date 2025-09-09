@@ -133,7 +133,7 @@ const DashboardLayout = () => {
           }}
         />
       ),
-      label: <NavLink to="workouts">Workouts</NavLink>,
+      label: <NavLink to="workouts">Sports</NavLink>,
     },
     {
       key: "challenges",
