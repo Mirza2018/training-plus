@@ -13,6 +13,7 @@ import { useEffect, useMemo } from "react";
 import { BiTrash, BiUpload } from "react-icons/bi";
 import { IoMdAdd } from "react-icons/io";
 import { toast } from "sonner";
+import { CiEdit } from "react-icons/ci";
 
 import { getImage } from "../../../redux/lib/getImage";
 import { useWorkoutEditMutation } from "../../../redux/api/adminApi";
@@ -106,7 +107,7 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
 
       // When the video metadata is loaded, resolve with the duration
       video.onloadedmetadata = function () {
-        console.log("Video loaded successfully:", video.duration); // Log the duration
+        // console.log("Video loaded successfully:", video.duration);
         resolve(video.duration); // Video duration in seconds
       };
 
@@ -120,204 +121,205 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
     });
   };
 
-const handleFinish = async (values) => {
-  const toastId = toast.loading("Workout is Updateing...");
-  try {
-    // Prepare workoutData
-    const workoutData = {
-      title: values.title,
-      description: values.description,
-      userType: values?.userType,
-      skillLevel: values?.skillLevel,
-      ageGroup: values?.ageGroup,
-      goal: values?.goal,
-    };
+  const handleFinish = async (values) => {
+    const toastId = toast.loading("Workout is Updateing...");
+    try {
+      // Prepare workoutData
+      const workoutData = {
+        title: values.title,
+        description: values.description,
+        userType: values?.userType,
+        skillLevel: values?.skillLevel,
+        ageGroup: values?.ageGroup,
+        goal: values?.goal,
+      };
 
-    // Original chapters for comparison
-    const originalChapters = data.chapters;
 
-    // Compute deleteChapters: original indices not present in values.chaptersAll
-    const existingChapterOriginalIndices = new Set(
-      values.chaptersAll
-        .filter((chapter) => chapter.originalIndex !== undefined)
-        .map((chapter) => chapter.originalIndex)
-    );
-    const deleteChapters = [];
-    for (let i = 0; i < originalChapters.length; i++) {
-      if (!existingChapterOriginalIndices.has(i)) {
-        deleteChapters.push(i);
-      }
-    }
+      // Original chapters for comparison
+      const originalChapters = data.chapters;
 
-    // Compute deleteVideos: for each existing chapter, missing video indices
-    const deleteVideos = [];
-    for (let chapter of values.chaptersAll) {
-      if (chapter.originalIndex === undefined) continue; // New chapter, no deletes
-      const origChapterIndex = chapter.originalIndex;
-      const originalVideos = originalChapters[origChapterIndex].videos;
-      const existingVideoOriginalIndices = new Set(
-        chapter.videos
-          .filter((video) => video.originalVideoIndex !== undefined)
-          .map((video) => video.originalVideoIndex)
+      // Compute deleteChapters: original indices not present in values.chaptersAll
+      const existingChapterOriginalIndices = new Set(
+        values.chaptersAll
+          .filter((chapter) => chapter.originalIndex !== undefined)
+          .map((chapter) => chapter.originalIndex)
       );
-      const delVids = [];
-      for (let j = 0; j < originalVideos.length; j++) {
-        if (!existingVideoOriginalIndices.has(j)) {
-          delVids.push(j);
+      const deleteChapters = [];
+      for (let i = 0; i < originalChapters.length; i++) {
+        if (!existingChapterOriginalIndices.has(i)) {
+          deleteChapters.push(i);
         }
       }
-      if (delVids.length > 0) {
-        deleteVideos.push({
-          chapterIndex: origChapterIndex,
-          videoIndexes: delVids,
-        });
-      }
-    }
 
-    // Determine send indices for chapters (original or new sequential)
-    let nextChapterIndex = originalChapters.length;
-    const chapterSendIndices = new Map();
-    for (let chapter of values.chaptersAll) {
-      if (chapter.originalIndex !== undefined) {
-        chapterSendIndices.set(chapter, chapter.originalIndex);
-      } else {
-        chapterSendIndices.set(chapter, nextChapterIndex++);
-      }
-    }
-
-    // Prepare chapters with new positions and durations
-    const chapters = await Promise.all(
-      values.chaptersAll.map(async (chapter, chapterIndex) => {
-        const videos = await Promise.all(
-          chapter.videos.map(async (video, videoIndex) => {
-            let videoDuration = video.duration || 0;
-            try {
-              // Get video duration if new or replaced videoFile is available
-              if (video.videoFile && video.videoFile[0]) {
-                videoDuration = await getVideoDuration(
-                  video.videoFile[0].originFileObj
-                );
-              }
-            } catch (error) {
-              console.error(
-                `Error fetching duration for video: ${video.title}`,
-                error
-              );
-              videoDuration = video.duration || 0; // Fallback to existing or 0
-            }
-
-            return {
-              videoIndex,
-              title: video.title,
-              duration: videoDuration,
-            };
-          })
+      // Compute deleteVideos: for each existing chapter, missing video indices
+      const deleteVideos = [];
+      for (let chapter of values.chaptersAll) {
+        if (chapter.originalIndex === undefined) continue; // New chapter, no deletes
+        const origChapterIndex = chapter.originalIndex;
+        const originalVideos = originalChapters[origChapterIndex].videos;
+        const existingVideoOriginalIndices = new Set(
+          chapter.videos
+            .filter((video) => video.originalVideoIndex !== undefined)
+            .map((video) => video.originalVideoIndex)
         );
+        const delVids = [];
+        for (let j = 0; j < originalVideos.length; j++) {
+          if (!existingVideoOriginalIndices.has(j)) {
+            delVids.push(j);
+          }
+        }
+        if (delVids.length > 0) {
+          deleteVideos.push({
+            chapterIndex: origChapterIndex,
+            videoIndexes: delVids,
+          });
+        }
+      }
 
-        return {
-          chapterIndex,
-          name: chapter.name,
-          videos,
-        };
-      })
-    );
-
-    // Construct form data
-    const formData = new FormData();
-
-    formData.append(
-      "data",
-      JSON.stringify({ workoutData, chapters, deleteChapters, deleteVideos })
-    );
-
-    // Append Image
-    if (
-      values.thumbnail &&
-      values.thumbnail[0] &&
-      values.thumbnail[0].originFileObj
-    ) {
-      formData.append("thumbnail", values.thumbnail[0].originFileObj);
-      console.log("Ok Picture");
-    }
-
-    // Append Video
-    if (
-      values?.previewVideo &&
-      values.previewVideo[0] &&
-      values.previewVideo[0].originFileObj
-    ) {
-      formData.append("previewVideo", values.previewVideo[0].originFileObj);
-      console.log("Ok video");
-    }
-
-    // Append chapter/video files using send indices
-    values.chaptersAll.forEach((chapter) => {
-      const chIdx = chapterSendIndices.get(chapter);
-
-      // Determine send indices for videos in this chapter
-      const origVidLen =
-        chapter.originalIndex !== undefined
-          ? originalChapters[chapter.originalIndex].videos.length
-          : 0;
-      let nextVidIndex = origVidLen;
-      const videoSendIndices = new Map();
-      chapter.videos.forEach((video) => {
-        if (video.originalVideoIndex !== undefined) {
-          videoSendIndices.set(video, video.originalVideoIndex);
+      // Determine send indices for chapters (original or new sequential)
+      let nextChapterIndex = originalChapters.length;
+      const chapterSendIndices = new Map();
+      for (let chapter of values.chaptersAll) {
+        if (chapter.originalIndex !== undefined) {
+          chapterSendIndices.set(chapter, chapter.originalIndex);
         } else {
-          videoSendIndices.set(video, nextVidIndex++);
+          chapterSendIndices.set(chapter, nextChapterIndex++);
         }
-      });
+      }
 
-      chapter.videos.forEach((video) => {
-        const vidIdx = videoSendIndices.get(video);
-        if (
-          video.thumbnail &&
-          video.thumbnail[0] &&
-          video.thumbnail[0].originFileObj
-        ) {
-          formData.append(
-            `chapter_${chIdx}_video_${vidIdx}_thumbnail`,
+      // Prepare chapters with new positions and durations
+      const chapters = await Promise.all(
+        values.chaptersAll.map(async (chapter, chapterIndex) => {
+          const videos = await Promise.all(
+            chapter.videos.map(async (video, videoIndex) => {
+              let videoDuration = video.duration || 0;
+              try {
+                // Get video duration if new or replaced videoFile is available
+                if (video.videoFile && video.videoFile[0]) {
+                  videoDuration = await getVideoDuration(
+                    video.videoFile[0].originFileObj
+                  );
+                }
+              } catch (error) {
+                console.error(
+                  `Error fetching duration for video: ${video.title}`,
+                  error
+                );
+                videoDuration = video.duration || 0; // Fallback to existing or 0
+              }
+
+              return {
+                videoIndex,
+                title: video.title,
+                duration: videoDuration,
+              };
+            })
+          );
+
+          return {
+            chapterIndex,
+            name: chapter.name,
+            videos,
+          };
+        })
+      );
+
+      // Construct form data
+      const formData = new FormData();
+
+      formData.append(
+        "data",
+        JSON.stringify({ workoutData, chapters, deleteChapters, deleteVideos })
+      );
+
+      // Append Image
+      if (
+        values.thumbnail &&
+        values.thumbnail[0] &&
+        values.thumbnail[0].originFileObj
+      ) {
+        formData.append("thumbnail", values.thumbnail[0].originFileObj);
+        // console.log("Ok Picture");
+      }
+
+      // Append Video
+      if (
+        values?.previewVideo &&
+        values.previewVideo[0] &&
+        values.previewVideo[0].originFileObj
+      ) {
+        formData.append("previewVideo", values.previewVideo[0].originFileObj);
+        // console.log("Ok video");
+      }
+
+      // Append chapter/video files using send indices
+      values.chaptersAll.forEach((chapter) => {
+        const chIdx = chapterSendIndices.get(chapter);
+
+        // Determine send indices for videos in this chapter
+        const origVidLen =
+          chapter.originalIndex !== undefined
+            ? originalChapters[chapter.originalIndex].videos.length
+            : 0;
+        let nextVidIndex = origVidLen;
+        const videoSendIndices = new Map();
+        chapter.videos.forEach((video) => {
+          if (video.originalVideoIndex !== undefined) {
+            videoSendIndices.set(video, video.originalVideoIndex);
+          } else {
+            videoSendIndices.set(video, nextVidIndex++);
+          }
+        });
+
+        chapter.videos.forEach((video) => {
+          const vidIdx = videoSendIndices.get(video);
+          if (
+            video.thumbnail &&
+            video.thumbnail[0] &&
             video.thumbnail[0].originFileObj
-          );
-        }
-        if (
-          video.videoFile &&
-          video.videoFile[0] &&
-          video.videoFile[0].originFileObj
-        ) {
-          formData.append(
-            `chapter_${chIdx}_video_${vidIdx}_videoFile`,
+          ) {
+            formData.append(
+              `chapter_${chIdx}_video_${vidIdx}_thumbnail`,
+              video.thumbnail[0].originFileObj
+            );
+          }
+          if (
+            video.videoFile &&
+            video.videoFile[0] &&
             video.videoFile[0].originFileObj
-          );
-        }
+          ) {
+            formData.append(
+              `chapter_${chIdx}_video_${vidIdx}_videoFile`,
+              video.videoFile[0].originFileObj
+            );
+          }
+        });
       });
-    });
 
-    // Submit the form data
-    const response = await workoutEdit({ id: data._id, data: formData });
-    if (response.error) {
-      toast.error("Failed to update workout", {
+      // Submit the form data
+      const response = await workoutEdit({ id: data._id, data: formData });
+      if (response.error) {
+        toast.error("Failed to update workout", {
+          id: toastId,
+          duration: 2000,
+        });
+        setIsEdit(false);
+      } else {
+        toast.success("Workout updated successfully", {
+          id: toastId,
+          duration: 2000,
+        });
+        setIsEdit(false);
+      }
+    } catch (error) {
+      toast.error("An error occurred while updating the workout", {
         id: toastId,
         duration: 2000,
       });
-      setIsEdit(false);
-    } else {
-      toast.success("Workout updated successfully", {
-        id: toastId,
-        duration: 2000,
-      });
+      console.log(error);
       setIsEdit(false);
     }
-  } catch (error) {
-    toast.error("An error occurred while updating the workout", {
-      id: toastId,
-      duration: 2000,
-    });
-    console.log(error);
-    setIsEdit(false);
-  }
-};
+  };
 
   useEffect(() => {
     if (data) {
@@ -527,6 +529,29 @@ const handleFinish = async (values) => {
                           </Tooltip>
                         )}
                       </div>
+
+                      <Form.Item
+                        label={
+                          <span className="font-bold text-base">
+                            Chapter name
+                          </span>
+                        }
+                        name={[chapterField.name, "name"]}
+                        rules={[
+                          {
+                            required: true,
+                            message: "Please add a chapter title",
+                          },
+                        ]}
+                      >
+                        <Input
+                          defaultValue={`Chapter ${chapterIndex + 1}`}
+                          suffix={<CiEdit className="text-lg font-bold" />}
+                          size="large"
+                          placeholder="Add chapter title"
+                          className="rounded-md"
+                        />
+                      </Form.Item>
 
                       <Form.List name={[chapterField.name, "videos"]}>
                         {(

@@ -14,6 +14,7 @@ import { BiTrash, BiUpload } from "react-icons/bi";
 import { IoMdAdd } from "react-icons/io";
 import { toast } from "sonner";
 import { useWorkoutCreateMutation } from "../../../redux/api/adminApi";
+import { CiEdit } from "react-icons/ci";
 // import type { UploadProps } from "antd";
 
 const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
@@ -80,7 +81,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
       if (!chapter.videos) continue;
 
       const chapterDetails = {
-        name: `Chapter ${index + 1}`,
+        name: chapter.name,
         videos: [],
       };
 
@@ -118,6 +119,10 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
     delete data.chaptersAll;
     delete data.preview;
     delete data.thumbnail;
+    console.log(details);
+    
+
+    return;
 
     const formData = new FormData();
     console.log(data);
@@ -376,6 +381,29 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
                           </Tooltip>
                         )}
                       </div>
+
+                      <Form.Item
+                        label={
+                          <span className="font-semibold text-base">
+                            Chapter name
+                          </span>
+                        }
+                        name={[chapterField.name, "name"]}
+                        rules={[
+                          {
+                            required: true,
+                            message: "Please add a chapter name",
+                          },
+                        ]}
+                      >
+                        <Input
+                          defaultValue={`Chapter ${chapterIndex + 1}`}
+                          suffix={<CiEdit />}
+                          size="large"
+                          placeholder="Add chapter title"
+                          className="rounded-md"
+                        />
+                      </Form.Item>
 
                       <Form.List name={[chapterField.name, "videos"]}>
                         {(
