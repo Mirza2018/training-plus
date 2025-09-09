@@ -1,7 +1,13 @@
 export const tagTypes = {
   user: "User",
+  users: "Users",
   workout: "Workout",
-  category:"Category"
+  category: "Category",
 };
 
-export const tagTypesList = [tagTypes.user, tagTypes.workout,tagTypes.category];
+export const tagTypesList = [
+  tagTypes.user,
+  tagTypes.workout,
+  tagTypes.category,
+  tagTypes.users,
+];

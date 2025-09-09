@@ -60,23 +60,23 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
       skillLevel: data?.skillLevel,
       ageGroup: data?.ageGroup,
       goal: data?.goal,
-      thumbnail: data.thumbnail
+      thumbnail: data?.thumbnail
         ? [
             {
               uid: "-thumb",
               name: "thumb.png",
               status: "done",
-              url: getImage(data.thumbnail),
+              url: getImage(data?.thumbnail),
             },
           ]
         : [],
-      previewVideo: data.previewVideo
+      previewVideo: data?.previewVideo
         ? [
             {
               uid: "-prev",
               name: "prev.mp4",
               status: "done",
-              url: getImage(data.previewVideo),
+              url: getImage(data?.previewVideo),
             },
           ]
         : [],

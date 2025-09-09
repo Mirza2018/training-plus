@@ -6,7 +6,12 @@ import { AllImages } from "../../../../public/images/AllImages";
 import { MdEmail } from "react-icons/md";
 
 
-const CustomersTable = ({ data, pageSize = 0 }) => {
+const CustomersTable = ({
+  data,
+  loading,
+  meta,
+  onPageChange
+}) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
@@ -16,23 +21,24 @@ const CustomersTable = ({ data, pageSize = 0 }) => {
       dataIndex: "uid",
       key: "uid",
       responsive: ["md"],
+      render: (text, _, index) => (
+        <p>{index + 1 + (meta?.limit * (meta?.currentPage-1))}</p>
+      ),
     },
     {
       title: "User Name",
-      dataIndex: "name",
-      key: "name",
+      dataIndex: "fullName",
+      key: "fullName",
     },
     {
       title: "User Type",
-      dataIndex: "gender",
-      key: "gender",
-      render: () => <p>Athlete</p>,
+      dataIndex: "userType",
+      key: "userType",
     },
     {
       title: "User Status",
-      dataIndex: "gender",
-      key: "gender",
-      render: () => <p>Premium</p>,
+      dataIndex: "planName",
+      key: "planName",
     },
     {
       title: "E-mail",
@@ -41,8 +47,9 @@ const CustomersTable = ({ data, pageSize = 0 }) => {
     },
     {
       title: "Join Date",
-      dataIndex: "joining_date",
-      key: "joining_date",
+      dataIndex: "createdAt",
+      key: "createdAt",
+      render: (text) => <p>{text.split("T")[0]}</p>,
     },
     {
       title: "Action",
@@ -83,8 +90,14 @@ const CustomersTable = ({ data, pageSize = 0 }) => {
         bordered
         columns={columns}
         dataSource={data} // Use the filtered data here based on selected company
-        // loading={loading}
-        pagination={pageSize > 0 ? { pageSize } : false}
+        loading={loading}
+        pagination={{
+          current: meta?.currentPage,
+          pageSize: meta?.limit,
+          total: meta?.totalResults,
+          onChange: onPageChange,
+          showSizeChanger: true,
+        }}
         rowKey="id"
         scroll={{ x: true }}
       />
@@ -96,36 +109,38 @@ const CustomersTable = ({ data, pageSize = 0 }) => {
         onCancel={() => setIsCustomerModalOpen(false)}
         footer={null}
       >
-           <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
-                <h1 className="text-3xl font-black  text-center">Users Details</h1>
-                <img
-                  src={AllImages.customerPic}
-                  alt=""
-                  className="w-36 aspect-square object-cover"
-                />
-                <p className="text-2xl font-black">{costomerData.name}</p>
-      
-                <div className="flex justify-between  w-full border-b border-[#E1E1E1] pb-2">
-                  <p className="text-base font-bold whitespace-nowrap flex items-center gap-2"><MdEmail/> Email:</p>
-                  <p className="text-base  font-bold">{costomerData.email}</p>
-                </div>
-                <div className="flex justify-between  w-full border-b border-[#E1E1E1] pb-2">
-                  <p className="text-base  font-bold">Join Date :</p>
-                  <p className="text-base  font-bold">{costomerData.joining_date}</p>
-                </div>
-      
-                <button
-                  onClick={() => {
-                    setIsCustomerModalOpen(false);
-                    setTimeout(() => {
-                      setIsBlock(true);
-                    }, 0);
-                  }}
-                  className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer text-white"
-                >
-                  Ban User
-                </button>
-              </div>
+        <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
+          <h1 className="text-3xl font-black  text-center">Users Details</h1>
+          <img
+            src={AllImages.customerPic}
+            alt=""
+            className="w-36 aspect-square object-cover"
+          />
+          <p className="text-2xl font-black">{costomerData.name}</p>
+
+          <div className="flex justify-between  w-full border-b border-[#E1E1E1] pb-2">
+            <p className="text-base font-bold whitespace-nowrap flex items-center gap-2">
+              <MdEmail /> Email:
+            </p>
+            <p className="text-base  font-bold">{costomerData.email}</p>
+          </div>
+          <div className="flex justify-between  w-full border-b border-[#E1E1E1] pb-2">
+            <p className="text-base  font-bold">Join Date :</p>
+            <p className="text-base  font-bold">{costomerData.joining_date}</p>
+          </div>
+
+          <button
+            onClick={() => {
+              setIsCustomerModalOpen(false);
+              setTimeout(() => {
+                setIsBlock(true);
+              }, 0);
+            }}
+            className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer text-white"
+          >
+            Ban User
+          </button>
+        </div>
       </Modal>
       <Modal
         title=""

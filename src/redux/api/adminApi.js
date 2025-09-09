@@ -45,6 +45,8 @@ export const adminApi = baseApi.injectEndpoints({
     //   },
     //   invalidatesTags: [tagTypes.candidate],
     // }),
+
+    ///Workout
     workoutList: build.query({
       query: (params) => ({
         url: `/workout/workout-group`,
@@ -76,7 +78,7 @@ export const adminApi = baseApi.injectEndpoints({
 
     workoutEdit: build.mutation({
       query: (data) => {
-        console.log("okok",data);
+        console.log("okok", data);
         return {
           url: `/workout/edit-workout/${data.id}`,
           method: "PUT",
@@ -104,7 +106,7 @@ export const adminApi = baseApi.injectEndpoints({
       invalidatesTags: [tagTypes.workout],
     }),
 
-
+    //category
     categoryList: build.query({
       query: (params) => ({
         url: `/category/all`,
@@ -113,8 +115,29 @@ export const adminApi = baseApi.injectEndpoints({
       }),
       providesTags: [tagTypes.category],
     }),
+
+    //All Users
+    allUsers: build.query({
+      query: (params) => ({
+        url: `users/all`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.category],
+    }),
+
     //end
   }),
 });
 
-export const { useWorkoutListQuery, useCategoryListQuery,useWorkoutCreateMutation,useWorkoutDetailsQuery,useWorkoutEditMutation,useWorkoutAllDeleteMutation,useWorkoutSingleDeleteMutation } = adminApi;
+export const {
+  useWorkoutListQuery,
+  useCategoryListQuery,
+  useWorkoutCreateMutation,
+  useWorkoutDetailsQuery,
+  useWorkoutEditMutation,
+  useWorkoutAllDeleteMutation,
+  useWorkoutSingleDeleteMutation,
+  //users
+  useAllUsersQuery,
+} = adminApi;

@@ -7,7 +7,7 @@ export const mainTheme = {
       iconSize: 24,
       itemColor: "#707070",
       itemSelectedBg: "#D6B83F",
-      itemSelectedColor: "#060709",
+      itemSelectedColor: "#ffffff",
       itemHoverBg: "#D6B83F",
       itemHoverColor: "#060709",
 

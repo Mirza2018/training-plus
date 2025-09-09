@@ -4,24 +4,10 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import CustomersTable from "./CustomersTable";
 
-const Customers = () => {
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get("/data/customerData.json");
-        setData(response?.data); // Make sure this is an array
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
+const Customers = (data, meta, loading) => {
   return (
     <div className="mt-8">
-      <CustomersTable data={data} pageSize={12} />
+      <CustomersTable data={data} meta={meta} loading={loading} pageSize={12} />
     </div>
   );
 };

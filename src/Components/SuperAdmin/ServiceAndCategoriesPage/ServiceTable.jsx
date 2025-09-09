@@ -19,7 +19,7 @@ const ServiceTable = ({ pageSize = 0, id }) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
-  const [costomerData, setCostomerData] = useState([]);
+  const [costomerData, setCostomerData] = useState(null); // Fixed: Use null instead of [] for object data
   const [modalLoading, setModalLoading] = useState(false);
   useEffect(() => {
     if (isCustomerModalOpen && costomerData) {
@@ -90,8 +90,10 @@ const ServiceTable = ({ pageSize = 0, id }) => {
           <Tooltip placement="right" title="Delete Workout">
             <button
               onClick={() => {
+                flushSync(() => {
+                  setCostomerData(record);
+                });
                 setIsBlock(true);
-                setCostomerData(record);
               }}
               className="!p-0 cursor-pointer"
             >
@@ -101,8 +103,10 @@ const ServiceTable = ({ pageSize = 0, id }) => {
           <Tooltip placement="right" title="Edit Workout">
             <button
               onClick={() => {
+                flushSync(() => {
+                  setCostomerData(record);
+                });
                 setIsEdit(true);
-                setCostomerData(record);
               }}
               className="!p-0 cursor-pointer text-warning-color"
             >
@@ -159,6 +163,7 @@ const ServiceTable = ({ pageSize = 0, id }) => {
         }}
         footer={null}
         width={700}
+        destroyOnClose={true} // Added: Ensures modal content remounts fresh on open
       >
         {modalLoading || !costomerData ? (
           <div className="flex justify-center items-center h-64">
@@ -170,7 +175,7 @@ const ServiceTable = ({ pageSize = 0, id }) => {
               Workout Details
             </h1>
 
-            <div className="flex gap-2">
+            <div className="grid sm:grid-cols-2  gap-2">
               <div className="w-44 aspect-video ">
                 <h1 className="font-semibold py-2 flex justify-start items-center gap-1">
                   <GoDotFill />
@@ -246,14 +251,14 @@ const ServiceTable = ({ pageSize = 0, id }) => {
                         <h1 className="text-lg  font-semibold">
                           video title: {video.title}
                         </h1>
-                        <div className="flex  justify-center gap-2">
+                        <div className="grid sm:grid-cols-2  gap-2">
                           <div className="w-44  aspect-video ">
                             <h1 className="font-semibold py-2 flex justify-start items-center gap-1">
                               <GoDotFill />
                               Video thumbnail
                             </h1>
                             <Image
-                              key={video?.thumbnai}
+                              key={video?.thumbnail} // Fixed: Typo from thumbnai to thumbnail
                               loading="lazy"
                               src={getImage(video?.thumbnail)}
                               alt=""
