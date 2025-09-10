@@ -123,7 +123,36 @@ export const adminApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
-      providesTags: [tagTypes.category],
+      providesTags: [tagTypes.users],
+    }),
+    usersBan: build.mutation({
+      query: (id) => {
+        return {
+          url: `/users/ban/${id}`,
+          method: "PUT",
+        };
+      },
+      invalidatesTags: [tagTypes.users],
+    }),
+    usersUnban: build.mutation({
+      query: (id) => {
+        return {
+          url: `/users/unban/${id}`,
+          method: "PUT",
+        };
+      },
+      invalidatesTags: [tagTypes.users],
+    }),
+
+    ///challenge/all
+
+    allChallenge: build.query({
+      query: (params) => ({
+        url: `/challenge/all`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.challenge],
     }),
 
     //end
@@ -140,4 +169,7 @@ export const {
   useWorkoutSingleDeleteMutation,
   //users
   useAllUsersQuery,
+  useUsersBanMutation,
+  useUsersUnbanMutation,
+  useAllChallengeQuery
 } = adminApi;

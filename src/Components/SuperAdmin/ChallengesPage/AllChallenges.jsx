@@ -4,9 +4,32 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 import ChallengesTable from "./ChallengesTable";
+import { useAllChallengeQuery } from "../../../redux/api/adminApi";
 
 const AllChallenges = () => {
-  const [data, setData] = useState([]);
+      const [filters, setFilters] = useState({
+        page: 1,
+        limit: 8,
+      });
+
+      const onPageChange = (page, limit) => {
+        setFilters((prev) => ({
+          ...prev,
+          page,
+          limit,
+        }));
+      };
+
+  const { data, isLoading } = useAllChallengeQuery();
+    const handleSearch = (search) => {
+      setFilters((prev) => ({
+        ...prev,
+        search: search,
+      }));
+    };
+  
+
+  
 
   useEffect(() => {
     const fetchData = async () => {
@@ -22,7 +45,12 @@ const AllChallenges = () => {
   }, []);
   return (
     <div className="mt-8">
-      <ChallengesTable data={data} pageSize={12} />
+      <ChallengesTable
+        data={data?.data?.attributes?.challenge}
+        meta={data?.data?.attributes?.pagination}
+        handleSearch={handleSearch}
+        loading={isLoading}
+      />
     </div>
   );
 };

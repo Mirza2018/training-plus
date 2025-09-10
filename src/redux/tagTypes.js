@@ -3,6 +3,7 @@ export const tagTypes = {
   users: "Users",
   workout: "Workout",
   category: "Category",
+  challenge: "Challenge",
 };
 
 export const tagTypesList = [
@@ -10,4 +11,5 @@ export const tagTypesList = [
   tagTypes.workout,
   tagTypes.category,
   tagTypes.users,
+  tagTypes.challenge
 ];

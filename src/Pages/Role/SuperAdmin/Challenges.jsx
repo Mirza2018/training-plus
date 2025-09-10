@@ -1,13 +1,35 @@
 import { SearchOutlined } from "@ant-design/icons";
 import { ConfigProvider, Form, Input, Modal, Table } from "antd";
 import React, { useState } from "react";
-
+ 
 import { IoMdAdd } from "react-icons/io";
 import AllChallenges from "../../../Components/SuperAdmin/ChallengesPage/AllChallenges";
 import Addchallenges from "../../../Components/SuperAdmin/ChallengesPage/Addchallenges";
+import { useAllChallengeQuery } from "../../../redux/api/adminApi";
+import ChallengesTable from "../../../Components/SuperAdmin/ChallengesPage/ChallengesTable";
 
 const Challenges = () => {
   const [addCompanyDispatcher, setAddCompanyDispatcher] = useState(false);
+    const [filters, setFilters] = useState({
+      page: 1,
+      limit: 8,
+    });
+  
+    const onPageChange = (page, limit) => {
+      setFilters((prev) => ({
+        ...prev,
+        page,
+        limit,
+      }));
+    };
+  
+    const { data, isLoading } = useAllChallengeQuery(filters);
+    const handleSearch = (search) => {
+      setFilters((prev) => ({
+        ...prev,
+        search: search,
+      }));
+    };
 
 
   return (
@@ -22,6 +44,9 @@ const Challenges = () => {
           <div className="flex flex-col gap-6  ">
             <div>
               <Input
+                onChange={(e) => {
+                  handleSearch(e.target.value);
+                }}
                 placeholder="Search here..."
                 prefix={
                   <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
@@ -99,7 +124,14 @@ const Challenges = () => {
           addCompanyDispatcher={addCompanyDispatcher}
           setAddCompanyDispatcher={setAddCompanyDispatcher}
         />
-        <AllChallenges />
+        <div className="mt-8">
+          <ChallengesTable
+            data={data?.data?.attributes?.challenge}
+            meta={data?.data?.attributes?.pagination}
+            onPageChange={onPageChange}
+            loading={isLoading}
+          />
+        </div>
       </div>
     </div>
   );

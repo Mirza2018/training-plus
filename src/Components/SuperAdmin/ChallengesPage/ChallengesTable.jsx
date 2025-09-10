@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Input, Modal, Space, Table, Tooltip } from "antd";
+import { Button, Image, Input, Modal, Space, Table, Tooltip } from "antd";
 import { GoEye } from "react-icons/go";
 
 import { AiOutlineStop } from "react-icons/ai";
@@ -7,8 +7,9 @@ import { AllImages } from "../../../../public/images/AllImages";
 import { TiBrush } from "react-icons/ti";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegTrashAlt } from "react-icons/fa";
+import { getImage } from "../../../redux/lib/getImage";
 
-const ChallengesTable = ({ data, pageSize = 0 }) => {
+const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
@@ -18,42 +19,53 @@ const ChallengesTable = ({ data, pageSize = 0 }) => {
       dataIndex: "ID",
       key: "ID",
       responsive: ["md"],
+      render: (text, _, index) => (
+        <p>{index + 1 + meta?.limit * (meta?.currentPage - 1)}</p>
+      ),
     },
     {
       title: "Badge",
-      dataIndex: "Badge",
-      key: "Badge",
-      render: (text) => <p className="text-3xl">{text}</p>,
+      dataIndex: "image",
+      key: "image",
+      render: (text) => (
+        <div className="w-9  bg-transparent">
+          <Image
+            className="aspect-square object-contain bg-transparent"
+            src={getImage(text)}
+          />
+        </div>
+      ),
     },
     {
       title: "Challenge Name",
-      dataIndex: "Challenge Name",
-      key: "emaiChallenge Name",
+      dataIndex: "challengeName",
+      key: "challengeName",
     },
     {
       title: "Sports",
-      dataIndex: "Sports",
-      key: "Sports",
+      dataIndex: "sports",
+      key: "sports",
+      render: (text) => <h1 className="">{text.name}</h1>,
     },
     {
       title: "Condition",
-      dataIndex: "Condition",
-      key: "Condition",
+      dataIndex: "condition",
+      key: "condition",
     },
     {
       title: "Count",
-      dataIndex: "Count",
-      key: "Count",
+      dataIndex: "count",
+      key: "count",
     },
     {
       title: "Days",
-      dataIndex: "Days",
-      key: "Days",
+      dataIndex: "days",
+      key: "days",
     },
     {
       title: "Point",
-      dataIndex: "Point",
-      key: "Point",
+      dataIndex: "point",
+      key: "point",
     },
 
     {
@@ -95,8 +107,14 @@ const ChallengesTable = ({ data, pageSize = 0 }) => {
         bordered
         columns={columns}
         dataSource={data} // Use the filtered data here based on selected company
-        // loading={loading}
-        pagination={pageSize > 0 ? { pageSize } : false}
+        loading={loading}
+        pagination={{
+          current: meta?.currentPage,
+          pageSize: meta?.limit,
+          total: meta?.totalResults,
+          onChange: onPageChange,
+          showSizeChanger: true,
+        }}
         rowKey="id"
         scroll={{ x: true }}
       />

@@ -4,14 +4,16 @@ import { GoEye } from "react-icons/go";
 import { AiOutlineStop } from "react-icons/ai";
 import { AllImages } from "../../../../public/images/AllImages";
 import { MdEmail } from "react-icons/md";
+import { CgUnblock } from "react-icons/cg";
+import {
+  useUsersBanMutation,
+  useUsersUnbanMutation,
+} from "../../../redux/api/adminApi";
+import { toast } from "sonner";
 
-
-const CustomersTable = ({
-  data,
-  loading,
-  meta,
-  onPageChange
-}) => {
+const CustomersTable = ({ data, loading, meta, onPageChange }) => {
+  const [userBan] = useUsersBanMutation();
+  const [userUnban] = useUsersUnbanMutation();
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
@@ -22,7 +24,7 @@ const CustomersTable = ({
       key: "uid",
       responsive: ["md"],
       render: (text, _, index) => (
-        <p>{index + 1 + (meta?.limit * (meta?.currentPage-1))}</p>
+        <p>{index + 1 + meta?.limit * (meta?.currentPage - 1)}</p>
       ),
     },
     {
@@ -68,7 +70,10 @@ const CustomersTable = ({
               <GoEye className="text-2xl font-bold" />
             </button>
           </Tooltip>
-          <Tooltip placement="right" title="Block Customer">
+          <Tooltip
+            placement="right"
+            title={`${record?.isBan == true ? "Unban User" : "Ban User"} `}
+          >
             <button
               onClick={() => {
                 setIsBlock(true);
@@ -76,13 +81,56 @@ const CustomersTable = ({
               }}
               className="!p-0 cursor-pointer"
             >
-              <AiOutlineStop className="text-2xl font-bold text-error-color" />
+              {record?.isBan ? (
+                <CgUnblock className="text-3xl  text-success-color" />
+              ) : (
+                <AiOutlineStop className="text-2xl font-extrabold text-error-color" />
+              )}
             </button>
           </Tooltip>
         </Space>
       ),
     },
   ];
+
+  const handleBan = async () => {
+    const toastId = toast.loading("User is Baning");
+    try {
+      const res = await userBan(costomerData?._id);
+      toast.success("User is Ban successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(res);
+      setIsBlock(false);
+    } catch (error) {
+      toast.error("There is some Problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(error);
+      setIsBlock(false);
+    }
+  };
+  const handleUnBan = async () => {
+    const toastId = toast.loading("User is Unbaning");
+    try {
+      const res = await userUnban(costomerData?._id);
+      toast.success("User is Unban successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(res);
+      setIsBlock(false);
+    } catch (error) {
+      toast.error("There is some Problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(error);
+      setIsBlock(false);
+    }
+  };
 
   return (
     <div>
@@ -151,15 +199,25 @@ const CustomersTable = ({
       >
         <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
           <h1 className="text-3xl font-black  text-center">
-            Do you want to block this users?
+            Do you want to {costomerData.isBan ? "Unban" : "Ban"} this user?
           </h1>
           <div className="flex gap-5 items-center justify-center">
-            <button
-              onClick={() => setIsBlock(false)}
-              className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
-            >
-              Yes
-            </button>
+            {costomerData.isBan ? (
+              <button
+                onClick={handleUnBan}
+                className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
+              >
+                Yes
+              </button>
+            ) : (
+              <button
+                onClick={handleBan}
+                className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
+              >
+                Yes
+              </button>
+            )}
+
             <button
               onClick={() => setIsBlock(false)}
               className="px-10 py-5 rounded-2xl bg-success-color font-bold cursor-pointer"
