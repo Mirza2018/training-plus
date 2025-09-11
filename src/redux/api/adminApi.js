@@ -3,49 +3,6 @@ import { baseApi } from "./baseApi";
 
 export const adminApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    // candidateList: build.query({
-    //   query: (params) => ({
-    //     url: `/candidate`,
-    //     method: "GET",
-    //     params,
-    //   }),
-    //   providesTags: [tagTypes.candidate],
-    // }),
-    // candidateCreate: build.mutation({
-    //   query: (data) => {
-    //     console.log(data);
-    //     return {
-    //       url: `/candidate/create`,
-    //       method: "POST",
-    //       body: data,
-    //     };
-    //   },
-    //   invalidatesTags: [tagTypes.candidate],
-    // }),
-    // candidateEdit: build.mutation({
-    //   query: (data) => {
-    //     console.log(data);
-    //     // return;
-    //     return {
-    //       url: `/candidate/update/${data.id}`,
-    //       method: "PATCH",
-    //       body: data.data,
-    //     };
-    //   },
-    //   invalidatesTags: [tagTypes.candidate],
-    // }),
-    // candidateDelete: build.mutation({
-    //   query: (id) => {
-    //     console.log(id);
-    //     // return;
-    //     return {
-    //       url: `/candidate/${id}`,
-    //       method: "DELETE",
-    //     };
-    //   },
-    //   invalidatesTags: [tagTypes.candidate],
-    // }),
-
     ///Workout
     workoutList: build.query({
       query: (params) => ({
@@ -106,16 +63,6 @@ export const adminApi = baseApi.injectEndpoints({
       invalidatesTags: [tagTypes.workout],
     }),
 
-    //category
-    categoryList: build.query({
-      query: (params) => ({
-        url: `/category/all`,
-        method: "GET",
-        params,
-      }),
-      providesTags: [tagTypes.category],
-    }),
-
     //All Users
     allUsers: build.query({
       query: (params) => ({
@@ -155,13 +102,136 @@ export const adminApi = baseApi.injectEndpoints({
       providesTags: [tagTypes.challenge],
     }),
 
+    challengeAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/challenge/add`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.challenge],
+    }),
+
+    challengeEdit: build.mutation({
+      query: (data) => {
+        return {
+          url: `/challenge/edit/${data.id}`,
+          method: "PUT",
+          body: data.data,
+        };
+      },
+      invalidatesTags: [tagTypes.challenge],
+    }),
+
+    challengeDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/challenge/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.category],
+    }),
+    ///Earning
+    allEarning: build.query({
+      query: (params) => ({
+        url: `/transaction/alltransactions`,
+        method: "GET",
+        params,
+      }),
+      // providesTags: [tagTypes.challenge],
+    }),
+
+    ///category
+
+    categoryList: build.query({
+      query: (params) => ({
+        url: `/category/all`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.category],
+    }),
+    categoryAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/category/add`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.category],
+    }),
+    categoryEdit: build.mutation({
+      query: (data) => {
+        return {
+          url: `/category/edit/${data.id}`,
+          method: "PUT",
+          body: data.data,
+        };
+      },
+      invalidatesTags: [tagTypes.category],
+    }),
+
+    categoryDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/category/delete/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.category],
+    }),
+
+    ////quots/all
+
+    quotsList: build.query({
+      query: (params) => ({
+        url: `/quots/all`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.quots],
+    }),
+    quotsAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/quots/add`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.quots],
+    }),
+
+    quotsDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/quots/delete/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.quots],
+    }),
+
+    //
+    feedbackList: build.query({
+      query: (params) => ({
+        url: `/feedback/all`,
+        method: "GET",
+        params,
+      }),
+      // providesTags: [tagTypes.quots],
+    }),
+
     //end
   }),
 });
 
 export const {
   useWorkoutListQuery,
-  useCategoryListQuery,
+
   useWorkoutCreateMutation,
   useWorkoutDetailsQuery,
   useWorkoutEditMutation,
@@ -171,5 +241,22 @@ export const {
   useAllUsersQuery,
   useUsersBanMutation,
   useUsersUnbanMutation,
-  useAllChallengeQuery
+  ///challenge
+  useAllChallengeQuery,
+  useChallengeAddMutation,
+  useChallengeEditMutation,
+  useAllEarningQuery,
+  useChallengeDeleteMutation,
+
+  //category
+  useCategoryListQuery,
+  useCategoryAddMutation,
+  useCategoryEditMutation,
+  useCategoryDeleteMutation,
+  ///quots
+  useQuotsListQuery,
+  useQuotsAddMutation,
+  useQuotsDeleteMutation,
+  //feedback
+  useFeedbackListQuery,
 } = adminApi;

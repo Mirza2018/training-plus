@@ -1,18 +1,50 @@
-import { UpCircleOutlined } from '@ant-design/icons';
-import { Button, Form, Input, Modal, Select, Upload } from 'antd';
-import React from 'react';
+import { UpCircleOutlined } from "@ant-design/icons";
+import { Button, Form, Input, Modal, Select, Upload } from "antd";
+import React from "react";
+import { useQuotsAddMutation } from "../../../redux/api/adminApi";
+import { toast } from "sonner";
 
 const AddQuotes = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
+  const [quotAdd] = useQuotsAddMutation();
   const [form] = Form.useForm();
   const uploadCommonProps = {
     beforeUpload: () => false, // prevent auto-upload
     maxCount: 1,
     showUploadList: { showRemoveIcon: true },
   };
-  const handleFrom = (value) => {
-    console.log(value);
-  };
+  const handleFrom = async (values) => {
+    const toastId = toast.loading("New Quote is adding...");
+    // const data = values.name;
 
+    const formData = new FormData();
+
+    if (values?.image[0]?.originFileObj) {
+      formData.append("image", values?.image[0]?.originFileObj);
+    } else {
+     return toast.warning("Please upload a Image", {
+        id: toastId,
+        duration: 2000,
+      });
+    }
+
+    try {
+      const res = await quotAdd(formData).unwrap();
+      console.log(res);
+      toast.success("Quote Added successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    } catch (error) {
+      toast.error("There is some problem , please try letter", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    }
+  };
 
   return (
     <Modal
@@ -32,12 +64,12 @@ const AddQuotes = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
         >
           <Form.Item
             label={<span className="font-semibold">Upload</span>}
-            name="badge"
+            name="image"
             valuePropName="fileList"
             getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
             rules={[{ required: true, message: "Please upload a Quote" }]}
           >
-            <Upload {...uploadCommonProps} accept="image/*">
+            <Upload {...uploadCommonProps} listType="picture" accept="image/*">
               <Button
                 size="large"
                 className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"

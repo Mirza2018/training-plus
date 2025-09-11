@@ -220,7 +220,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
               name="description"
               rules={[{ required: true, message: "Please add a description" }]}
             >
-              <Input.TextArea 
+              <Input.TextArea
                 rows={4}
                 size="large"
                 placeholder="Add Workout description"
@@ -235,7 +235,11 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
               getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
               rules={[{ required: true, message: "Please upload a thumbnail" }]}
             >
-              <Upload {...uploadCommonProps} accept="image/*">
+              <Upload
+                {...uploadCommonProps}
+                accept="image/*"
+                listType="picture"
+              >
                 <Button
                   size="large"
                   className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"

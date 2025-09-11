@@ -6,10 +6,32 @@ import { IoMdAdd } from "react-icons/io";
 
 import AddCategories from "../../../Components/SuperAdmin/CategoriesPage/AddCategories";
 import AllCategories from "../../../Components/SuperAdmin/CategoriesPage/AllCategories";
-
+import { useCategoryListQuery } from "../../../redux/api/adminApi";
+import CategoriesTable from "../../../Components/SuperAdmin/CategoriesPage/CategoriesTable";
 
 const Categories = () => {
   const [addCompanyDispatcher, setAddCompanyDispatcher] = useState(false);
+  const [filters, setFilters] = useState({
+    page: 1, 
+    limit: 8, 
+  });
+
+  const onPageChange = (page, limit) => {
+    setFilters((prev) => ({
+      ...prev,
+      page,
+      limit,
+    }));
+  };
+
+  const { data, isLoading } = useCategoryListQuery(filters);
+
+  const handleSearch = (search) => {
+    setFilters((prev) => ({
+      ...prev,
+      search: search,
+    }));
+  };
 
   return (
     <div
@@ -23,6 +45,9 @@ const Categories = () => {
           <div className="flex flex-col gap-6  ">
             <div>
               <Input
+                onChange={(e) => {
+                  handleSearch(e.target.value);
+                }}
                 placeholder="Search here..."
                 prefix={
                   <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
@@ -38,14 +63,20 @@ const Categories = () => {
               Add New Category
             </button>
           </div>
-
-
         </div>{" "}
         <AddCategories
           addCompanyDispatcher={addCompanyDispatcher}
           setAddCompanyDispatcher={setAddCompanyDispatcher}
         />
-        <AllCategories />
+        {/* <AllCategories /> */}
+        <div className="mt-8">
+          <CategoriesTable
+            data={data?.data?.attributes?.category}
+            meta={data?.data?.attributes?.pagination}
+            loading={isLoading}
+            onPageChange={onPageChange}
+          />
+        </div>
       </div>
     </div>
   );

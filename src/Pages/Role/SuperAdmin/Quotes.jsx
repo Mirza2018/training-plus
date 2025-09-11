@@ -6,10 +6,33 @@ import { IoMdAdd } from "react-icons/io";
 
 import AddQuotes from "../../../Components/SuperAdmin/QuotesPage/AddQuotes";
 import AllQuotes from "../../../Components/SuperAdmin/QuotesPage/AllQuotes";
-
-
+import QuotesTable from "../../../Components/SuperAdmin/QuotesPage/QuotesTable";
+import { useQuotsListQuery } from "../../../redux/api/adminApi";
 
 const Quotes = () => {
+    const [filters, setFilters] = useState({
+      page: 1, 
+      limit: 8,
+    });
+  
+    const onPageChange = (page, limit) => {
+      setFilters((prev) => ({
+        ...prev,
+        page,
+        limit,
+      }));
+    };
+    const handleSearch = (search) => {
+      setFilters((prev) => ({
+        ...prev,
+        search: search,
+      }));
+    };
+  const { data, isLoading } = useQuotsListQuery(filters)
+  
+
+
+
   const [addCompanyDispatcher, setAddCompanyDispatcher] = useState(false);
 
   return (
@@ -22,14 +45,6 @@ const Quotes = () => {
         <div className=" w-[95%] mx-auto  flex justify-between">
           <p className="text-3xl  font-bold">Quotes</p>
           <div className="flex flex-col gap-6  ">
-            <div>
-              <Input
-                placeholder="Search here..."
-                prefix={
-                  <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
-                }
-              />
-            </div>
 
             <button
               onClick={() => setAddCompanyDispatcher(true)}
@@ -44,7 +59,15 @@ const Quotes = () => {
           addCompanyDispatcher={addCompanyDispatcher}
           setAddCompanyDispatcher={setAddCompanyDispatcher}
         />
-        <AllQuotes />
+        {/* <AllQuotes /> */}
+        <div className="mt-8">
+          <QuotesTable
+            data={data?.data?.attributes?.data}
+            meta={data?.data?.attributes?.pagination}
+            loading={isLoading}
+            onPageChange={onPageChange}
+          />
+        </div>
       </div>
     </div>
   );

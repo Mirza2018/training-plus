@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 // import RecentCustomersTable from "./RecentCustomersTable";
 
 import axios from "axios";
-import EarningsTable from "./EarningsTable";
+import EarningsTable from "./EarningsTable"; 
 
 const AllEarnings = () => {
   const [data, setData] = useState([]);

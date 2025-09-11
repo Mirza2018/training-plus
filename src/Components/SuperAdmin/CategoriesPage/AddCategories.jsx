@@ -1,18 +1,51 @@
 import { UpCircleOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Modal, Select, Upload } from 'antd';
 import React from 'react';
+import { useCategoryAddMutation } from '../../../redux/api/adminApi';
+import { toast } from 'sonner';
 
 const AddCategories = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
+    const [categoryAdd] = useCategoryAddMutation();
   const [form] = Form.useForm();
   const uploadCommonProps = {
     beforeUpload: () => false, // prevent auto-upload
     maxCount: 1,
-    showUploadList: { showRemoveIcon: true },
+    showUploadList: { showRemoveIcon: true }, 
   };
-  const handleFrom = (value) => {
-    console.log(value);
+  const handleFrom = async(values) => {
+ const toastId = toast.loading("New Category is adding...");
+    // const data = values.name;
+
+
+    const formData = new FormData();
+    formData.append("data", JSON.stringify({ name: values.name }));
+    if (values?.image[0]?.originFileObj) {
+      formData.append("image", values?.image[0]?.originFileObj);
+    } else {
+      toast.warning("Please upload a Image", {
+        id: toastId,
+        duration: 2000,
+      });
+    }
+
+    try {
+      const res = await categoryAdd(formData).unwrap();
+      console.log(res);
+      toast.success("Category Added successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    } catch (error) {
+      toast.error("There is some problem , please try letter", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    }
   };
-  console.log(addCompanyDispatcher);
 
   return (
     <Modal
@@ -32,7 +65,7 @@ const AddCategories = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
         >
           <Form.Item
             label={<span className="font-semibold ">Category Name</span>}
-            name="categoryName"
+            name="name"
             rules={[{ required: true, message: "Please add a Category Name" }]}
           >
             <Input
@@ -44,12 +77,12 @@ const AddCategories = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
 
           <Form.Item
             label={<span className="font-semibold">Upload Workout Icon</span>}
-            name="icon"
+            name="image"
             valuePropName="fileList"
             getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
             rules={[{ required: true, message: "Please upload a icon" }]}
           >
-            <Upload {...uploadCommonProps} accept="image/*">
+            <Upload listType="picture" {...uploadCommonProps} accept="image/*">
               <Button
                 size="large"
                 className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"

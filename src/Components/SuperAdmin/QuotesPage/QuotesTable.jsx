@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Input, Modal, Space, Table, Tooltip } from "antd";
+import { Button, Image, Input, Modal, Space, Table, Tooltip } from "antd";
 import { GoEye } from "react-icons/go";
 
 import { AiOutlineStop } from "react-icons/ai";
@@ -7,25 +7,36 @@ import { AllImages } from "../../../../public/images/AllImages";
 import { TiBrush } from "react-icons/ti";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegTrashAlt } from "react-icons/fa";
+import { getImage } from "../../../redux/lib/getImage";
+import { useQuotsDeleteMutation } from "../../../redux/api/adminApi";
+import { toast } from "sonner";
 
-const QuotesTable = ({ data, pageSize = 0 }) => {
+const QuotesTable = ({ data, loading, meta, onPageChange }) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
+  const [quoteDelete] = useQuotsDeleteMutation();
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
   const columns = [
     {
       title: "ID",
-      dataIndex: "ID",
-      key: "ID",
+      dataIndex: "_id",
+      key: "_id",
       responsive: ["md"],
+      render: (text, _, index) => (
+        <p>{index + 1 + meta?.limit * (meta?.currentPage - 1)}</p>
+      ),
     },
     {
       title: "Quote",
-      dataIndex: "Icon",
-      key: "Icon",
+      dataIndex: "image",
+      key: "image",
       render: (text) => (
         <div className="flex justify-center items-center">
-          <img className="w-96 aspect-auto object-contain" src={AllImages.quote} alt="" />
+          <Image
+            className="!max-w-52   aspect-video object-contain"
+            src={getImage(text)}
+            alt=""
+          />
         </div>
       ),
     },
@@ -36,7 +47,7 @@ const QuotesTable = ({ data, pageSize = 0 }) => {
       render: (_, record) => (
         <Space size="middle">
           {/* View Details Tooltip */}
-          <Tooltip placement="right" title="View Details">
+          {/* <Tooltip placement="right" title="View Details">
             <button
               onClick={() => {
                 setIsCustomerModalOpen(true);
@@ -46,7 +57,7 @@ const QuotesTable = ({ data, pageSize = 0 }) => {
             >
               <GoEye className="text-2xl font-bold" />
             </button>
-          </Tooltip>
+          </Tooltip> */}
           <Tooltip placement="right" title="Delete Challenge">
             <button
               onClick={() => {
@@ -63,14 +74,40 @@ const QuotesTable = ({ data, pageSize = 0 }) => {
     },
   ];
 
+  const handleDeleteQuote = async () => {
+    const toastId = toast.loading("Category is Deleteing");
+    try {
+      const res = await quoteDelete(costomerData?._id);
+      toast.success(res?.data?.message || "Category Deleted successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(res);
+      setIsBlock(false);
+    } catch (error) {
+      toast.error("There is some Problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(error);
+      setIsBlock(false);
+    }
+  };
+
   return (
     <div>
       <Table
         bordered
         columns={columns}
         dataSource={data} // Use the filtered data here based on selected company
-        // loading={loading}
-        pagination={pageSize > 0 ? { pageSize } : false}
+        loading={loading}
+        pagination={{
+          current: meta?.currentPage,
+          pageSize: meta?.limit,
+          total: meta?.totalResults,
+          onChange: onPageChange,
+          showSizeChanger: true,
+        }}
         rowKey="id"
         scroll={{ x: true }}
       />
@@ -122,7 +159,7 @@ const QuotesTable = ({ data, pageSize = 0 }) => {
           </h1>
           <div className="flex gap-5 items-center justify-center">
             <button
-              onClick={() => setIsBlock(false)}
+              onClick={handleDeleteQuote}
               className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
             >
               Yes

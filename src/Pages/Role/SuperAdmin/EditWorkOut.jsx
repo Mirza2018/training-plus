@@ -383,7 +383,11 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
               getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
               rules={[{ required: true, message: "Please upload a thumbnail" }]}
             >
-              <Upload {...uploadCommonProps} accept="image/*">
+              <Upload
+                {...uploadCommonProps}
+                accept="image/*"
+                listType="picture"
+              >
                 <Button
                   size="large"
                   className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
@@ -403,7 +407,11 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
                 { required: true, message: "Please upload a preview video" },
               ]}
             >
-              <Upload {...uploadCommonProps} accept="video/*">
+              <Upload
+                {...uploadCommonProps}
+                accept="video/*"
+                listType="picture"
+              >
                 <Button
                   size="large"
                   className="bg-amber-400 hover:bg-amber-500 text-black font-semibold rounded-md"
@@ -609,6 +617,7 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
                                   <Upload
                                     {...uploadCommonProps}
                                     accept="image/*"
+                                    listType="picture"
                                   >
                                     <Button
                                       size="large"
@@ -639,6 +648,7 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
                                   <Upload
                                     {...uploadCommonProps}
                                     accept="video/*"
+                                    listType="picture"
                                   >
                                     <Button
                                       size="large"

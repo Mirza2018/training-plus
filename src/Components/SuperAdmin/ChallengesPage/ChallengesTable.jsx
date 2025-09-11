@@ -8,8 +8,13 @@ import { TiBrush } from "react-icons/ti";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { getImage } from "../../../redux/lib/getImage";
+import { useChallengeDeleteMutation, useChallengeEditMutation } from "../../../redux/api/adminApi";
+import Editchallenges from "./Editchallenges";
+import { BiSolidEdit } from "react-icons/bi";
+import { toast } from "sonner";
 
 const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
+  const [challengeDelete] = useChallengeDeleteMutation();
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
@@ -74,15 +79,15 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
       render: (_, record) => (
         <Space size="middle">
           {/* View Details Tooltip */}
-          <Tooltip placement="right" title="View Details">
+          <Tooltip placement="right" title="Edit Challenge">
             <button
               onClick={() => {
                 setIsCustomerModalOpen(true);
                 setCostomerData(record);
               }}
-              className="!p-0 cursor-pointer"
+              className="!p-0 cursor-pointer text-warning-color"
             >
-              <GoEye className="text-2xl font-bold" />
+              <BiSolidEdit className="text-3xl" />
             </button>
           </Tooltip>
           <Tooltip placement="right" title="Delete Challenge">
@@ -100,6 +105,26 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
       ),
     },
   ];
+
+    const handleChallengDelete = async () => {
+      const toastId = toast.loading("Challeng is Deleteing");
+      try {
+        const res = await challengeDelete(costomerData?._id);
+        toast.success(res?.data?.message || "Challeng Deleted successfully", {
+          id: toastId,
+          duration: 2000,
+        });
+        console.log(res);
+        setIsBlock(false);
+      } catch (error) {
+        toast.error("There is some Problem please try latter", {
+          id: toastId,
+          duration: 2000,
+        });
+        console.log(error);
+        setIsBlock(false);
+      }
+    };
 
   return (
     <div>
@@ -119,7 +144,7 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
         scroll={{ x: true }}
       />
 
-      <Modal
+      {/* <Modal
         title=""
         open={isCustomerModalOpen}
         onOk={() => setIsCustomerModalOpen(false)}
@@ -152,7 +177,12 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
             Block Dispatcher
           </button>
         </div>
-      </Modal>
+      </Modal> */}
+      <Editchallenges
+        isCustomerModalOpen={isCustomerModalOpen}
+        setIsCustomerModalOpen={setIsCustomerModalOpen}
+        costomerData={costomerData}
+      />
       <Modal
         title=""
         open={isBlock}
@@ -166,7 +196,7 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
           </h1>
           <div className="flex gap-5 items-center justify-center">
             <button
-              onClick={() => setIsBlock(false)}
+              onClick={handleChallengDelete}
               className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
             >
               Yes

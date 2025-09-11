@@ -168,7 +168,7 @@ const Categories = ({ data }) => {
                   },
                 ]}
               >
-                <Upload beforeUpload={() => false}>
+                <Upload beforeUpload={() => false} listType="picture">
                   <Button icon={<UploadOutlined />}>Upload Service Icon</Button>
                 </Upload>
               </Form.Item>

@@ -63,63 +63,7 @@ const Challenges = () => {
             </button>
           </div>
 
-          {/* <Modal
-            title=""
-            open={addCompanyDispatcher}
-            onOk={() => setAddCompanyDispatcher(false)}
-            onCancel={() => setAddCompanyDispatcher(false)}
-            footer={null}
-          >
-            <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
-              <h1 className="text-2xl font-black  text-center">
-                Add New Dispatcher
-              </h1>
-              <Form
-                onFinish={handleFrom}
-                layout="vertical"
-                className="!text-white !w-[300px]"
-              >
-                <h1>Dispatcher Name</h1>
-                <Form.Item
-                  className="w-full "
-                  name="name"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Please input dispatcher name!",
-                    },
-                  ]}
-                >
-                  <Input
-                    placeholder="Enter Dispatcher Name"
-                    className="w-full "
-                  />
-                </Form.Item>
-                <h1>Dispatcher Email</h1>
-                <Form.Item
-                  name="email"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Please input dispatcher email!",
-                    },
-                  ]}
-                >
-                  <Input placeholder="Enter email" className="" />
-                </Form.Item>
-                <div className="text-center w-full">
-                  <button
-                    onClick={() => setAddCompanyDispatcher(false)}
-                    type="submit"
-                    className="text-black font-medium bg-white px-4 py-2 rounded w-full cursor-pointer"
-                  >
-                    Add Dispatcher
-                  </button>
-                </div>
-              </Form>
-            </div>
-          </Modal> */}
-        </div>{" "}
+        </div>
         <Addchallenges
           addCompanyDispatcher={addCompanyDispatcher}
           setAddCompanyDispatcher={setAddCompanyDispatcher}

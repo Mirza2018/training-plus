@@ -10,7 +10,7 @@ const Customer = () => {
       page: 1,
       limit: 8,
     });
-
+ 
     const onPageChange = (page, limit) => {
       setFilters((prev) => ({
         ...prev,

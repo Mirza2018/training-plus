@@ -10,46 +10,53 @@ import { GrTransaction } from "react-icons/gr";
 import { MdOutlinePayment } from "react-icons/md";
 import { LuBadgeEuro } from "react-icons/lu";
 
-const EarningsTable = ({ data, pageSize = 0 }) => {
+const EarningsTable = ({ data, loading, meta, onPageChange }) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
   // const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
   const columns = [
-    {
+    { 
       title: "ID",
-      dataIndex: "ID",
-      key: "ID",
+      dataIndex: "_id",
+      key: "_id",
       responsive: ["md"],
+      render: (text, _, index) => (
+        <p>{index + 1 + meta?.limit * (meta?.currentPage - 1)}</p>
+      ),
     },
     {
       title: "User Name",
-      dataIndex: "User Name",
-      key: "User Name",
+      dataIndex: "user",
+      key: "user",
+      render: (text) => <p className="capitalize">{text?.fullName}</p>,
     },
     {
       title: "Email",
-      dataIndex: "Email",
-      key: "Email",
+      dataIndex: "user",
+      key: "user",
+      render: (text) => <p className="capitalize">{text?.email}</p>,
     },
     {
       title: "Amount",
-      dataIndex: "Amount",
-      key: "Amount",
+      dataIndex: "amount",
+      key: "amount",
     },
     {
       title: "Date",
-      dataIndex: "Date",
-      key: "Date",
+      dataIndex: "createdAt",
+      key: "createdAt",
+      render: (text) => <p className="capitalize">{text?.split("T")[0]}</p>,
     },
     {
       title: "Plan",
-      dataIndex: "Plan",
-      key: "Plan",
+      dataIndex: "subscription",
+      key: "subscription",
+      render: (text) => <p className="capitalize">{text?.planName}</p>,
     },
     {
       title: "Transaction ID",
-      dataIndex: "Transaction ID",
-      key: "Transaction ID",
+      dataIndex: "transactionId",
+      key: "transactionId",
     },
     {
       title: "Action",
@@ -90,8 +97,14 @@ const EarningsTable = ({ data, pageSize = 0 }) => {
         bordered
         columns={columns}
         dataSource={data} // Use the filtered data here based on selected company
-        // loading={loading}
-        pagination={pageSize > 0 ? { pageSize } : false}
+        loading={loading}
+        pagination={{
+          current: meta?.currentPage,
+          pageSize: meta?.limit,
+          total: meta?.totalResults,
+          onChange: onPageChange,
+          showSizeChanger: true,
+        }}
         rowKey="id"
         scroll={{ x: true }}
       />
@@ -102,42 +115,38 @@ const EarningsTable = ({ data, pageSize = 0 }) => {
         onOk={() => setIsCustomerModalOpen(false)}
         onCancel={() => setIsCustomerModalOpen(false)}
         footer={null}
-        width={400}
+        width={500}
       >
         <div className="flex flex-col  gap-[22px] text-primary-text-color p-5">
           <h1 className="text-3xl font-black !text-start ">
             Transaction Details
           </h1>
 
-          <div className="flex flex-row justify-between gap-2 w-full text-base font-bold ">
-            <p className="flex justify-center items-center gap-1">
+          <div className="grid grid-cols-2 text-start w-full  text-base font-bold ">
+            <p className="flex  items-center gap-1">
               <CiCalendarDate className=" text-lg" /> Date :
             </p>
-            <p>{costomerData.Date}</p>
-          </div>
-          <div className="flex flex-row justify-between gap-2 w-full text-base font-bold ">
-            <p className="flex justify-center items-center gap-1">
+            <p>{costomerData?.createdAt?.split("T")[0]}</p>
+
+            <p className="flex  items-center gap-1">
               <TbSpaces className=" text-lg" /> Plan :
             </p>
-            <p>{costomerData.Plan}</p>
-          </div>
-          <div className="flex flex-row justify-between gap-2 w-full text-base font-bold ">
-            <p className="flex justify-center items-center gap-1">
+            <p>{costomerData?.subscription?.planName}</p>
+
+            <p className="flex  items-center gap-1">
               <GrTransaction className=" text-lg" /> Transaction ID :
             </p>
-            <p>1X451156676</p>
-          </div>
-          <div className="flex flex-row justify-between gap-2 w-full text-base font-bold ">
-            <p className="flex justify-center items-center gap-1">
+            <p>{costomerData?.transactionId}</p>
+
+            <p className="flex  items-center gap-1">
               <MdOutlinePayment className=" text-lg" /> Payment Metod :
             </p>
             <p>Credit Card</p>
-          </div>
-          <div className="flex flex-row justify-between gap-2 w-full text-base font-bold ">
-            <p className="flex justify-center items-center gap-1">
+
+            <p className="flex  items-center gap-1">
               <LuBadgeEuro className=" text-lg" /> Amount :
             </p>
-            <p className="text-[#00C566]"> {costomerData.Amount}</p>
+            <p className="text-[#00C566]"> {costomerData?.amount}</p>
           </div>
         </div>
       </Modal>
