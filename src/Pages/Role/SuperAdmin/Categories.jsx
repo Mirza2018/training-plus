@@ -8,7 +8,7 @@ import AddCategories from "../../../Components/SuperAdmin/CategoriesPage/AddCate
 import AllCategories from "../../../Components/SuperAdmin/CategoriesPage/AllCategories";
 import { useCategoryListQuery } from "../../../redux/api/adminApi";
 import CategoriesTable from "../../../Components/SuperAdmin/CategoriesPage/CategoriesTable";
-
+ 
 const Categories = () => {
   const [addCompanyDispatcher, setAddCompanyDispatcher] = useState(false);
   const [filters, setFilters] = useState({

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Input, Modal, Space, Table, Tooltip } from "antd";
+import { Button, Input, Modal, Pagination, Space, Table, Tooltip } from "antd";
 import { GoEye } from "react-icons/go";
 
 import { AiOutlineStop } from "react-icons/ai";
@@ -8,67 +8,40 @@ import { TiBrush } from "react-icons/ti";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { LiaEdit } from "react-icons/lia";
+import Loading from "../../UI/Loading";
+import EditFAQs from "./EditFAQs";
+import { toast } from "sonner";
+import { useFandqDeleteMutation } from "../../../redux/api/adminApi";
 
-const FAQsTable = ({ data, pageSize = 0 }) => {
+const FAQsTable = ({ data, loading, meta, onPageChange }) => {
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
+  const [faqDelete] = useFandqDeleteMutation();
   const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
-  // const columns = [
-  //   {
-  //     title: "ID",
-  //     dataIndex: "ID",
-  //     key: "ID",
-  //     responsive: ["md"],
-  //   },
-  //   {
-  //     title: "Quote",
-  //     dataIndex: "Icon",
-  //     key: "Icon",
-  //     render: (text) => (
-  //       <div className="flex justify-center items-center">
-  //         <img
-  //           className="w-96 aspect-auto object-contain"
-  //           src={AllImages.quote}
-  //           alt=""
-  //         />
-  //       </div>
-  //     ),
-  //   },
 
-  //   {
-  //     title: "Action",
-  //     key: "action",
-  //     render: (_, record) => (
-  //       <Space size="middle">
-  //         {/* View Details Tooltip */}
-  //         <Tooltip placement="right" title="View Details">
-  //           <button
-  //             onClick={() => {
-  //               setIsCustomerModalOpen(true);
-  //               setCostomerData(record);
-  //             }}
-  //             className="!p-0 cursor-pointer"
-  //           >
-  //             <GoEye className="text-2xl font-bold" />
-  //           </button>
-  //         </Tooltip>
-  //         <Tooltip placement="right" title="Delete Challenge">
-  //           <button
-  //             onClick={() => {
-  //               setIsBlock(true);
-  //               setCostomerData(record);
-  //             }}
-  //             className="!p-0 cursor-pointer"
-  //           >
-  //             <FaRegTrashAlt className="text-2xl font-bold text-error-color" />
-  //           </button>
-  //         </Tooltip>
-  //       </Space>
-  //     ),
-  //   },
-  // ];
-  console.log(data);
+  if (loading) {
+    return <Loading />;
+  }
 
+  const handleDeleteFandq = async () => {
+    const toastId = toast.loading("Faq is Deleteing...");
+    try {
+      const res = await faqDelete(costomerData?._id);
+      toast.success(res?.data?.message || "Faq Deleted successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(res);
+      setIsBlock(false);
+    } catch (error) {
+      toast.error("There is some Problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+      console.log(error);
+      setIsBlock(false);
+    }
+  };
   return (
     <div className="">
       {/* <Table
@@ -80,7 +53,7 @@ const FAQsTable = ({ data, pageSize = 0 }) => {
         rowKey="id"
         scroll={{ x: true }}
       /> */}
-      {data.map((faq) => (
+      {data?.map((faq) => (
         <div
           className="mt-10 py-4 px-3 bg-secondary-color  rounded-sm"
           key={faq?.question}
@@ -116,8 +89,23 @@ const FAQsTable = ({ data, pageSize = 0 }) => {
           </div>
         </div>
       ))}
+      <div className="my-4">
+        <Pagination
+          align="end"
+          current={meta?.currentPage}
+          pageSize={meta?.limit}
+          total={meta?.totalResults}
+          onChange={onPageChange}
+          showSizeChanger={true}
+        />
+      </div>
 
-      <Modal
+      <EditFAQs
+        isCustomerModalOpen={isCustomerModalOpen}
+        setIsCustomerModalOpen={setIsCustomerModalOpen}
+        costomerData={costomerData}
+      />
+      {/* <Modal
         title=""
         open={isCustomerModalOpen}
         onOk={() => setIsCustomerModalOpen(false)}
@@ -150,7 +138,7 @@ const FAQsTable = ({ data, pageSize = 0 }) => {
             Block Dispatcher
           </button>
         </div>
-      </Modal>
+      </Modal> */}
       <Modal
         title=""
         open={isBlock}
@@ -164,7 +152,7 @@ const FAQsTable = ({ data, pageSize = 0 }) => {
           </h1>
           <div className="flex gap-5 items-center justify-center">
             <button
-              onClick={() => setIsBlock(false)}
+              onClick={handleDeleteFandq}
               className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer"
             >
               Yes

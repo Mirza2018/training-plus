@@ -3,25 +3,32 @@ import { useEffect, useState } from "react";
 
 import axios from "axios";
 import FAQsTable from "./FAQsTable";
- 
+import { useFandqListQuery } from "../../../redux/api/adminApi";
+
 const AllFAQs = () => {
-  const [data, setData] = useState([]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get("/data/faqData.json");
-        setData(response?.data); // Make sure this is an array
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
+    const [filters, setFilters] = useState({
+      page: 1, 
+      limit: 3, 
+    });
+  
+    const onPageChange = (page, limit) => {
+      setFilters((prev) => ({
+        ...prev,
+        page,
+        limit,
+      }));
     };
+  const { data, isLoading } = useFandqListQuery(filters);
 
-    fetchData();
-  }, []);
+
   return (
     <div className="mt-8">
-      <FAQsTable data={data} pageSize={12} />
+      <FAQsTable
+        data={data?.data?.attributes?.result}
+        meta={data?.data?.attributes?.pagination}
+        loading={isLoading}
+        onPageChange={onPageChange}
+      />
     </div>
   );
 };

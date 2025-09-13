@@ -5,6 +5,9 @@ export const tagTypes = {
   category: "Category",
   challenge: "Challenge",
   quots: "Quots",
+  fandq: "Fandq",
+  terms: "Terms",
+  privacy: "Privacy",
 };
 
 export const tagTypesList = [
@@ -14,4 +17,7 @@ export const tagTypesList = [
   tagTypes.users,
   tagTypes.challenge,
   tagTypes.quots,
+  tagTypes.fandq,
+  tagTypes.terms,
+  tagTypes.privacy,
 ];

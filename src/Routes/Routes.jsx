@@ -261,10 +261,10 @@ const router = createBrowserRouter([
         path: "terms",
         element: <TermsofService />,
       },
-      {
-        path: "faq",
-        element: <FAQ />,
-      },
+      // {
+      //   path: "faq",
+      //   element: <FAQ />,
+      // },
     ],
   },
   {

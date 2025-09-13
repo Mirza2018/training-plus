@@ -7,7 +7,7 @@ const Editor = ({ content, setContent, handleOnSave }) => {
     <div className=" min-h-[90vh]  rounded-xl mt-10 ">
       <div>
         <ReactQuill
-          // theme="bubble"
+
           value={content}
           onChange={setContent}
           className="h-96  mb-20 "

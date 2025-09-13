@@ -215,7 +215,7 @@ export const adminApi = baseApi.injectEndpoints({
       invalidatesTags: [tagTypes.quots],
     }),
 
-    //
+    //feedback
     feedbackList: build.query({
       query: (params) => ({
         url: `/feedback/all`,
@@ -223,6 +223,88 @@ export const adminApi = baseApi.injectEndpoints({
         params,
       }),
       // providesTags: [tagTypes.quots],
+    }),
+
+    //fandq
+
+    fandqList: build.query({
+      query: (params) => ({
+        url: `/fandq/all`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.fandq],
+    }),
+    fandqAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/fandq`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.fandq],
+    }),
+
+    fandqDelete: build.mutation({
+      query: (id) => {
+        return {
+          url: `/fandq/${id}`,
+          method: "DELETE",
+        };
+      },
+      invalidatesTags: [tagTypes.fandq],
+    }),
+    fandqEdit: build.mutation({
+      query: (data) => {
+        return {
+          url: `/fandq/${data.id}`,
+          method: "PUT",
+          body: data.data,
+        };
+      },
+      invalidatesTags: [tagTypes.fandq],
+    }),
+
+    //terms-of-condition
+    terms: build.query({
+      query: (params) => ({
+        url: `/static-contents?type=terms-of-condition`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.terms],
+    }),
+
+    termsAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/static-contents`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.terms],
+    }),
+
+    //privacy-policy
+    privacy: build.query({
+      query: (params) => ({
+        url: `/static-contents?type=privacy-policy`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.privacy],
+    }),
+    privacyAdd: build.mutation({
+      query: (data) => {
+        return {
+          url: `/static-contents`,
+          method: "POST",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.privacy],
     }),
 
     //end
@@ -259,4 +341,16 @@ export const {
   useQuotsDeleteMutation,
   //feedback
   useFeedbackListQuery,
+
+  //fandq
+  useFandqAddMutation,
+  useFandqListQuery,
+  useFandqDeleteMutation,
+  useFandqEditMutation,
+  //Terms
+  useTermsAddMutation,
+  useTermsQuery,
+  //privacy
+  usePrivacyAddMutation,
+  usePrivacyQuery,
 } = adminApi;

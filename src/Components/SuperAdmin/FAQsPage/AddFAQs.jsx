@@ -1,16 +1,33 @@
-import { UpCircleOutlined } from '@ant-design/icons';
-import { Button, Form, Input, Modal, Select, Upload } from 'antd';
-import React from 'react';
+import { UpCircleOutlined } from "@ant-design/icons";
+import { Button, Form, Input, Modal, Select, Upload } from "antd";
+import React from "react";
+import { useFandqAddMutation } from "../../../redux/api/adminApi";
+import { toast } from "sonner";
 
 const AddFAQs = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
+  const [addFanq] = useFandqAddMutation();
   const [form] = Form.useForm();
-  const uploadCommonProps = {
-    beforeUpload: () => false, // prevent auto-upload
-    maxCount: 1,
-    showUploadList: { showRemoveIcon: true },
-  };
-  const handleFrom = (value) => {
-    console.log(value);
+
+  const handleFrom = async (values) => { 
+    const toastId = toast.loading("New FAQ is adding...");
+
+    try {
+      const res = await addFanq([values]).unwrap();
+      console.log(res);
+      toast.success("FAQ Added successfully", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    } catch (error) {
+      toast.error("There is some problem , please try letter", {
+        id: toastId,
+        duration: 2000,
+      });
+      form.resetFields();
+      setAddCompanyDispatcher(false);
+    }
   };
 
   return (
@@ -43,7 +60,7 @@ const AddFAQs = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
 
           <Form.Item
             label={<span className="font-semibold">Answer</span>}
-            name="ans"
+            name="answer"
             rules={[{ required: true, message: "Please add a ans" }]}
           >
             <Input.TextArea

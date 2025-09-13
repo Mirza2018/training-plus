@@ -21,14 +21,14 @@ const FAQs = () => {
         <div className=" w-[95%] mx-auto  flex justify-between ">
           <p className="text-3xl  font-bold">Frequently Asked Questions</p>
           <div className="flex flex-col gap-6  ">
-            <div>
+            {/* <div>
               <Input
                 placeholder="Search here..."
                 prefix={
                   <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
                 }
               />
-            </div>
+            </div> */}
 
             <button
               onClick={() => setAddCompanyDispatcher(true)}

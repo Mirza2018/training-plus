@@ -58,7 +58,7 @@ const QuotesTable = ({ data, loading, meta, onPageChange }) => {
               <GoEye className="text-2xl font-bold" />
             </button>
           </Tooltip> */}
-          <Tooltip placement="right" title="Delete Challenge">
+          <Tooltip placement="right" title="Delete Quote">
             <button
               onClick={() => {
                 setIsBlock(true);
