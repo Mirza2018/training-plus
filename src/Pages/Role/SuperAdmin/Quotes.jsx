@@ -12,7 +12,7 @@ import { useQuotsListQuery } from "../../../redux/api/adminApi";
 const Quotes = () => {
     const [filters, setFilters] = useState({
       page: 1, 
-      limit: 8,
+      limit: 8, 
     });
   
     const onPageChange = (page, limit) => {

@@ -35,14 +35,14 @@ const Feedback = () => {
       <div className="bg-secondary-color w-full p-4   rounded-tl-xl rounded-tr-xl">
         <div className=" w-[95%] mx-auto  flex items-center justify-between">
           <p className="text-3xl  font-bold">Feedback</p>
-          <div className="flex gap-4 items-center">
+          {/* <div className="flex gap-4 items-center">
             <Input
               placeholder="Search here..."
               prefix={
                 <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
               }
             />
-          </div>
+          </div> */}
         </div>
         {/* <AllFeedback /> */}
 

@@ -306,6 +306,54 @@ export const adminApi = baseApi.injectEndpoints({
       },
       invalidatesTags: [tagTypes.privacy],
     }),
+    ///overView
+    count: build.query({
+      query: (params) => ({
+        url: `/users/count`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.count, tagTypes.earning],
+    }),
+    userAllRatio: build.query({
+      query: (params) => ({
+        url: `/users/user-ratio`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.users],
+    }),
+
+    earningRatio: build.query({
+      query: (params) => ({
+        url: `/transaction/earning-ratio`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.earning],
+    }),
+
+    //Profile details
+
+    userProfile: build.query({
+      query: (params) => ({
+        url: `/users/user-details`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.user],
+    }),
+
+    updateUser: build.mutation({
+      query: (data) => {
+        return {
+          url: `/users/update`,
+          method: "PUT",
+          body: data,
+        };
+      },
+      invalidatesTags: [tagTypes.usre],
+    }),
 
     //end
   }),
@@ -353,4 +401,12 @@ export const {
   //privacy
   usePrivacyAddMutation,
   usePrivacyQuery,
+  //Overview
+  useCountQuery,
+  useUserAllRatioQuery,
+  useEarningRatioQuery,
+
+  //profile
+  useUserProfileQuery,
+  useUpdateUserMutation
 } = adminApi;

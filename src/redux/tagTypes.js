@@ -8,6 +8,8 @@ export const tagTypes = {
   fandq: "Fandq",
   terms: "Terms",
   privacy: "Privacy",
+  count: "Count",
+  earning: "Earning",
 };
 
 export const tagTypesList = [
@@ -20,4 +22,5 @@ export const tagTypesList = [
   tagTypes.fandq,
   tagTypes.terms,
   tagTypes.privacy,
+  tagTypes.count,
 ];

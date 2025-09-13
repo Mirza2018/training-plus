@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Input, Modal, Space, Table, Tooltip } from "antd";
+import { Button, Image, Input, Modal, Space, Table, Tooltip } from "antd";
 import { GoEye } from "react-icons/go";
 import { AiOutlineStop } from "react-icons/ai";
 import { AllImages } from "../../../../public/images/AllImages";
@@ -10,6 +10,7 @@ import {
   useUsersUnbanMutation,
 } from "../../../redux/api/adminApi";
 import { toast } from "sonner";
+import { getImage } from "../../../redux/lib/getImage";
 
 const CustomersTable = ({ data, loading, meta, onPageChange }) => {
   const [userBan] = useUsersBanMutation();
@@ -159,10 +160,10 @@ const CustomersTable = ({ data, loading, meta, onPageChange }) => {
       >
         <div className="flex flex-col items-center justify-center gap-[22px] text-primary-text-color">
           <h1 className="text-3xl font-black  text-center">Users Details</h1>
-          <img
-            src={AllImages.customerPic}
-            alt=""
-            className="w-36 aspect-square object-cover"
+          <Image
+            src={getImage(costomerData?.image)}
+            alt="Profile pic"
+            className="!w-36 !aspect-square !object-cover"
           />
           <p className="text-2xl font-black">{costomerData.name}</p>
 
@@ -174,7 +175,9 @@ const CustomersTable = ({ data, loading, meta, onPageChange }) => {
           </div>
           <div className="flex justify-between  w-full border-b border-[#E1E1E1] pb-2">
             <p className="text-base  font-bold">Join Date :</p>
-            <p className="text-base  font-bold">{costomerData.joining_date}</p>
+            <p className="text-base  font-bold">
+              {costomerData?.createdAt?.split("T")[0]}
+            </p>
           </div>
 
           <button
@@ -184,9 +187,11 @@ const CustomersTable = ({ data, loading, meta, onPageChange }) => {
                 setIsBlock(true);
               }, 0);
             }}
-            className="px-10 py-5 rounded-2xl bg-error-color font-bold cursor-pointer text-white"
+            className={`px-10 py-5 rounded-2xl ${
+              costomerData.isBan ? "bg-success-color" : "bg-error-color"
+            }  font-bold cursor-pointer text-white`}
           >
-            Ban User
+            {costomerData.isBan ? "Unban User" : "Ban User"}
           </button>
         </div>
       </Modal>

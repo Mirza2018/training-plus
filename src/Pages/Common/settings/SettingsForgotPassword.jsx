@@ -4,28 +4,25 @@ import { useNavigate } from "react-router-dom";
 
 const SettingsForgotPassword = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("home_care_user"));
   const onFinish = (values) => {
     console.log("Success:", values);
-    navigate(`/${user.role}/settings/otp-page`);
+    navigate(`/admin/settings/otp-page`);
   };
   return (
     <div
-      className="bg-highlight-color min-h-[90vh]  rounded-xl text-white"
-      style={{ boxShadow: "0px 0px 5px  rgba(0, 0, 0, 0.25)" }}
+      className="bg-highlight-color min-h-[90vh]  rounded-xl text-primary-text-color mt-5"
+      style={{ boxShadow: " 0px 1px 2px 0px rgba(16, 24, 40, 0.05)" }}
     >
-      <div className="bg-secondary-color w-full p-5 mb-10  rounded-tl-xl rounded-tr-xl">
+      <div className="bg-white w-full p-5 mb-10  rounded-tl-xl rounded-tr-xl">
         <div className=" w-[95%] mx-auto  flex items-center ">
           <IoChevronBackOutline
             className="text-4xl cursor-pointer  font-semibold"
             onClick={() => window.history.back()}
           />
-          <p className="text-2xl  font-semibold">
-            Forget Password
-          </p>
+          <p className="text-2xl  font-semibold">Forget Password</p>
         </div>
       </div>
-      <div className="md:p-14 lg:p-20 flex justify-center items-center">
+      <div className="md:p-14 lg:p-20 flex justify-center items-center bg-white  !max-w-2xl mx-auto">
         <div className="w-full">
           <div className="mb-10">
             <p className="text-3xl lg:text-[36px]  font-medium mb-8">
@@ -41,7 +38,7 @@ const SettingsForgotPassword = () => {
             layout="vertical"
             className="bg-transparent w-full"
           >
-            <Typography.Title level={4} style={{ color: "#fff" }}>
+            <Typography.Title level={4} style={{ color: "#000" }}>
               Email
             </Typography.Title>
             <Form.Item
@@ -59,9 +56,9 @@ const SettingsForgotPassword = () => {
                 className="py-2 px-3 text-xl border !border-input-color"
               />
             </Form.Item>
-            <Form.Item>
+            <Form.Item className=" text-center ">
               <Button
-                className="w-full py-6 border !border-secondary-color hover:border-secondary-color text-xl   font-semibold rounded mt-8"
+                className="py-6 border !max-w-2xl w-full !bg-main-color  transition delay-150 duration-100   rounded-xl !text-black font-bold cursor-pointer"
                 htmlType="submit"
               >
                 Send OTP

@@ -2,16 +2,48 @@ import { Button, Form, Input, Typography } from "antd";
 
 import { useNavigate } from "react-router-dom";
 import { AllIcons, AuthImages } from "../../../public/images/AllImages";
+import { useDispatch } from "react-redux";
+import { toast } from "sonner";
+import { clearAuth } from "../../redux/slices/authSlice";
+import { useResetPasswordMutation } from "../../redux/api/authApi";
 
 const UpdatePassword = () => {
+  const [resetPassword] = useResetPasswordMutation();
   const navigate = useNavigate();
-  const onFinish = (values) => {
+  const dispatch = useDispatch();
+
+  const onFinish = async (values) => {
     console.log("Success:", values);
-    navigate("/signin");
+    const toastId = toast.loading("Adgangskoden nulstilles...");
+
+    try {
+      const res = await resetPassword(values).unwrap();
+
+      console.log(res);
+
+      toast.success(res.message, {
+        id: toastId,
+        duration: 2000,
+      });
+      dispatch(clearAuth());
+
+      navigate("/signin");
+    } catch (error) {
+      console.error("Login Error:", error); // Log the error for debugging
+
+      toast.error(
+        "Der opstod en fejl under nulstilling af adgangskoden. Prøv venligst igen senere.",
+        {
+          id: toastId,
+          duration: 2000,
+        }
+      );
+    }
   };
 
+
   return (
-    <div className="bg-primary-color text-white">
+    <div className="bg-primary-color text-black">
       <div className="container w-[90%] mx-auto flex flex-col lg:flex-row justify-center gap-20 items-center min-h-screen  py-20 ">
         {/* <div className="">
         <img
@@ -41,7 +73,7 @@ const UpdatePassword = () => {
             className="bg-transparent w-full"
             onFinish={onFinish}
           >
-            <Typography.Title level={4} style={{ color: "#FFFFFF" }}>
+            <Typography.Title level={4} style={{ color: "#000000" }}>
               Password
             </Typography.Title>
             <Form.Item
@@ -59,7 +91,7 @@ const UpdatePassword = () => {
                 className="py-2 px-3 text-xl  border "
               />
             </Form.Item>
-            <Typography.Title level={4} style={{ color: "#FFFFFF" }}>
+            <Typography.Title level={4} style={{ color: "#000000" }}>
               Confirm Password
             </Typography.Title>
             <Form.Item
@@ -92,7 +124,7 @@ const UpdatePassword = () => {
 
             <Form.Item>
               <Button
-                className="w-full !py-5 !font-semibold  text-xl rounded-2xl mt-8 "
+                className="w-full !py-5 !font-semibold  text-xl rounded-2xl mt-8 !bg-warning-color"
                 htmlType="submit"
               >
                 Reset password

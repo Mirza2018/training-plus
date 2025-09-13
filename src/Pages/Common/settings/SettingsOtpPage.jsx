@@ -9,19 +9,16 @@ const SettingsOtpPage = () => {
 
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("home_care_user"));
-
   const handleOTPSubmit = () => {
     console.log("OTP:", otp);
-    navigate(`/${user.role}/settings/update-password`);
+    navigate(`/admin/settings/update-password`);
   };
-
   return (
     <div
-      className="bg-highlight-color min-h-[90vh]  rounded-xl text-white"
-      style={{ boxShadow: "0px 0px 5px  rgba(0, 0, 0, 0.25)" }}
+      className="bg-highlight-color min-h-[90vh]  rounded-xl text-primary-text-color mt-5"
+      style={{ boxShadow: " 0px 1px 2px 0px rgba(16, 24, 40, 0.05)" }}
     >
-      <div className="bg-secondary-color w-full p-5 mb-10  rounded-tl-xl rounded-tr-xl">
+      <div className="bg-white w-full p-5 mb-10  rounded-tl-xl rounded-tr-xl">
         <div className=" w-[95%] mx-auto  flex items-center ">
           <IoChevronBackOutline
             className="text-4xl cursor-pointer  font-semibold"
@@ -30,7 +27,7 @@ const SettingsOtpPage = () => {
           <p className="text-2xl  font-semibold">OTP Verification</p>
         </div>
       </div>
-      <div className="md:p-14 lg:p-20 flex justify-center items-center">
+      <div className="md:p-14 lg:p-20 flex justify-center items-center !max-w-2xl bg-white mx-auto">
         <div className="w-full ">
           <div className="mb-10">
             <p className="text-3xl lg:text-[40px] text-base-color font-medium mb-8">
@@ -45,8 +42,8 @@ const SettingsOtpPage = () => {
             <Form.Item className="text-base-color ">
               <div className="flex justify-center items-center">
                 <OTPInput
-                  inputStyle="!w-[55px] h-[45px] !sm:w-[76px] sm:h-[64px] text-[20px] sm:text-[30px] !border-secondary-color
-                       focus:bg-transparent rounded-lg mr-[10px] sm:mr-[20px] text-secondary-color !bg-white"
+                  inputStyle="!w-[55px] h-[45px] !sm:w-[76px] sm:h-[64px] text-[20px] sm:text-[30px] border !border-black
+                       focus:bg-transparent rounded-lg mr-[10px] sm:mr-[20px] text-secondary-color !bg-[#f5f5f5] !text-black"
                   value={otp}
                   onChange={setOtp}
                   numInputs={6}
@@ -57,7 +54,7 @@ const SettingsOtpPage = () => {
             <div className="flex justify-between py-1">
               <p className=" text-white text-lg">Didn’t get OTP?</p>
               <Link
-                to={`/${user.role}/settings/otp-page`}
+                to={`/admin/settings/otp-page`}
                 className="text-[#FFAC76] hover:text-[#FFAC76] text-lg"
               >
                 Resend
@@ -65,7 +62,7 @@ const SettingsOtpPage = () => {
             </div>
             <Form.Item>
               <Button
-                className="w-full py-6 border !border-secondary-color hover:border-secondary-color text-xl  font-semibold rounded mt-8"
+                className="w-full py-6 border !border-secondary-color !bg-warning-color !font-medium hover:border-secondary-color text-xl   rounded mt-8"
                 onClick={handleOTPSubmit}
               >
                 Verify

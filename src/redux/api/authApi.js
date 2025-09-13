@@ -4,7 +4,7 @@ import { baseApi } from "./baseApi";
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    // User Login
+    // User Login 
     userLogin: build.mutation({
       query: (loginData) => ({
         url: `/auth/signin`,
@@ -18,22 +18,15 @@ export const authApi = baseApi.injectEndpoints({
     changePassword: build.mutation({
       query: (changePassword) => {
         return {
-          url: `/auth/change_password`,
-          method: "POST",
+          url: `/auth/change-password`,
+          method: "PATCH",
           body: changePassword,
         };
       },
-      // invalidatesTags: [tagTypes.user],
-    }),
-
-    signUp: build.mutation({
-      query: (signupData) => ({
-        url: `/auth/register`,
-        method: "POST",
-        body: signupData,
-      }),
       invalidatesTags: [tagTypes.user],
     }),
+
+
 
     verifiedEmail: build.mutation({
       query: (otpData) => {
@@ -46,10 +39,21 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: [tagTypes.user],
     }),
 
+    resetPassword: build.mutation({
+      query: (password) => {
+        return {
+          url: `/auth/reset-password`,
+          method: "POST",
+          body: password,
+        };
+      },
+      invalidatesTags: [tagTypes.user],
+    }),
+
     resendOTP: build.mutation({
       query: (resendOtp) => {
         return {
-          url: `/auth/resend_otp`,
+          url: `/auth/resend-otp`,
           method: "POST",
           body: resendOtp,
         };
@@ -60,7 +64,7 @@ export const authApi = baseApi.injectEndpoints({
     forgetPassword: build.mutation({
       query: (userEmail) => {
         return {
-          url: `/auth/forgot_password`,
+          url: `/auth/forgot-password`,
           method: "POST",
           body: userEmail,
         };
@@ -71,7 +75,7 @@ export const authApi = baseApi.injectEndpoints({
     forgetOtpVerify: build.mutation({
       query: (otpData) => {
         return {
-          url: `/auth/verify_otp`,
+          url: `/auth/verify-otp`,
           method: "POST",
           body: otpData,
         };
@@ -79,8 +83,11 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: [tagTypes.user],
     }),
 
+
+    
+
     //end
   }),
 });
 
-export const { useUserLoginMutation, useChangePasswordMutation } = authApi;
+export const { useUserLoginMutation, useChangePasswordMutation,useForgetPasswordMutation, useForgetOtpVerifyMutation,useResendOTPMutation, useResetPasswordMutation } = authApi;

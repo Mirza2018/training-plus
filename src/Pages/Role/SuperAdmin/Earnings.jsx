@@ -35,7 +35,7 @@ const Earnings = () => {
       <div className="bg-secondary-color w-full p-4   rounded-tl-xl rounded-tr-xl ">
         <div className=" w-[95%] mx-auto  flex items-center justify-between mb-5">
           <p className="text-3xl  font-bold">Earnings</p>
-          <div className="flex gap-4 items-center">
+          {/* <div className="flex gap-4 items-center">
             <Input
               onChange={(e) => {
                 handleSearch(e.target.value);
@@ -45,7 +45,7 @@ const Earnings = () => {
                 <SearchOutlined className="text-primary-color font-bold text-lg mr-2" />
               }
             />
-          </div>
+          </div> */}
         </div>
 
         <EarningsTable

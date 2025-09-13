@@ -1,20 +1,55 @@
 /* eslint-disable no-unused-vars */
-import { Button, ConfigProvider, Form, Input, Typography, Upload } from "antd";
+import {
+  Button,
+  ConfigProvider,
+  Form,
+  Input,
+  Skeleton,
+  Typography,
+  Upload,
+} from "antd";
 import profileImage from "/images/profileImage.png";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EditOutlined } from "@ant-design/icons";
 import { MdOutlineEdit } from "react-icons/md";
 import { IoCameraOutline, IoChevronBackOutline } from "react-icons/io5";
+import {
+  useUpdateUserMutation,
+  useUserProfileQuery,
+} from "../../redux/api/adminApi";
+import { getImage } from "../../redux/lib/getImage";
+import { toast } from "sonner";
 
 const EditProfile = () => {
-  const profileData = {
-    fullname: "James Mitchell",
-    email: "emily@gmail.com",
-    address: "Vancouver, BC VG1Z4, Canada",
-    contactNumber: "+99-01846875456",
-  };
+  const { data, isLoading } = useUserProfileQuery();
+  const [profileUpdate] = useUpdateUserMutation();
+  const [form] = Form.useForm();
 
-  const [imageUrl, setImageUrl] = useState(profileImage);
+  console.log(data?.data?.attributes);
+
+  const initialValues = useMemo(() => {
+    const user = data?.data?.attributes;
+    return {
+      fullName: user?.fullName || "",
+      email: user?.email,
+      phoneNumber: user?.phoneNumber || "",
+      image: getImage(user?.image),
+    };
+  }, [data]);
+  useEffect(() => {
+    if (data?.data?.attributes) {
+      form.setFieldsValue(initialValues);
+    }
+  }, [initialValues, data, form]);
+
+  // const profileData = {
+  //   fullname: user?.fullname,
+  //   email: user?.email,
+  //   address: "Vancouver, BC VG1Z4, Canada",
+  //   contactNumber: "+99-01846875456",
+  // };
+
+  const [imageUrl, setImageUrl] = useState(initialValues.imageUrl);
 
   const handleImageUpload = (info) => {
     if (info.file.status === "removed") {
@@ -29,9 +64,42 @@ const EditProfile = () => {
     }
   };
 
-  const onFinish = (values) => {
-    console.log("Success:", values);
-    console.log(imageUrl);
+  useEffect(() => {
+    setImageUrl(initialValues.image);
+  }, [initialValues.image]);
+
+  const onFinish = async (values) => {
+    const toastId = toast.loading("Profile  is updateing ...");
+
+    const data = { fullName: values.fullName, phoneNumber: values.phoneNumber };
+
+    // console.log(data);
+    const formData = new FormData();
+    formData.append("data", JSON.stringify(data));
+
+    if (values?.image?.fileList?.[0].originFileObj) {
+      const profileImage = values.image?.fileList[0]?.originFileObj;
+
+      console.log(profileImage);
+      formData.append("profileImage", profileImage);
+    }
+
+    try {
+      const res = await profileUpdate(formData).unwrap();
+
+      console.log("API Response:", res);
+      toast.success("Profile sucessfully update.", {
+        id: toastId,
+        duration: 2000,
+      });
+    } catch (error) {
+      console.log(error);
+
+      toast.error("There is an problem please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
+    }
   };
 
   return (
@@ -40,6 +108,7 @@ const EditProfile = () => {
       // style={{ boxShadow: "0px 0px 5px  rgba(0, 0, 0, 0.25)" }}
     >
       <Form
+        form={form}
         onFinish={onFinish}
         layout="vertical"
         className="bg-transparent py-10  grid lg:grid-cols-5 mx-10 "
@@ -50,11 +119,15 @@ const EditProfile = () => {
               <p className="text-base font-bold mb-4 text-white">
                 Profile Image
               </p>
-              <img
-                className="h-40 w-40 relative rounded-full border border-secondary-color object-contain "
-                src={imageUrl}
-                alt=""
-              />
+              {data?.data?.attributes?.image ? (
+                <img
+                  className="h-40 w-40 relative rounded-full border border-secondary-color object-contain "
+                  src={imageUrl}
+                  alt=""
+                />
+              ) : (
+                <Skeleton.Image className="h-40 w-40 relative rounded-full border border-secondary-color object-contain " />
+              )}
 
               <Form.Item name="image">
                 <Upload
@@ -88,11 +161,7 @@ const EditProfile = () => {
             <Typography.Title level={5} className=" ">
               Full Name<span className=" ">*</span>
             </Typography.Title>
-            <Form.Item
-              initialValue={profileData.fullname}
-              name="userName"
-              className=""
-            >
+            <Form.Item name="fullName" className="">
               <Input
                 required
                 suffix={<MdOutlineEdit />}
@@ -104,11 +173,7 @@ const EditProfile = () => {
               {" "}
               Phone
             </Typography.Title>
-            <Form.Item
-              initialValue={profileData.contactNumber}
-              name="contactNumber"
-              className="text-white"
-            >
+            <Form.Item name="phoneNumber" className="text-white">
               <Input
                 required
                 suffix={<MdOutlineEdit />}
@@ -119,14 +184,10 @@ const EditProfile = () => {
             <Typography.Title level={5} className=" ">
               Email<span className="">*</span>
             </Typography.Title>
-            <Form.Item
-              initialValue={profileData.email}
-              name="email"
-              className="text-white "
-            >
+            <Form.Item name="email" className="text-white ">
               <Input
-                required
-                suffix={<MdOutlineEdit />}
+                disabled
+                // suffix={<MdOutlineEdit />}
                 type="email"
                 placeholder="Enter your email"
               />

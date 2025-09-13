@@ -118,12 +118,12 @@ const SignIn = () => {
               />
             </Form.Item>
 
-            {/* <div className="flex justify-between items-center mt-10 ">
+            <div className="flex justify-between items-center mt-10 ">
               <Checkbox className="!text-main-color">Remember me</Checkbox>
               <Link to="/forgot-password" className="!underline">
                 Forgot Password?
               </Link>
-            </div> */}
+            </div>
 
             <Form.Item>
               <Button

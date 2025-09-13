@@ -3,19 +3,82 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import OTPInput from "react-otp-input";
 import { AllIcons, AuthImages } from "../../../public/images/AllImages";
+import { useDispatch, useSelector } from "react-redux";
+import { clearAuth, clearForgotPasswordToken, clearResendSignUpToken, setForgotPasswordToken, setResetPasswordToken } from "../../redux/slices/authSlice";
+import { toast } from "sonner";
+import { useForgetOtpVerifyMutation, useResendOTPMutation } from "../../redux/api/authApi";
 
 const OtpPage = () => {
+  const [varifyOtp] = useForgetOtpVerifyMutation();
+  const [resendOtp] = useResendOTPMutation();
   const [otp, setOtp] = useState("");
-
   const navigate = useNavigate();
 
-  const handleOTPSubmit = () => {
-    console.log("OTP:", otp);
-    navigate("/update-password");
+  const dispatch = useDispatch();
+
+  const resendToken = useSelector((state) => state.auth.resendSignUpToken);
+
+  const handleResendOtp = async () => {
+    dispatch(clearForgotPasswordToken());
+    const data = {
+      purpose: "forget-password",
+    };
+    const toastId = toast.loading("OTP genfremsendes...");
+    try {
+      const res = await resendOtp(data).unwrap();
+      dispatch(setForgotPasswordToken(resendToken));
+      console.log(res);
+      toast.success(res.message, {
+        id: toastId,
+        duration: 2000,
+      });
+    } catch (error) {
+      console.error("RedendOTP Error:", error); // Log the error for debugging
+
+      toast.error(
+        "Der opstod en fejl under genfremsendelsen af OTP'en. Prøv venligst igen senere.",
+        {
+          id: toastId,
+          duration: 2000,
+        }
+      );
+    }
   };
 
+  const handleOTPSubmit = async () => {
+    dispatch(clearResendSignUpToken());
+    const toastId = toast.loading("OTP indsendes...");
+    console.log("OTP:", otp);
+    const data = { otp: Number(otp) };
+
+    try {
+      const res = await varifyOtp(data).unwrap();
+      console.log(res);
+
+      toast.success(res.message, {
+        id: toastId,
+        duration: 2000,
+      });
+      dispatch(clearAuth());
+      dispatch(setResetPasswordToken(res?.data?.resetPasswordToken));
+
+      navigate("/update-password");
+    } catch (error) {
+      console.error("Login Error:", error);
+
+      toast.error(
+        "Der opstod en fejl under registreringen. Prøv venligst igen senere.",
+        {
+          id: toastId,
+          duration: 2000,
+        }
+      );
+    }
+  };
+
+ 
   return (
-    <div className="text-white bg-primary-color">
+    <div className="text-black bg-primary-color">
       <div className="max-w-[1350px] w-[90%] mx-auto flex flex-col lg:flex-row justify-center gap-10 items-center min-h-screen bg-site-color py-10">
         <div className="w-full md:w-[80%] lg:w-[50%] ">
           <div className="bg-secondary-color py-5 rounded-2xl">
@@ -45,20 +108,23 @@ const OtpPage = () => {
                   />
                 </div>
               </Form.Item>
-              <div className="flex justify-center gap-2 py-1 text-white">
-                <p>Didn’t receive the email?</p>
-                <Link
-                  href="/otp-verification"
+              <div
+                onClick={handleResendOtp}
+                className="flex justify-center gap-2 py-1 text-black"
+              >
+                <p>Didn`t receive the email?</p>
+                <p
+                  onClick={handleResendOtp}
                   className=" !underline font-semibold"
                 >
                   Click to resend
-                </Link>
+                </p>
               </div>
 
               <Form.Item className="text-center">
                 <Button
                   type="primary"
-                  className="!px-32 !py-5 !bg-white !text-black text-xl !font-semibold rounded-2xl mt-8 "
+                  className="!px-32 !py-5 !bg-warning-color !text-black text-xl !font-semibold rounded-2xl mt-8 "
                   onClick={handleOTPSubmit}
                 >
                   Verify OTP
