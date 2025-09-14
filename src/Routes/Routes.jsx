@@ -23,29 +23,22 @@ import SettingsUpdatePassword from "../Pages/Common/settings/SettingsUpdatePassw
 import Loading from "../Components/UI/Loading";
 // import AdminAllFeedBack from "../Pages/Admin/AllFeedback";
 
-import FAQ from "../Components/Dashboard/FAQ/FAQ";
 import PrivacyPolicy from "../Pages/Role/RestaurantOwner/DataManagementPages/PrivacyPolicy";
 import TermsofService from "../Pages/Role/RestaurantOwner/DataManagementPages/TermsofService";
 import SettingPage from "../Pages/Role/RestaurantOwner/SettingPage";
-import AddAdmin from "../Pages/Role/SuperAdmin/AddAdmin";
-import Company from "../Pages/Role/SuperAdmin/Company";
 import Customer from "../Pages/Role/SuperAdmin/Customer";
-import Dispatchers from "../Pages/Role/SuperAdmin/Dispatchers";
-import Jobs from "../Pages/Role/SuperAdmin/Jobs";
-import List from "../Pages/Role/SuperAdmin/List";
-import Overview from "../Pages/Role/SuperAdmin/OverView";
-import PendingPayouts from "../Pages/Role/SuperAdmin/PendingPayouts";
+
 import ServiceAndCategories from "../Pages/Role/SuperAdmin/ServiceAndCategories";
-import Subscription from "../Pages/Role/SuperAdmin/Subscription";
 import Transactions from "../Pages/Role/SuperAdmin/Transactions";
 
+import Categories from "../Pages/Role/SuperAdmin/Categories";
 import Challenges from "../Pages/Role/SuperAdmin/Challenges";
 import Earnings from "../Pages/Role/SuperAdmin/Earnings";
-import Categories from "../Pages/Role/SuperAdmin/Categories";
-import RedeemRequest from "../Pages/Role/SuperAdmin/RedeemRequest";
+import FAQs from "../Pages/Role/SuperAdmin/FAQs";
 import Feedback from "../Pages/Role/SuperAdmin/Feedback";
 import Quotes from "../Pages/Role/SuperAdmin/Quotes";
-import FAQs from "../Pages/Role/SuperAdmin/FAQs";
+import RedeemRequest from "../Pages/Role/SuperAdmin/RedeemRequest";
+import AdminObserve from "../Pages/Role/SuperAdmin/AdminObserve";
 
 function AuthRedirect() {
   const navigate = useNavigate();
@@ -80,7 +73,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "overview",
-        element: <Overview />,
+        element: <AdminObserve />,
       },
       {
         path: "users",
@@ -136,13 +129,10 @@ const router = createBrowserRouter([
         element: <SettingPage />,
       },
 
-
       {
         path: "transactions",
         element: <Transactions />,
       },
-
-
 
       {
         path: "notifications",
