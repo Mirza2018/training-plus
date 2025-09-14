@@ -359,11 +359,29 @@ export const adminApi = baseApi.injectEndpoints({
 
     notificationAll: build.query({
       query: (params) => ({
-        url: `/notification/notification-adminend`,
+        url: `/notifications/notification-adminend`,
         method: "GET",
         params,
       }),
-      providesTags: [tagTypes.user],
+      providesTags: [tagTypes.notification],
+    }),
+    notificationCount: build.query({
+      query: (params) => ({
+        url: `notifications/unread-count`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.notification],
+    }),
+    notificationRead: build.mutation({
+      query: (data) => {
+        return {
+          url: `/notifications/read-admin`,
+          method: "PATCH",
+          body: data,
+        };
+      },
+      // invalidatesTags: [tagTypes.notification],
     }),
 
     //end
@@ -421,5 +439,7 @@ export const {
   useUserProfileQuery,
   useUpdateUserMutation,
   //notification
-  useNotificationAllQuery
+  useNotificationAllQuery,
+  useNotificationReadMutation,
+  useNotificationCountQuery
 } = adminApi;
