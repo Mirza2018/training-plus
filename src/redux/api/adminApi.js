@@ -352,7 +352,18 @@ export const adminApi = baseApi.injectEndpoints({
           body: data,
         };
       },
-      invalidatesTags: [tagTypes.usre],
+      invalidatesTags: [tagTypes.user],
+    }),
+
+    ////notification
+
+    notificationAll: build.query({
+      query: (params) => ({
+        url: `/notification/notification-adminend`,
+        method: "GET",
+        params,
+      }),
+      providesTags: [tagTypes.user],
     }),
 
     //end
@@ -408,5 +419,7 @@ export const {
 
   //profile
   useUserProfileQuery,
-  useUpdateUserMutation
+  useUpdateUserMutation,
+  //notification
+  useNotificationAllQuery
 } = adminApi;

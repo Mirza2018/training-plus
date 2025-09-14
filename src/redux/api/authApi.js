@@ -64,7 +64,7 @@ export const authApi = baseApi.injectEndpoints({
     forgetPassword: build.mutation({
       query: (userEmail) => {
         return {
-          url: `/auth/forgot-password`,
+          url: `/auth/forget-password`,
           method: "POST",
           body: userEmail,
         };

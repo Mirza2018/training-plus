@@ -86,9 +86,12 @@ export const mainTheme = {
       headerSplitColor: "#0066CD",
     },
     Pagination: {
-      itemActiveBg: "#202020",
+      itemActiveBg: "#D6B83F",
       colorPrimary: "#F3F3F3",
       colorPrimaryHover: "#F3F3F3",
+    },
+    Spin: {
+      colorPrimary: "#D6B83F",
     },
   },
 };

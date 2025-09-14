@@ -14,14 +14,17 @@ const UpdatePassword = () => {
 
   const onFinish = async (values) => {
     console.log("Success:", values);
-    const toastId = toast.loading("Adgangskoden nulstilles...");
+    const data = {
+      password: values.password,
+    };
+    const toastId = toast.loading("Password is updateing...");
 
     try {
-      const res = await resetPassword(values).unwrap();
+      const res = await resetPassword(data).unwrap();
 
       console.log(res);
 
-      toast.success(res.message, {
+      toast.success("Password update successfully", {
         id: toastId,
         duration: 2000,
       });
@@ -31,16 +34,12 @@ const UpdatePassword = () => {
     } catch (error) {
       console.error("Login Error:", error); // Log the error for debugging
 
-      toast.error(
-        "Der opstod en fejl under nulstilling af adgangskoden. Prøv venligst igen senere.",
-        {
-          id: toastId,
-          duration: 2000,
-        }
-      );
+      toast.error("There is an problem update password, Please try latter", {
+        id: toastId,
+        duration: 2000,
+      });
     }
   };
-
 
   return (
     <div className="bg-primary-color text-black">

@@ -69,66 +69,7 @@ const router = createBrowserRouter([
     index: true, // This applies to the exact path "/"
     element: <AuthRedirect />,
   },
-  // {
-  //   path: "companyOwner",
-  //   element: (
-  //     <ProtectedRoute role="companyOwner">
-  //       <DashboardLayout />
-  //     </ProtectedRoute>
-  //   ),
-  //   children: [
-  //     {
-  //       path: "overview",
-  //       element: <CompanyOverview />,
-  //     },
-  //     {
-  //       path: "jobs",
-  //       element: <JobsCompany />,
-  //     },
-  //     {
-  //       path: "drivers",
-  //       element: <ListCompany />,
-  //     },
-  //     {
-  //       path: "dispatchers",
-  //       element: <DispatchersCompany />,
-  //     },
-  //     {
-  //       path: "transactions",
-  //       element: <TransactionsCompany />,
-  //     },
-  //     {
-  //       path: "pending_payouts",
-  //       element: <PendingPayoutsCompany />,
-  //     },
-  //     // {
-  //     //   path: "add_admin",
-  //     //   element: <AddAdminCompany />,
-  //     // },
-  //     {
-  //       path: "notifications",
-  //       element: <Notifications />,
-  //     },
-  //     {
-  //       path: "setting",
-  //       element: <SettingPage />,
-  //     },
-  //     {
-  //       path: "settings/forgot-password",
-  //       element: <SettingsForgotPassword />,
-  //     },
 
-  //     {
-  //       path: "settings/otp-page",
-  //       element: <SettingsOtpPage />,
-  //     },
-
-  //     {
-  //       path: "settings/update-password",
-  //       element: <SettingsUpdatePassword />,
-  //     },
-  //   ],
-  // },
   {
     path: "admin",
     element: (
@@ -194,45 +135,14 @@ const router = createBrowserRouter([
         path: "setting",
         element: <SettingPage />,
       },
-      //
-      {
-        path: "jobs",
-        element: <Jobs />,
-      },
-      {
-        path: "dispatchers",
-        element: <Dispatchers />,
-      },
-      {
-        path: "drivers",
-        element: <List />,
-      },
-      {
-        path: "company",
-        element: <Company />,
-      },
-      {
-        path: "dispatchers",
-        element: <Dispatchers />,
-      },
+
 
       {
         path: "transactions",
         element: <Transactions />,
       },
-      {
-        path: "pending-payout",
-        element: <PendingPayouts />,
-      },
-      {
-        path: "subscription",
-        element: <Subscription />,
-      },
 
-      {
-        path: "add-admin",
-        element: <AddAdmin />,
-      },
+
 
       {
         path: "notifications",

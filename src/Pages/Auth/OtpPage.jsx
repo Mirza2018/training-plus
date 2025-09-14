@@ -4,9 +4,19 @@ import { Link, useNavigate } from "react-router-dom";
 import OTPInput from "react-otp-input";
 import { AllIcons, AuthImages } from "../../../public/images/AllImages";
 import { useDispatch, useSelector } from "react-redux";
-import { clearAuth, clearForgotPasswordToken, clearResendSignUpToken, setForgotPasswordToken, setResetPasswordToken } from "../../redux/slices/authSlice";
+import {
+  clearAuth,
+  clearForgotPasswordToken,
+  clearResendSignUpToken,
+  setForgotPasswordToken,
+  setResetPasswordToken,
+} from "../../redux/slices/authSlice";
 import { toast } from "sonner";
-import { useForgetOtpVerifyMutation, useResendOTPMutation } from "../../redux/api/authApi";
+import {
+  useForgetOtpVerifyMutation,
+  useResendOTPMutation,
+} from "../../redux/api/authApi";
+import { jwtDecode } from "jwt-decode";
 
 const OtpPage = () => {
   const [varifyOtp] = useForgetOtpVerifyMutation();
@@ -19,14 +29,16 @@ const OtpPage = () => {
   const resendToken = useSelector((state) => state.auth.resendSignUpToken);
 
   const handleResendOtp = async () => {
-    dispatch(clearForgotPasswordToken());
+    const toastId = toast.loading("Resending the OTP...");
+    const decodeToken = jwtDecode(resendToken);
+
     const data = {
-      purpose: "forget-password",
+      otp: otp,
+      purpose: "resend-otp",
     };
-    const toastId = toast.loading("OTP genfremsendes...");
     try {
-      const res = await resendOtp(data).unwrap();
-      dispatch(setForgotPasswordToken(resendToken));
+      const res = await varifyOtp(data).unwrap();
+
       console.log(res);
       toast.success(res.message, {
         id: toastId,
@@ -36,7 +48,7 @@ const OtpPage = () => {
       console.error("RedendOTP Error:", error); // Log the error for debugging
 
       toast.error(
-        "Der opstod en fejl under genfremsendelsen af OTP'en. Prøv venligst igen senere.",
+        "An error occurred while resending the OTP. Please try again later.",
         {
           id: toastId,
           duration: 2000,
@@ -46,28 +58,33 @@ const OtpPage = () => {
   };
 
   const handleOTPSubmit = async () => {
-    dispatch(clearResendSignUpToken());
-    const toastId = toast.loading("OTP indsendes...");
+    // dispatch(clearResendSignUpToken());
+
+    const toastId = toast.loading("OTP submiting...");
     console.log("OTP:", otp);
-    const data = { otp: Number(otp) };
+    const data = {
+      otp: otp,
+      purpose: "forget-password",
+      // email: decodeToken.email,
+    };
 
     try {
       const res = await varifyOtp(data).unwrap();
       console.log(res);
 
-      toast.success(res.message, {
+      toast.success("Otp varify successfully", {
         id: toastId,
         duration: 2000,
       });
       dispatch(clearAuth());
-      dispatch(setResetPasswordToken(res?.data?.resetPasswordToken));
+      dispatch(setResetPasswordToken(res?.data?.forgetPasswordToken));
 
       navigate("/update-password");
     } catch (error) {
       console.error("Login Error:", error);
 
       toast.error(
-        "Der opstod en fejl under registreringen. Prøv venligst igen senere.",
+        "An error occurred during Varify Opt. Please try again later.",
         {
           id: toastId,
           duration: 2000,
@@ -76,7 +93,6 @@ const OtpPage = () => {
     }
   };
 
- 
   return (
     <div className="text-black bg-primary-color">
       <div className="max-w-[1350px] w-[90%] mx-auto flex flex-col lg:flex-row justify-center gap-10 items-center min-h-screen bg-site-color py-10">
@@ -91,7 +107,7 @@ const OtpPage = () => {
               />
               <h1 className="text-[30px] font-bold mb-4">Check your email</h1>
               <p className="mb-2 max-w-xs px-10 text-center">
-                We sent a verification link to your contact email
+                We sent a verification code to your contact email
               </p>
             </div>
 
@@ -103,23 +119,23 @@ const OtpPage = () => {
                        rounded-lg mr-[10px] sm:mr-[20px] bg-white border border-black ring-2 ring-white"
                     value={otp}
                     onChange={setOtp}
-                    numInputs={4}
+                    numInputs={6}
                     renderInput={(props) => <input {...props} required />}
                   />
                 </div>
               </Form.Item>
-              <div
+              {/* <div
                 onClick={handleResendOtp}
                 className="flex justify-center gap-2 py-1 text-black"
               >
                 <p>Didn`t receive the email?</p>
                 <p
                   onClick={handleResendOtp}
-                  className=" !underline font-semibold"
+                  className=" !underline font-semibold cursor-pointer"
                 >
                   Click to resend
                 </p>
-              </div>
+              </div> */}
 
               <Form.Item className="text-center">
                 <Button

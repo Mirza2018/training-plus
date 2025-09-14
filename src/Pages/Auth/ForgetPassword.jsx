@@ -4,7 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { AllIcons, AuthImages } from "../../../public/images/AllImages";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
-import { setForgotPasswordToken, setResendSignUpToken } from "../../redux/slices/authSlice";
+import {
+  setForgotPasswordToken,
+  setResendSignUpToken,
+} from "../../redux/slices/authSlice";
 import { useForgetPasswordMutation } from "../../redux/api/authApi";
 
 const ForgotPassword = () => {
@@ -13,15 +16,15 @@ const ForgotPassword = () => {
   const dispatch = useDispatch();
 
   const onFinish = async (values) => {
-    const toastId = toast.loading("Adgangskoden nulstilles...");
+    const toastId = toast.loading("Password is reseting...");
     console.log("Success:", values);
 
     try {
       const res = await forgotPassEmail(values).unwrap();
 
-      console.log("res: ", res?.data?.forgotPasswordToken);
-      dispatch(setForgotPasswordToken(res?.data?.forgotPasswordToken));
-      dispatch(setResendSignUpToken(res?.data?.forgotPasswordToken));
+      console.log("res: ", res?.data?.attributes);
+      dispatch(setForgotPasswordToken(res?.data?.attributes));
+      dispatch(setResendSignUpToken(res?.data?.attributes));
 
       toast.success(res.message, {
         id: toastId,
@@ -31,7 +34,7 @@ const ForgotPassword = () => {
     } catch (error) {
       console.error("Login Error:", error);
 
-      toast.error("Der opstod en fejl under nulstilling af adgangskoden.", {
+      toast.error("There is an problem , please try latter", {
         id: toastId,
         duration: 2000,
       });
@@ -41,17 +44,6 @@ const ForgotPassword = () => {
   return (
     <div className="text-black bg-primary-color">
       <div className="max-w-[600px] w-[90%] mx-auto grid grid-cols-1  items-center justify-items-center gap-10 min-h-screen py-10">
-        {/* <div className="w-full md:w-[80%] lg:w-[50%] flex justify-center items-center">
-          <img
-            src={AuthImages.ForgotPassword}
-            alt="forgot_Password_Img"
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="h-[320px] w-[320px] md:h-[380px] md:w-[380px] lg:h-[520px] lg:w-[520px]"
-          />
-        </div> */}
-        {/* <div className="h-[80vh] w-[2px] bg-[#19363D] hidden lg:block"></div> */}
         <div className="w-full md:w-[80%] lg:w-full mx-auto">
           <div className=" bg-secondary-color p-5 rounded-2xl">
             <div className="mb-8 flex-col flex justify-center items-center">

@@ -10,6 +10,7 @@ export const tagTypes = {
   privacy: "Privacy",
   count: "Count",
   earning: "Earning",
+  notification: "Notification",
 };
 
 export const tagTypesList = [
@@ -23,4 +24,5 @@ export const tagTypesList = [
   tagTypes.terms,
   tagTypes.privacy,
   tagTypes.count,
+  tagTypes.notification,
 ];

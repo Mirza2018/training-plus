@@ -2,11 +2,14 @@ import { Button, Form, Input, Typography } from "antd";
 import { Link, useNavigate } from "react-router-dom";
 import { useChangePasswordMutation } from "../../../redux/api/authApi";
 import { toast } from "sonner";
+import { clearAuth } from "../../../redux/slices/authSlice";
+import { useDispatch } from "react-redux";
 
 const SettingsChangePassword = () => {
   const [changePass] = useChangePasswordMutation();
   const [form] = Form.useForm();
   const navigate = useNavigate();
+    const dispatch = useDispatch();
   const onFinish = async (values) => {
     console.log("Success:", values);
     const data = {
@@ -108,12 +111,12 @@ const SettingsChangePassword = () => {
                 <Input.Password placeholder="Enter your password" />
               </Form.Item>
               <div className="mt-10">
-                <Link
-                  to={`/admin/settings/forgot-password`}
-                  className=" text-lg !underline "
-                >
+                <p to={`/forgot-password`}  onClick={() => {
+                            dispatch(clearAuth());
+                            navigate("/forgot-password");
+                          }}  className=" text-lg !underline cursor-pointer">
                   Forgot Password?
-                </Link>
+                </p>
               </div>
             </div>
 

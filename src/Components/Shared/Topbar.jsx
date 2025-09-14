@@ -7,75 +7,53 @@ import { useEffect, useState } from "react";
 import user from "/images/user.png";
 import { AllImages } from "../../../public/images/AllImages";
 import { getImage } from "../../redux/lib/getImage";
-import { useUserProfileQuery } from "../../redux/api/adminApi";
+import {
+  useNotificationAllQuery,
+  useUserProfileQuery,
+} from "../../redux/api/adminApi";
+import { getTime } from "../../redux/lib/getTime";
 
-const notifications = [
-  {
-    id: 1,
-    message: "A company added 6 Service Users.",
-    time: "Fri, 12:30pm",
-  },
-  {
-    id: 2,
-    message: "A company added 6 Service Users.",
-    time: "Fri, 12:30pm",
-  },
-  {
-    id: 3,
-    message: "A company added 6 Service Users.",
-    time: "Fri, 12:30pm",
-  },
-  {
-    id: 4,
-    message: "A company added 6 Service Users.",
-    time: "Fri, 12:30pm",
-  },
-  {
-    id: 5,
-    message: "A company added 6 Service Users.",
-    time: "Fri, 12:30pm",
-  },
-];
+
 
 const Topbar = ({ collapsed, setCollapsed }) => {
+  const { data: notifications } = useNotificationAllQuery({limit:4});
 
-  const [notificationCount, setNotificationCount] = useState(
-    notifications.length
+  const { data, currentData, isLoading, isSuccess } = useUserProfileQuery();
+
+  const [imageUrl, setImageUrl] = useState(
+    getImage(data?.data?.attributes?.image)
   );
-
-    const { data, currentData, isLoading, isSuccess } = useUserProfileQuery();
-
-    const [imageUrl, setImageUrl] = useState(getImage(data?.data?.attributes?.image));
-    useEffect(() => {
-      setImageUrl(getImage(data?.data?.attributes?.image));
-    }, [data]);
-
+  useEffect(() => {
+    setImageUrl(getImage(data?.data?.attributes?.image));
+  }, [data]);
 
   const handleMenuClick = () => {
-    setNotificationCount(0); // Reset notification count when the menu is clicked
     setCollapsed(false);
   };
 
+  // return
   const notificationMenu = (
     <div
       className="flex flex-col gap-4 w-full text-center bg-white p-4 rounded-lg"
       style={{ boxShadow: "0px 0px 5px  rgba(0, 0, 0, 0.25)" }}
       onClick={handleMenuClick}
     >
-      {notifications.map((notification) => (
-        <div className="test-start" key={notification.id}>
+      {notifications?.data?.attributes?.notification.map((notification) => (
+        <div className="test-start" key={notification?._id}>
           <div className="flex gap-2">
-            <BellFilled style={{ color: "#202020" }} />
+            <BellFilled style={{ color: "#D6B83F" }} />
             <div className="flex flex-col items-start">
               <p>{notification.message}</p>
-              <p className="text-gray-400">{notification.time}</p>
+              <p className="text-gray-400">
+                {getTime(notification?.createdAt)}
+              </p>
             </div>
           </div>
         </div>
       ))}
       <Link
-        to={`/user/notifications`}
-        className="w-2/3 mx-auto !text-secondary-color rounded h-8 py-1"
+        to={`/admin/notifications`}
+        className="w-2/3 mx-auto !bg-[#D6B83F] !text-white rounded h-8 py-1"
       >
         See More
       </Link>

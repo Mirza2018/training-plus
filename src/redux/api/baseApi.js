@@ -13,24 +13,23 @@ const baseQuery = fetchBaseQuery({
     const forgotPassToken = getState().auth.forgotPasswordToken;
     const resetPasswordToken = getState().auth.resetPasswordToken;
 
-
     if (token) {
       headers.set("authorization", `Bearer ${token}`);
     }
 
     if (signUpToken) {
-      headers.set("authorization", `signUpToken ${signUpToken}`);
+      headers.set("authorization", `Bearer ${signUpToken}`);
     }
 
     if (forgotPassToken) {
-      headers.set("authorization", `forgotPasswordToken ${forgotPassToken}`);
+      headers.set("signUpToken", `signUpToken ${forgotPassToken}`);
     }
     if (resendSignUpToken) {
-      headers.set("authorization", `${resendSignUpToken}`);
+      headers.set("authorization", `Bearer ${resendSignUpToken}`);
     }
 
     if (resetPasswordToken) {
-      headers.set("authorization", `resetPasswordToken ${resetPasswordToken}`);
+      headers.set("Forget-password", `Forget-password ${resetPasswordToken}`);
     }
 
     return headers;
