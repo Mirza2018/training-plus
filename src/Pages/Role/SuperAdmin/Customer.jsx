@@ -69,7 +69,6 @@ const Customer = () => {
           meta={userList?.data?.attributes?.pagination}
           loading={isLoading}
           onPageChange={onPageChange}
-
         />
       </div>
     </div>

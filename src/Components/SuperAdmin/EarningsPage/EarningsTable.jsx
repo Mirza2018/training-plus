@@ -15,7 +15,7 @@ const EarningsTable = ({ data, loading, meta, onPageChange }) => {
   // const [isBlock, setIsBlock] = useState(false);
   const [costomerData, setCostomerData] = useState([]);
   const columns = [
-    { 
+    {
       title: "ID",
       dataIndex: "_id",
       key: "_id",
@@ -55,8 +55,8 @@ const EarningsTable = ({ data, loading, meta, onPageChange }) => {
     },
     {
       title: "Transaction ID",
-      dataIndex: "transactionId",
-      key: "transactionId",
+      dataIndex: "invoiceId",
+      key: "invoiceId",
     },
     {
       title: "Action",

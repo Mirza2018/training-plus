@@ -28,7 +28,7 @@ const baseQuery = fetchBaseQuery({
       headers.set("authorization", `Bearer ${resendSignUpToken}`);
     }
 
-    if (resetPasswordToken) {
+    if (resetPasswordToken) { 
       headers.set("Forget-password", `Forget-password ${resetPasswordToken}`);
     }
 

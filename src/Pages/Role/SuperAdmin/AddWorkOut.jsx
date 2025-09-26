@@ -65,7 +65,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
   }
 
   const handleFinish = async (values) => {
-    const toastId = toast.loading("Worout is adding...");
+    const toastId = toast.loading("Workout is adding...");
 
     // console.log(data);
     // console.log(values?.thumbnail[0]?.originFileObj);

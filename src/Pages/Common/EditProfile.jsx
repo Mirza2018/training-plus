@@ -42,12 +42,6 @@ const EditProfile = () => {
     }
   }, [initialValues, data, form]);
 
-  // const profileData = {
-  //   fullname: user?.fullname,
-  //   email: user?.email,
-  //   address: "Vancouver, BC VG1Z4, Canada",
-  //   contactNumber: "+99-01846875456",
-  // };
 
   const [imageUrl, setImageUrl] = useState(initialValues.imageUrl);
 
