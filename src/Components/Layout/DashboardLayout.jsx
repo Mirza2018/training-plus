@@ -186,23 +186,23 @@ const DashboardLayout = () => {
       ),
       label: <NavLink to="categories">Categories</NavLink>,
     },
-    {
-      key: "redeem",
-      icon: (
-        <img
-          src={DashboardLogos.seven}
-          alt="redeem"
-          width={16}
-          height={16}
-          style={{
-            filter: location.pathname.includes("redeem")
-              ? "brightness(0) invert(1)"
-              : undefined,
-          }}
-        />
-      ),
-      label: <NavLink to="redeem">Redeem Request</NavLink>,
-    },
+    // {
+    //   key: "redeem",
+    //   icon: (
+    //     <img
+    //       src={DashboardLogos.seven}
+    //       alt="redeem"
+    //       width={16}
+    //       height={16}
+    //       style={{
+    //         filter: location.pathname.includes("redeem")
+    //           ? "brightness(0) invert(1)"
+    //           : undefined,
+    //       }}
+    //     />
+    //   ),
+    //   label: <NavLink to="redeem">Redeem Request</NavLink>,
+    // },
     {
       key: "quote",
       icon: (

@@ -9,8 +9,8 @@ const TermsofService = () => {
   const [termsAdd] = useTermsAddMutation();
   const [content, setContent] = useState("");
 
-  // Effect to update content when data is loaded
-  useEffect(() => {
+
+  useEffect(() => { 
     if (data?.data?.attributes?.content) {
       setContent(data?.data?.attributes?.content);
     }

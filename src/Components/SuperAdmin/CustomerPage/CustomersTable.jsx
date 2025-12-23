@@ -132,7 +132,7 @@ const CustomersTable = ({ data, loading, meta, onPageChange }) => {
       setIsBlock(false);
     }
   };
-
+ 
   return (
     <div>
       <Table

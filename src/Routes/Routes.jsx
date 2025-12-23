@@ -98,10 +98,10 @@ const router = createBrowserRouter([
         element: <Categories />,
       },
 
-      {
-        path: "redeem",
-        element: <RedeemRequest />,
-      },
+      // {
+      //   path: "redeem",
+      //   element: <RedeemRequest />,
+      // },
       {
         path: "feedback",
         element: <Feedback />,

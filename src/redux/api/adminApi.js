@@ -19,7 +19,7 @@ export const adminApi = baseApi.injectEndpoints({
         params,
       }),
       providesTags: [tagTypes.workout],
-    }),
+    }), 
 
     workoutCreate: build.mutation({
       query: (data) => {
