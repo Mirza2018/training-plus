@@ -39,6 +39,7 @@ import Feedback from "../Pages/Role/SuperAdmin/Feedback";
 import Quotes from "../Pages/Role/SuperAdmin/Quotes";
 import RedeemRequest from "../Pages/Role/SuperAdmin/RedeemRequest";
 import AdminObserve from "../Pages/Role/SuperAdmin/AdminObserve";
+import WebPrivacyPolicy from "../Pages/Role/RestaurantOwner/DataManagementPages/WebPrivacyPolicy";
 
 function AuthRedirect() {
   const navigate = useNavigate();
@@ -182,6 +183,10 @@ const router = createBrowserRouter([
   {
     path: "update-password",
     element: <UpdatePassword />,
+  },
+  {
+    path: "privacy-policy",
+    element: <WebPrivacyPolicy />,
   },
 
   {

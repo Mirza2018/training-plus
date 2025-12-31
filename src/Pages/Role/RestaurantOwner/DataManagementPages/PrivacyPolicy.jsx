@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Editor from "../../../../Components/DataManegementPages/Editor";
 import { toast } from "sonner";
-import {
+import { 
   usePrivacyAddMutation,
   usePrivacyQuery,
 } from "../../../../redux/api/adminApi";
