@@ -340,7 +340,6 @@ const EditWorkOut = ({ isEdit, setIsEdit, data }) => {
         footer={null}
         width={500}
         destroyOnClose
-        maskClosable={false}
       >
         <div className="max-h-[80vh] overflow-y-auto p-5 md:p-8 bg-white">
           <Form

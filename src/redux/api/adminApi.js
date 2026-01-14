@@ -56,7 +56,7 @@ export const adminApi = baseApi.injectEndpoints({
     workoutAllDelete: build.mutation({
       query: (id) => {
         return {
-          url: `/workout/delete-sportsId/${id}`,
+          url: `/category/delete/${id}`,
           method: "DELETE",
         };
       },

@@ -13,12 +13,10 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
   const [addVideo, setAddVideo] = useState(false);
   const [categoryId, setCategoryId] = useState(null);
 
-
   const transformedOptions = data?.data?.attributes?.category?.map(
     (category) => ({
       label: (
         <div className="flex items-center gap-3">
-
           <img
             src={getImage(category?.image)} // update this key to match your data
             // alt={candidate.name}
@@ -37,6 +35,8 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
 
   const handleFinish = async (values) => {
     console.log(values);
+
+    form.resetFields();
     setAddCompanyDispatcher(false);
     handleNextModal(values);
   };
@@ -44,6 +44,7 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
   return (
     <div>
       <Modal
+        key={addCompanyDispatcher}
         title={
           <div className="text-xl md:text-2xl font-extrabold text-[#111] text-center">
             Add Sport
@@ -51,11 +52,9 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
         }
         open={addCompanyDispatcher}
         onCancel={() => setAddCompanyDispatcher(false)}
+        onOk={() => setAddCompanyDispatcher(false)}
         footer={null}
         width={500}
-        destroyOnClose
-        maskClosable={false}
-        // className="[&_.ant-modal-content]:p-0"
       >
         <div className="max-h-[80vh] overflow-y-auto p-5 md:p-8 bg-white">
           <Form
@@ -110,6 +109,7 @@ const SeleteWorkOut = ({ addCompanyDispatcher, setAddCompanyDispatcher }) => {
         setAddVideo={setAddVideo}
         addVideo={addVideo}
         categoryId={categoryId}
+        setCategoryId={setCategoryId}
       />
     </div>
   );

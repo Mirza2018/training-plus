@@ -17,7 +17,7 @@ import { useWorkoutCreateMutation } from "../../../redux/api/adminApi";
 import { CiEdit } from "react-icons/ci";
 // import type { UploadProps } from "antd";
 
-const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
+const AddWorkOut = ({ addVideo, setAddVideo, categoryId, setCategoryId }) => {
   const [workoutAdd] = useWorkoutCreateMutation();
   const [form] = Form.useForm();
 
@@ -121,9 +121,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
     delete data.thumbnail;
 
     const formData = new FormData();
-    console.log(data);
-    console.log(values);
-    console.log(details);
+
 
     formData.append("data", JSON.stringify(data));
     // return;
@@ -150,6 +148,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
       //  navigate.push("/");
       form.resetFields();
       setAddVideo(false);
+   setCategoryId(null)
     } catch (error) {
       console.log(error);
       toast.error("There is an problem , please try latter", {
@@ -157,7 +156,8 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
         duration: 2000,
       });
       setAddVideo(false);
-    }
+         setCategoryId(null);
+    } 
   };
 
   return (
@@ -173,7 +173,6 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
         footer={null}
         width={500}
         destroyOnClose
-        maskClosable={false}
         // className="[&_.ant-modal-content]:p-0"
       >
         <div className="max-h-[80vh] overflow-y-auto p-5 md:p-8 bg-white">
@@ -389,6 +388,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
                           </span>
                         }
                         name={[chapterField.name, "name"]}
+                        initialValue={`Chapter ${chapterIndex + 1}`}
                         rules={[
                           {
                             required: true,
@@ -397,7 +397,7 @@ const AddWorkOut = ({ addVideo, setAddVideo, categoryId }) => {
                         ]}
                       >
                         <Input
-                          defaultValue={`Chapter ${chapterIndex + 1}`}
+                          // defaultValue={`Chapter ${chapterIndex + 1}`}
                           suffix={<CiEdit />}
                           size="large"
                           placeholder="Add chapter title"
