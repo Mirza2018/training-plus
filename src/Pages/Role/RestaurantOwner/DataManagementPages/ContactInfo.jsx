@@ -93,7 +93,7 @@ const ContactInfo = () => {
             </div>
 
             <a
-              href="https://maps.google.com"
+              href="https://www.google.com/maps/place/38645+Horace+Ct,+Waterford,+VA+20197,+USA/@39.1960088,-77.6760817,15z/data=!3m1!4b1!4m6!3m5!1s0x89b61a321d530cc5:0x356bbe858e57b3c3!8m2!3d39.1959926!4d-77.6658034!16s%2Fg%2F11ggsfch38?entry=ttu&g_ep=EgoyMDI2MDIxMS4wIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 font-['Eurostile'] font-bold uppercase tracking-widest text-sm hover:gap-4 transition-all group"
