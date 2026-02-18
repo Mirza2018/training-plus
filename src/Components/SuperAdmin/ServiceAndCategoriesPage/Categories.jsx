@@ -20,7 +20,7 @@ const Categories = ({ data }) => {
   const handleFrom = (value) => {
     console.log(value);
   };
-  const handleDelete = async () => {
+  const handleDelete = async () => { 
     const toastId = toast.loading("Sport is Deleteing");
     try {
       const res = await deleteWorkout(data?._id);
