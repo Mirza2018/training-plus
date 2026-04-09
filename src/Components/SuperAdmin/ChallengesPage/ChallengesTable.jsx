@@ -50,7 +50,7 @@ const ChallengesTable = ({ data, meta, onPageChange, loading }) => {
       title: "Sports",
       dataIndex: "sports",
       key: "sports",
-      render: (text) => <h1 className="">{text.name}</h1>,
+      render: (text) => <h1 className="">{text?.name || "N/A"}</h1>,
     },
     {
       title: "Condition",
